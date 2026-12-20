@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  :root {
+    --paper: #faf9f6;
+    --paper-elevated: #ffffff;
+    --paper-subtle: #f3f1eb;
+    --ink: #141413;
+    --ink-muted: #575651;
+    --hairline: #e5e3dc;
+    --unit-chemistry: #1d4ed8;
+    --unit-biology: #047857;
+    --unit-physics: #d9381e;
+    --unit-environment: #b45309;
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  * {
+    border-color: var(--hairline);
+  }
+}
+
+/* Subtle drafting paper grid for 2D Isometric Map & instrument panels */
+.drafting-grid {
+  background-color: #faf9f6;
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 19, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

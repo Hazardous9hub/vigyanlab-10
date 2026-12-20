@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ch. 13 Playground — 10% Energy Pyramid & Ozone Shield</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #faf9f6;
+        --ink: #141413;
+        --muted: #575651;
+        --hairline: #e5e3dc;
+        --ochre: #b45309;
+        --emerald: #047857;
+        --vermilion: #d9381e;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 16px;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      .wrap {
+        max-width: 820px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--hairline);
+        padding: 14px 16px;
+      }
+      .eyebrow {
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ochre);
+      }
+      h1 {
+        margin: 4px 0 4px;
+        font-size: 18px;
+      }
+      p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      @media (min-width: 680px) {
+        .grid {
+          grid-template-columns: 1.2fr 1fr;
+        }
+      }
+      .pyramid {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 0;
+      }
+      .tier {
+        border: 1px solid var(--ink);
+        background: var(--paper);
+        padding: 8px 10px;
+        text-align: center;
+        font-size: 12px;
+        transition: background 0.2s ease;
+      }
+      .tier strong {
+        display: block;
+        font-family: ui-monospace, Consolas, monospace;
+      }
+      .controls {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      input[type='range'] {
+        width: 100%;
+        accent-color: var(--ochre);
+      }
+      .btn {
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: var(--paper);
+        padding: 9px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background: var(--ochre);
+      }
+      .status {
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 12px;
+        color: var(--emerald);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="card">
+        <div class="eyebrow">Google Playground Drop-In Slot • /public/games/ch13/index.html</div>
+        <h1>10% Energy Pyramid &amp; Ozone Shield</h1>
+        <p>
+          Adjust solar input &amp; reduce CFC emissions to balance the 4-level food chain and stabilize the stratospheric O₃ shield, then transmit XP to the VigyanLab 10 Hub.
+        </p>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <div class="eyebrow">Trophic Energy Transfer (10% Law)</div>
+          <div class="pyramid" id="pyramid">
+            <div class="tier" style="width: 44%">
+              Top Carnivore (Hawk)
+              <strong id="t4">10 J</strong>
+              <span id="ddt4" style="font-size: 11px; color: var(--vermilion)">DDT: 25 ppm</span>
+            </div>
+            <div class="tier" style="width: 60%">
+              Secondary Consumer (Snake)
+              <strong id="t3">100 J</strong>
+            </div>
+            <div class="tier" style="width: 78%">
+              Primary Consumer (Grasshopper)
+              <strong id="t2">1,000 J</strong>
+            </div>
+            <div class="tier" style="width: 96%; border-color: var(--emerald)">
+              Producers (Plants)
+              <strong id="t1">10,000 J</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card controls">
+          <div class="eyebrow">Ecosystem Parameters</div>
+          <div>
+            <label for="solar">
+              <span>Producer Energy Captured</span>
+              <span id="solarVal">10,000 J</span>
+            </label>
+            <input id="solar" type="range" min="5000" max="20000" step="1000" value="10000" />
+          </div>
+
+          <div>
+            <label for="cfc">
+              <span>CFC Emission Level</span>
+              <span id="cfcVal">45%</span>
+            </label>
+            <input id="cfc" type="range" min="0" max="100" step="5" value="45" />
+          </div>
+
+          <div class="card" style="background: var(--paper); padding: 10px">
+            <div class="eyebrow">Stratospheric O₃ Shield Integrity</div>
+            <strong id="ozoneStatus" style="font-family: ui-monospace, monospace; font-size: 14px">
+              55% — Recovering
+            </strong>
+          </div>
+
+          <button class="btn" id="claimBtn" type="button">
+            Verify Ecosystem &amp; Send XP to Hub
+          </button>
+          <div class="status" id="statusMsg"></div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const solarEl = document.getElementById('solar');
+      const cfcEl = document.getElementById('cfc');
+      const solarVal = document.getElementById('solarVal');
+      const cfcVal = document.getElementById('cfcVal');
+      const t1 = document.getElementById('t1');
+      const t2 = document.getElementById('t2');
+      const t3 = document.getElementById('t3');
+      const t4 = document.getElementById('t4');
+      const ddt4 = document.getElementById('ddt4');
+      const ozoneStatus = document.getElementById('ozoneStatus');
+      const statusMsg = document.getElementById('statusMsg');
+      const claimBtn = document.getElementById('claimBtn');
+
+      function update() {
+        const e1 = Number(solarEl.value);
+        const e2 = Math.round(e1 * 0.1);
+        const e3 = Math.round(e2 * 0.1);
+        const e4 = Math.round(e3 * 0.1);
+        const cfc = Number(cfcEl.value);
+        const ozone = 100 - cfc;
+
+        solarVal.textContent = e1.toLocaleString() + ' J';
+        cfcVal.textContent = cfc + '%';
+        t1.textContent = e1.toLocaleString() + ' J';
+        t2.textContent = e2.toLocaleString() + ' J';
+        t3.textContent = e3.toLocaleString() + ' J';
+        t4.textContent = e4.toLocaleString() + ' J';
+        ddt4.textContent = 'Biomagnification: ' + (5 + Math.round(cfc * 0.4)) + ' ppm';
+        ozoneStatus.textContent =
+          ozone + '% — ' + (ozone >= 80 ? 'O₃ Shield Protected' : 'Cut CFCs below 20%');
+        ozoneStatus.style.color = ozone >= 80 ? '#047857' : '#d9381e';
+      }
+
+      solarEl.addEventListener('input', update);
+      cfcEl.addEventListener('input', update);
+
+      claimBtn.addEventListener('click', () => {
+        const ozone = 100 - Number(cfcEl.value);
+        const score = ozone >= 80 ? 90 : 50;
+        window.parent.postMessage(
+          { type: 'VIGYAN_XP', chapterId: 13, score },
+          window.location.origin,
+        );
+        statusMsg.textContent =
+          'Posted { type: "VIGYAN_XP", chapterId: 13, score: ' + score + ' } to Hub.';
+      });
+
+      update();
+    </script>
+  </body>
+</html>
