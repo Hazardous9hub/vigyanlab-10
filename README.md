@@ -1,32 +1,24 @@
-# React + TypeScript + Vite
+# VigyanLab 10
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Interactive **2D NCERT Class 10 Science Studio** aligned with the **CBSE 2026–27** syllabus (13 chapters across 5 units, 80 marks).
 
-Currently, two official plugins are available:
+## Features
+- **2D Science Atlas Hub:** Filter by board section (`All Units 80M`, `Chemistry 25M`, `Biology 30M`, `Physics 25M`) with keyboard (`WASD` / Arrows) and click navigation.
+- **5-Tab Chapter Studio:**
+  1. **SLIDES:** Concept slides with `ArrowLeft`/`ArrowRight` navigation, `KaTeX` equations, `"Why?"` drawers, micro-checks, and **Notebook Scroll View** (`lenis`).
+  2. **EXPERIMENT:** Native animated 2D labs for **Ch. 1** (Conservation Scale), **Ch. 2** (Virtual pH & Neutralization), **Ch. 8** (Mendel Pea Garden & `XX`/`XY`), **Ch. 9** (Optical Bench), and **Ch. 11** (Series/Parallel Ohm Circuit).
+  3. **PUZZLE / GAME:** Native reasoning puzzles + sandboxed Playground `<iframe>` game (**Ch. 13**) with `window.postMessage` XP bridge.
+  4. **VIDEO:** Timestamped chapter index and Pause & Predict checkpoints.
+  5. **SCIENTISTS:** Paired Indian and global scientific pioneer dossiers.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Local Development
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Verification & Build
+```bash
+npm run lint
+npm run build
+```

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { animate, spring } from 'animejs';
-import { CheckCircle2, Flame, Minus, Plus, RotateCcw, Scale } from 'lucide-react';
+import { animate, createScope, spring } from 'animejs';
+import { AlertTriangle, CheckCircle2, Flame, Minus, Plus, RotateCcw, Scale } from 'lucide-react';
 import { KatexFormula } from '../../components/KatexFormula';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 interface Ch01ConservationScaleProps {
   onComplete: (score: number) => void;
@@ -14,6 +15,11 @@ interface SpeciesSpec {
   molarMass: number;
 }
 
+interface ObservationSegment {
+  text?: string;
+  latex?: string;
+}
+
 interface ReactionLevel {
   id: string;
   type: string;
@@ -21,7 +27,7 @@ interface ReactionLevel {
   condition?: string;
   reactants: SpeciesSpec[];
   products: SpeciesSpec[];
-  observation: string;
+  observationSegments: ObservationSegment[];
 }
 
 const REACTIONS: ReactionLevel[] = [
@@ -36,8 +42,13 @@ const REACTIONS: ReactionLevel[] = [
     products: [
       { id: 'mgo', latex: String.raw`\text{MgO}(s)`, atoms: { Mg: 1, O: 1 }, molarMass: 40 },
     ],
-    observation:
-      'Magnesium burns with a dazzling white flame forming white Magnesium Oxide powder; 2 Mg + O₂ → 2 MgO conserves all 4 atoms.',
+    observationSegments: [
+      { text: 'Magnesium burns with a dazzling white flame forming white ' },
+      { latex: String.raw`\text{MgO}(s)` },
+      { text: ' powder; ' },
+      { latex: String.raw`2\text{Mg} + \text{O}_2 \rightarrow 2\text{MgO}` },
+      { text: ' conserves all atoms in simplest whole-number ratio.' },
+    ],
   },
   {
     id: 'thermal',
@@ -62,8 +73,19 @@ const REACTIONS: ReactionLevel[] = [
       { id: 'so2', latex: String.raw`\text{SO}_2(g)`, atoms: { S: 1, O: 2 }, molarMass: 64 },
       { id: 'so3', latex: String.raw`\text{SO}_3(g)`, atoms: { S: 1, O: 3 }, molarMass: 80 },
     ],
-    observation:
-      'Green FeSO₄ crystals decompose on heating into reddish-brown Fe₂O₃ solid and pungent SO₂ + SO₃ gases.',
+    observationSegments: [
+      { text: 'Hydrated green ' },
+      { latex: String.raw`\text{FeSO}_4 \cdot 7\text{H}_2\text{O}` },
+      { text: ' crystals first lose water of crystallisation on heating to turn white anhydrous ' },
+      { latex: String.raw`\text{FeSO}_4(s)` },
+      { text: ', which then decomposes into reddish-brown ' },
+      { latex: String.raw`\text{Fe}_2\text{O}_3(s)` },
+      { text: ' and pungent ' },
+      { latex: String.raw`\text{SO}_2(g)` },
+      { text: ' + ' },
+      { latex: String.raw`\text{SO}_3(g)` },
+      { text: '.' },
+    ],
   },
   {
     id: 'electrolytic',
@@ -82,8 +104,13 @@ const REACTIONS: ReactionLevel[] = [
       { id: 'h2', latex: String.raw`\text{H}_2(g)`, atoms: { H: 2 }, molarMass: 2 },
       { id: 'o2', latex: String.raw`\text{O}_2(g)`, atoms: { O: 2 }, molarMass: 32 },
     ],
-    observation:
-      'Hydrogen gas collects at the cathode in double the volume of Oxygen gas at the anode (2:1 ratio).',
+    observationSegments: [
+      { text: 'Hydrogen gas (' },
+      { latex: String.raw`\text{H}_2` },
+      { text: ') collects at the cathode in double the volume of oxygen gas (' },
+      { latex: String.raw`\text{O}_2` },
+      { text: ') at the anode (2:1 ratio).' },
+    ],
   },
   {
     id: 'redox',
@@ -98,17 +125,39 @@ const REACTIONS: ReactionLevel[] = [
       { id: 'cu', latex: String.raw`\text{Cu}`, atoms: { Cu: 1 }, molarMass: 64 },
       { id: 'h2or', latex: String.raw`\text{H}_2\text{O}`, atoms: { H: 2, O: 1 }, molarMass: 18 },
     ],
-    observation:
-      'Black CuO loses oxygen (reduction) to become reddish-brown Cu while H₂ gains oxygen (oxidation) to form H₂O.',
+    observationSegments: [
+      { text: 'Black ' },
+      { latex: String.raw`\text{CuO}` },
+      { text: ' loses oxygen (reduction) to form reddish-brown ' },
+      { latex: String.raw`\text{Cu}` },
+      { text: ' while ' },
+      { latex: String.raw`\text{H}_2` },
+      { text: ' gains oxygen (oxidation) to form ' },
+      { latex: String.raw`\text{H}_2\text{O}` },
+      { text: '.' },
+    ],
   },
 ];
+
+function gcdTwo(a: number, b: number): number {
+  let x = Math.abs(a);
+  let y = Math.abs(b);
+  while (y !== 0) {
+    const t = x % y;
+    x = y;
+    y = t;
+  }
+  return x || 1;
+}
+
+function gcdList(nums: number[]): number {
+  return nums.reduce((acc, n) => gcdTwo(acc, n), nums[0] ?? 1);
+}
 
 function initialCoeffsFor(level: ReactionLevel): Record<string, number> {
   const map: Record<string, number> = {};
   for (const r of level.reactants) map[r.id] = 1;
   for (const p of level.products) map[p.id] = 1;
-  // Start level 1-3 slightly unbalanced or 1:1 so student balances them actively;
-  // for redox (already 1:1:1:1), start CuO at 2 so student adjusts down to 1!
   if (level.id === 'redox') {
     map['cuo'] = 2;
   }
@@ -121,14 +170,18 @@ export default function Ch01ConservationScale({ onComplete }: Ch01ConservationSc
   const [coeffs, setCoeffs] = useState<Record<string, number>>(() => initialCoeffsFor(REACTIONS[0]));
   const [ignitedIds, setIgnitedIds] = useState<Record<string, boolean>>({});
   const [justIgnited, setJustIgnited] = useState(false);
+  const [showFirstXpBadge, setShowFirstXpBadge] = useState(false);
 
+  const scaleContainerRef = useRef<HTMLDivElement>(null);
   const beamRef = useRef<SVGGElement>(null);
   const reactionFlashRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
 
   const handleSelectLevel = (idx: number) => {
     setLevelIdx(idx);
     setCoeffs(initialCoeffsFor(REACTIONS[idx]));
     setJustIgnited(false);
+    setShowFirstXpBadge(false);
   };
 
   const tally = useMemo(() => {
@@ -164,28 +217,65 @@ export default function Ch01ConservationScale({ onComplete }: Ch01ConservationSc
       }
     }
 
-    const isBalanced = elements.every((el) => lhsAtoms[el] === rhsAtoms[el]);
-    const massDiff = rhsMass - lhsMass; // positive -> right side heavier
+    const allCoeffValues = [
+      ...level.reactants.map((r) => coeffs[r.id] ?? 1),
+      ...level.products.map((p) => coeffs[p.id] ?? 1),
+    ];
+    const ratioGcd = gcdList(allCoeffValues);
+    const atomsBalanced = elements.every((el) => lhsAtoms[el] === rhsAtoms[el]);
+    const isSimplestBalanced = atomsBalanced && ratioGcd === 1;
+    const massDiff = rhsMass - lhsMass;
     const tiltDeg = Math.max(-16, Math.min(16, massDiff * 0.14));
 
-    return { elements, lhsAtoms, rhsAtoms, lhsMass, rhsMass, isBalanced, tiltDeg };
+    return {
+      elements,
+      lhsAtoms,
+      rhsAtoms,
+      lhsMass,
+      rhsMass,
+      atomsBalanced,
+      ratioGcd,
+      isSimplestBalanced,
+      tiltDeg,
+    };
   }, [level, coeffs]);
 
-  // Animate the balance beam with anime.js spring physics
+  // Animate seesaw beam via animejs createScope
   useEffect(() => {
-    if (!beamRef.current) return;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      beamRef.current.setAttribute('transform', `rotate(${tally.tiltDeg} 300 105)`);
+    const beam = beamRef.current;
+    const root = scaleContainerRef.current;
+    if (!beam || !root) return;
+
+    if (reducedMotion) {
+      beam.setAttribute('transform', `rotate(${tally.tiltDeg} 300 105)`);
       return;
     }
 
-    animate(beamRef.current, {
-      rotate: tally.tiltDeg,
-      duration: 580,
-      ease: spring({ bounce: 0.38, duration: 580 }),
+    const scope = createScope({ root }).add(() => {
+      animate(beam, {
+        rotate: tally.tiltDeg,
+        duration: 560,
+        ease: spring({ bounce: 0.36, duration: 560 }),
+      });
     });
-  }, [tally.tiltDeg]);
+
+    return () => scope.revert();
+  }, [tally.tiltDeg, reducedMotion]);
+
+  // Animate reaction flash card via animejs createScope
+  useEffect(() => {
+    const flash = reactionFlashRef.current;
+    if (!justIgnited || !flash || reducedMotion) return;
+    const scope = createScope({ root: flash }).add(() => {
+      animate(flash, {
+        scale: [0.97, 1],
+        opacity: [0.4, 1],
+        duration: 420,
+        ease: spring({ bounce: 0.3, duration: 420 }),
+      });
+    });
+    return () => scope.revert();
+  }, [justIgnited, level.id, reducedMotion]);
 
   const liveEquationLatex = useMemo(() => {
     const formatSide = (items: SpeciesSpec[]) =>
@@ -202,6 +292,7 @@ export default function Ch01ConservationScale({ onComplete }: Ch01ConservationSc
 
   const adjustCoeff = (id: string, delta: number) => {
     setJustIgnited(false);
+    setShowFirstXpBadge(false);
     setCoeffs((prev) => ({
       ...prev,
       [id]: Math.max(1, Math.min(6, (prev[id] ?? 1) + delta)),
@@ -209,40 +300,24 @@ export default function Ch01ConservationScale({ onComplete }: Ch01ConservationSc
   };
 
   const handleIgnite = () => {
-    if (!tally.isBalanced) return;
-    setJustIgnited(true);
+    if (!tally.isSimplestBalanced) return;
+    const wasFirstCompletion = !ignitedIds[level.id];
     const updated = { ...ignitedIds, [level.id]: true };
     setIgnitedIds(updated);
+    setJustIgnited(true);
+    setShowFirstXpBadge(wasFirstCompletion);
     const solvedCount = Object.values(updated).filter(Boolean).length;
     onComplete(solvedCount * 35);
-
-    if (
-      reactionFlashRef.current &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      animate(reactionFlashRef.current, {
-        scale: [0.97, 1],
-        opacity: [0.4, 1],
-        duration: 420,
-        ease: spring({ bounce: 0.3, duration: 420 }),
-      });
-    }
   };
 
   const solvedCount = Object.values(ignitedIds).filter(Boolean).length;
 
   return (
     <div className="flex min-w-0 max-w-full flex-col gap-5">
-      {/* Header + Reaction Selector */}
+      {/* Reaction Selector */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E3DC] pb-4">
-        <div>
-          <div className="font-mono text-[11px] uppercase tracking-wider text-[#1D4ED8]">
-            Ch. 1 Native Chemistry Simulation • {solvedCount}/{REACTIONS.length} Balanced
-          </div>
-          <h3 className="text-lg font-semibold text-[#141413]">The Conservation Scale</h3>
-          <p className="text-xs text-[#575651]">
-            Adjust stoichiometric coefficients until reactant mass &amp; atom counts balance the spring scale, then ignite the reaction.
-          </p>
+        <div className="font-mono text-[11px] uppercase tracking-wider text-[#1D4ED8]">
+          {solvedCount}/{REACTIONS.length} NCERT Reactions Balanced
         </div>
 
         <div className="flex flex-wrap gap-1.5">
@@ -259,8 +334,10 @@ export default function Ch01ConservationScale({ onComplete }: Ch01ConservationSc
                     : 'border-[#E5E3DC] bg-[#FAF9F6] text-[#141413] hover:border-[#141413]'
                 }`}
               >
-                <span>{idx + 1}. {rxn.type.split(' ')[0]}</span>
-                {solved && <CheckCircle2 className="h-3.5 w-3.5 text-[#047857]" />}
+                <span>
+                  {idx + 1}. {rxn.type.split(' ')[0]}
+                </span>
+                {solved && <CheckCircle2 className="h-3.5 w-3.5 text-[#047857]" strokeWidth={1.75} />}
               </button>
             );
           })}
@@ -279,9 +356,11 @@ export default function Ch01ConservationScale({ onComplete }: Ch01ConservationSc
 
       {/* Spring-Animated Conservation Scale + Element Tally */}
       <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="drafting-grid flex min-w-0 flex-col items-center justify-between border border-[#E5E3DC] p-4 lg:col-span-7">
+        <div
+          ref={scaleContainerRef}
+          className="drafting-grid flex min-w-0 flex-col items-center justify-between border border-[#E5E3DC] p-4 lg:col-span-7"
+        >
           <svg viewBox="0 0 600 220" className="h-auto w-full max-w-[540px] select-none">
-            {/* Fulcrum Stand */}
             <polygon
               points="280,200 320,200 300,105"
               fill="#E5E3DC"
@@ -290,12 +369,13 @@ export default function Ch01ConservationScale({ onComplete }: Ch01ConservationSc
             />
             <rect x={235} y={200} width={130} height={10} fill="#141413" />
 
-            {/* Rotating Seesaw Beam (animated via anime.js) */}
-            <g ref={beamRef} style={{ transformOrigin: '300px 105px' }}>
+            <g
+              ref={beamRef}
+              style={{ transformOrigin: '300px 105px', transformBox: 'view-box' }}
+            >
               <line x1={105} y1={105} x2={495} y2={105} stroke="#141413" strokeWidth={5} />
               <circle cx={300} cy={105} r={8} fill="#1D4ED8" stroke="#141413" strokeWidth={2} />
 
-              {/* Left Pan (Reactants) */}
               <line x1={105} y1={105} x2={85} y2={155} stroke="#141413" strokeWidth={1.5} />
               <line x1={105} y1={105} x2={125} y2={155} stroke="#141413" strokeWidth={1.5} />
               <rect
@@ -318,7 +398,6 @@ export default function Ch01ConservationScale({ onComplete }: Ch01ConservationSc
                 {tally.lhsMass} u
               </text>
 
-              {/* Right Pan (Products) */}
               <line x1={495} y1={105} x2={475} y2={155} stroke="#141413" strokeWidth={1.5} />
               <line x1={495} y1={105} x2={515} y2={155} stroke="#141413" strokeWidth={1.5} />
               <rect
@@ -345,12 +424,14 @@ export default function Ch01ConservationScale({ onComplete }: Ch01ConservationSc
 
           <div className="mt-2 flex w-full items-center justify-between border-t border-[#E5E3DC] bg-white px-3 py-2 text-xs">
             <span className="flex items-center gap-1.5 font-medium text-[#141413]">
-              <Scale className="h-4 w-4 text-[#1D4ED8]" />
-              {tally.isBalanced
-                ? 'Mass Conserved! Left = Right'
-                : tally.lhsMass > tally.rhsMass
-                  ? 'Reactant side heavier — adjust coefficients'
-                  : 'Product side heavier — adjust coefficients'}
+              <Scale className="h-4 w-4 text-[#1D4ED8]" strokeWidth={1.5} />
+              {tally.isSimplestBalanced
+                ? 'Mass Conserved in Simplest Ratio'
+                : tally.atomsBalanced && tally.ratioGcd > 1
+                  ? `Balanced at ${tally.ratioGcd}× multiple — simplify ratio`
+                  : tally.lhsMass > tally.rhsMass
+                    ? 'Reactant side heavier — adjust coefficients'
+                    : 'Product side heavier — adjust coefficients'}
             </span>
             <span className="font-mono text-[11px] tabular-nums text-[#575651]">
               {tally.lhsMass} u vs {tally.rhsMass} u
@@ -387,28 +468,49 @@ export default function Ch01ConservationScale({ onComplete }: Ch01ConservationSc
             </div>
           </div>
 
+          {tally.atomsBalanced && tally.ratioGcd > 1 && (
+            <div className="flex items-start gap-2 border border-[#B45309] bg-[#B45309]/10 p-2.5 text-xs text-[#141413]">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#B45309]" strokeWidth={1.5} />
+              <span>
+                Atoms match, but stoichiometric coefficients share a common factor of{' '}
+                <strong>{tally.ratioGcd}</strong>. Divide all coefficients by{' '}
+                <strong>{tally.ratioGcd}</strong> for the simplest whole-number equation.
+              </span>
+            </div>
+          )}
+
           <div className="flex items-center gap-2 pt-2">
             <button
               type="button"
               onClick={handleIgnite}
-              disabled={!tally.isBalanced}
+              disabled={!tally.isSimplestBalanced}
               className={`flex flex-1 items-center justify-center gap-2 border px-4 py-2.5 text-xs font-semibold transition-colors ${
-                tally.isBalanced
+                tally.isSimplestBalanced
                   ? 'border-[#141413] bg-[#047857] text-white hover:bg-[#065F46]'
                   : 'cursor-not-allowed border-[#E5E3DC] bg-[#EFECE3] text-[#575651]'
               }`}
             >
-              <Flame className="h-4 w-4" />
-              <span>{tally.isBalanced ? 'Ignite & Verify Reaction' : 'Balance Scale First'}</span>
+              <Flame className="h-4 w-4" strokeWidth={1.5} />
+              <span>
+                {tally.isSimplestBalanced
+                  ? 'Ignite & Verify Reaction'
+                  : tally.atomsBalanced && tally.ratioGcd > 1
+                    ? `Divide All by ${tally.ratioGcd}`
+                    : 'Balance Scale First'}
+              </span>
             </button>
 
             <button
               type="button"
-              onClick={() => setCoeffs(initialCoeffsFor(level))}
+              onClick={() => {
+                setJustIgnited(false);
+                setShowFirstXpBadge(false);
+                setCoeffs(initialCoeffsFor(level));
+              }}
               aria-label="Reset coefficients"
               className="border border-[#E5E3DC] bg-white p-2.5 text-[#141413] hover:border-[#141413]"
             >
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
             </button>
           </div>
         </div>
@@ -432,7 +534,7 @@ export default function Ch01ConservationScale({ onComplete }: Ch01ConservationSc
                   onClick={() => adjustCoeff(sp.id, -1)}
                   className="border border-[#E5E3DC] bg-white p-1 hover:border-[#141413]"
                 >
-                  <Minus className="h-3.5 w-3.5" />
+                  <Minus className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </button>
                 <span className="min-w-[1.5rem] text-center font-mono text-sm font-semibold tabular-nums">
                   {coeffs[sp.id] ?? 1}
@@ -443,7 +545,7 @@ export default function Ch01ConservationScale({ onComplete }: Ch01ConservationSc
                   onClick={() => adjustCoeff(sp.id, 1)}
                   className="border border-[#E5E3DC] bg-white p-1 hover:border-[#141413]"
                 >
-                  <Plus className="h-3.5 w-3.5" />
+                  <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </button>
                 <span className="ml-1 text-sm">
                   <KatexFormula latex={sp.latex} />
@@ -469,7 +571,7 @@ export default function Ch01ConservationScale({ onComplete }: Ch01ConservationSc
                   onClick={() => adjustCoeff(sp.id, -1)}
                   className="border border-[#E5E3DC] bg-white p-1 hover:border-[#141413]"
                 >
-                  <Minus className="h-3.5 w-3.5" />
+                  <Minus className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </button>
                 <span className="min-w-[1.5rem] text-center font-mono text-sm font-semibold tabular-nums">
                   {coeffs[sp.id] ?? 1}
@@ -480,7 +582,7 @@ export default function Ch01ConservationScale({ onComplete }: Ch01ConservationSc
                   onClick={() => adjustCoeff(sp.id, 1)}
                   className="border border-[#E5E3DC] bg-white p-1 hover:border-[#141413]"
                 >
-                  <Plus className="h-3.5 w-3.5" />
+                  <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </button>
                 <span className="ml-1 text-sm">
                   <KatexFormula latex={sp.latex} />
@@ -491,17 +593,27 @@ export default function Ch01ConservationScale({ onComplete }: Ch01ConservationSc
         </div>
       </div>
 
-      {/* Reaction Observation Card when Ignited */}
+      {/* Reaction Observation Card with KaTeX */}
       {justIgnited && (
         <div
           ref={reactionFlashRef}
           className="border border-[#047857] bg-[#047857]/8 p-4 text-sm text-[#141413]"
         >
           <div className="flex items-center gap-2 font-semibold text-[#047857]">
-            <CheckCircle2 className="h-4 w-4" />
-            <span>Reaction Balanced &amp; Observed (+35 XP)</span>
+            <CheckCircle2 className="h-4 w-4" strokeWidth={1.75} />
+            <span>
+              Reaction Balanced &amp; Observed{showFirstXpBadge ? ' (+35 XP)' : ''}
+            </span>
           </div>
-          <p className="mt-1 text-xs leading-relaxed text-[#141413]">{level.observation}</p>
+          <p className="mt-1.5 text-xs leading-relaxed text-[#141413]">
+            {level.observationSegments.map((seg, idx) =>
+              seg.latex ? (
+                <KatexFormula key={idx} latex={seg.latex} className="mx-0.5" />
+              ) : (
+                <span key={idx}>{seg.text}</span>
+              ),
+            )}
+          </p>
         </div>
       )}
     </div>

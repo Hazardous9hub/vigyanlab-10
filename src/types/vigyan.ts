@@ -1,18 +1,20 @@
 export type UnitId = 'chemistry' | 'biology' | 'optics' | 'electromagnetics' | 'environment';
 
-export type PortalEngine = 'native' | 'playground' | 'unity';
+export type BoardSection = 'Chemistry' | 'Biology' | 'Physics';
 
-export type LensTab = 'play' | 'theory' | 'scientists';
+export type PortalEngine = 'native' | 'playground';
+
+export type StudioTab = 'slides' | 'experiment' | 'game' | 'video' | 'scientists';
 
 export interface IslandMeta {
   id: UnitId;
   roman: string;
   name: string;
   unitLabel: string;
+  boardSection: BoardSection;
+  marksWeight: number;
   accent: string;
-  position: [number, number, number];
   mapPos: { x: number; y: number };
-  radius: number;
 }
 
 export interface EquationEntry {
@@ -27,6 +29,63 @@ export interface WhyDrawerItem {
   answer: string;
 }
 
+export interface SlideCheck {
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+  explanationLatex?: string;
+  xpReward: number;
+}
+
+export interface ConceptSlide {
+  id: string;
+  eyebrow: string;
+  title: string;
+  body: string;
+  formulaLatex?: string;
+  whyDrawer?: WhyDrawerItem;
+  check?: SlideCheck;
+}
+
+export interface VideoChapterMark {
+  timeSec: number;
+  label: string;
+}
+
+export interface VideoCheckpoint {
+  id: string;
+  atTimeSec: number;
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+  explanationLatex?: string;
+  xpReward: number;
+}
+
+export interface VideoLesson {
+  title: string;
+  embedUrl?: string;
+  durationLabel: string;
+  chapters: VideoChapterMark[];
+  checkpoints: VideoCheckpoint[];
+}
+
+export type GameConfig =
+  | {
+      mode: 'iframe';
+      path: string;
+      title: string;
+      instructions: string;
+    }
+  | {
+      mode: 'native';
+      componentKey: string;
+      title: string;
+      instructions: string;
+    };
+
 export interface ScientistEntry {
   name: string;
   origin: 'Indian' | 'Global';
@@ -40,13 +99,12 @@ export interface ChapterMeta {
   title: string;
   unitId: UnitId;
   engine: PortalEngine;
-  phase1Ready: boolean;
+  hasNativeLab: boolean;
   experienceTitle: string;
   experienceSummary: string;
-  playgroundPath?: string;
-  unityBuildPath?: string;
-  promptSeed?: string;
-  portalPosition: [number, number, number];
+  gameConfig: GameConfig;
+  videoLesson: VideoLesson;
+  slides: ConceptSlide[];
   mapPos: { x: number; y: number };
   equations: EquationEntry[];
   underTheHood: string[];
@@ -58,7 +116,9 @@ export interface VigyanProgress {
   xp: number;
   completedChapters: number[];
   visitedChapters: number[];
-  scores: Record<number, number>;
+  slidesReadIds: string[];
+  checkpointsPassedIds: string[];
+  chapterBestScores: Record<number, number>;
 }
 
 export interface PlaygroundXpMessage {
