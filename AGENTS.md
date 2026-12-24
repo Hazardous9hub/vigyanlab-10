@@ -1,15 +1,15 @@
 # AGENTS.md — VigyanLab 10 Repository Rules
 
 ## Architecture & Stack
-- **Pure 2D Web App:** React 19, TypeScript (`strict: true`, zero `any`), Vite 8 (Rolldown), Tailwind CSS v4, `animejs` v5, `lenis`, `katex`, `@lucasmarkes/hairline`, `lucide-react`.
-- **Banned Dependencies:** Never install or import `three`, `@react-three/*`, `react-unity-webgl`, Redux, or heavy UI kits that fight Tailwind v4.
-- **State:** Client-side React state + `localStorage` (`vigyanlab10_progress_v1`). Always merge persisted state defensively so schema additions never crash returning students.
+- **Interactive 2D/3D Web App:** React 19, TypeScript (`strict: true`, zero `any`), Vite 8 (Rolldown), Tailwind CSS v4, `shadcn/ui` Tailwind primitives, `animejs` v5, `lenis`, `motion`, `gsap`, `three`, `katex`, `@lucasmarkes/hairline`, `lucide-react`, `@supabase/supabase-js`.
+- **Banned Dependencies:** Never install or import `react-unity-webgl`, Redux, or heavy non-Tailwind UI kits that fight Tailwind v4.
+- **State:** Supabase (`students`, `student_progress`, `activity_attempts` via `SECURITY DEFINER` RPCs) with defensive client-side `localStorage` fallback (`vigyanlab10_progress_v1`, `vigyanlab10_student_v1`) so offline/guest sessions and legacy schemas never crash.
 
 ## Visual & Accessibility Standards
-- **Palette:** Paper `#FAF9F6` | Surface `#FFFFFF` | Subtle `#F3F1EB` | Ink `#141413` | Muted `#575651` | Border `1px solid #E5E3DC`.
-- **Unit Accents:** Chemistry `#1D4ED8`, Biology `#047857`, Physics `#D9381E`, Environment `#B45309`.
+- **Palette:** Light archival paper base (`#FAF9F6`) with per-chapter warm tinted paper surfaces (`#FFFFFF` / tinted surface, `#141413` Ink, `#575651` Muted, `1px solid #E5E3DC`, `>= 4.5:1` text contrast).
+- **Unit Accents:** Chemistry `#1D4ED8`, Biology `#047857`, Physics `#D9381E`, Environment `#B45309` (plus chapter-specific accents).
 - **Anti-AI-Slop:** No dark-mode neon gradients, no frosted glassmorphism SaaS cards, no emojis in buttons/headings/tabs.
-- **Responsive & Motion:** Test `1440px` and `390px` (zero horizontal overflow). Respect `prefers-reduced-motion`. Always wrap `animejs` v5 calls in `createScope()` with `scope.revert()` cleanup inside `useEffect()`.
+- **Responsive & Motion:** Test `1440px` and `390px` (zero horizontal overflow). Respect `prefers-reduced-motion`. Always wrap `animejs` v5 calls in `createScope()` with `scope.revert()` cleanup inside `useEffect()`, and follow [MOTION_PRINCIPLES.md](./MOTION_PRINCIPLES.md).
 
 ## Scientific & Deployment Invariants
 - **KaTeX Rule:** Every formula, ion, and chemical equation must render via `KatexFormula.tsx` (no raw Unicode subscripts/superscripts).
