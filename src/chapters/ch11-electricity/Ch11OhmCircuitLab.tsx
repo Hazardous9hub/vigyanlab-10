@@ -220,16 +220,16 @@ export default function Ch11OhmCircuitLab({ onComplete }: Ch11OhmCircuitLabProps
               </g>
             )}
 
-            {/* Animated Current Flow Nodes */}
+            {/* Animated Current Flow Nodes (always on exposed wire segments) */}
             {[
               { x: 115, y: 45 },
-              { x: 280, y: 45 },
-              { x: 455, y: 45 },
+              { x: 445, y: 45 },
               { x: 490, y: 120 },
+              { x: 165, y: 195 },
             ].map((pt, i) => (
               <circle
                 key={i}
-                className="current-dot"
+                className="current-dot svg-origin-center"
                 cx={pt.x}
                 cy={pt.y}
                 r={5}

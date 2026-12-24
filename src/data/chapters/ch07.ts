@@ -1,0 +1,230 @@
+import type { ChapterMeta } from '../../types/vigyan';
+
+export const chapter: ChapterMeta = {
+  id: 7,
+  slug: 'ch07-organisms-reproduce',
+  title: 'How do Organisms Reproduce?',
+  unitId: 'biology',
+  engine: 'native',
+  hasNativeLab: false,
+  experienceTitle: 'Botanical & Cellular Reproduction Atlas',
+  experienceSummary:
+    'Compare binary fission, budding, fragmentation, spore formation, double fertilization in flowers, and human reproduction.',
+  gameConfig: {
+    mode: 'native',
+    componentKey: 'ch07-puzzle',
+    title: 'Asexual & Sexual Reproduction Check',
+    instructions: 'Differentiate asexual modes, floral fertilization, and ploidy conservation.',
+  },
+  mapPos: { x: 56, y: 11 },
+  slides: [
+    {
+      id: 'ch07-s1',
+      eyebrow: 'DNA Copying & Variation',
+      title: 'Why Exact Copies Still Show Useful Variations',
+      body: 'Biochemical DNA replication is reliable yet not error-free. Slight variations in offspring create resilience so a population can survive sudden temperature or water shifts in its niche.',
+    },
+    {
+      id: 'ch07-s2',
+      eyebrow: 'Asexual Modes',
+      title: 'Fission, Fragmentation, Regeneration, Budding & Spores',
+      body: 'Amoeba divides by binary fission; Plasmodium uses multiple fission; Hydra uses budding; Planaria can regenerate from cut pieces; Rhizopus produces tough sporangial spores.',
+    },
+    {
+      id: 'ch07-s3',
+      eyebrow: 'Flowering Plants',
+      title: 'Pollination, Pollen Tube & Seed Formation',
+      body: 'Pollen lands on the stigma and grows a pollen tube down the style to the ovule. After fertilization, the ovule develops into a seed and the ovary ripens into a fruit.',
+      formulaLatex: String.raw`\text{Germ Cell } (n) + \text{Germ Cell } (n) \rightarrow \text{Zygote } (2n)`,
+      check: {
+        question: 'After fertilization in an angiosperm flower, which structure turns into the seed?',
+        options: ['Ovule', 'Sepal', 'Petal'],
+        correctIndex: 0,
+        explanation: 'The fertilized ovule develops a tough coat and becomes the seed while the ovary forms the fruit.',
+        xpReward: 15,
+      },
+    },
+    {
+      id: 'ch07-s4',
+      eyebrow: 'Human Reproduction',
+      title: 'Meiosis, Placenta & Reproductive Health',
+      body: 'Meiosis halves chromosome count in gametes so fertilization restores diploid DNA. The disc-shaped placenta supplies glucose and oxygen from mother to embryo and removes wastes.',
+    },
+  ],
+  videoLesson: {
+    title: 'Asexual Modes, Floral Fertilization & Reproductive Health (NCERT Ch. 7)',
+    durationLabel: '16 min',
+    chapters: [
+      { timeSec: 0, label: 'DNA Copying & Asexual Reproduction' },
+      { timeSec: 320, label: 'Sexual Reproduction in Flowering Plants' },
+      { timeSec: 640, label: 'Human Reproduction & Contraception' },
+    ],
+    checkpoints: [
+      {
+        id: 'ch07-v1',
+        atTimeSec: 170,
+        question: 'Which organism reproduces by multiple fission inside a protective cyst?',
+        options: ['Plasmodium', 'Hydra', 'Spirogyra'],
+        correctIndex: 0,
+        explanation: 'Plasmodium divides into many daughter cells simultaneously via multiple fission.',
+        xpReward: 20,
+      },
+      {
+        id: 'ch07-v2',
+        atTimeSec: 470,
+        question: 'Which part of a flower produces male pollen grains?',
+        options: ['Anther (Stamen)', 'Ovary (Pistil)', 'Sepal'],
+        correctIndex: 0,
+        explanation: 'The stamen consists of filament and anther, where pollen grains form.',
+        xpReward: 20,
+      },
+      {
+        id: 'ch07-v3',
+        atTimeSec: 760,
+        question: 'Which contraceptive method prevents sexually transmitted infections (STIs) in addition to pregnancy?',
+        options: ['Barrier method (Condoms)', 'Oral hormonal pills', 'Copper-T'],
+        correctIndex: 0,
+        explanation: 'Barrier methods block fluid transfer and reduce STI transmission.',
+        xpReward: 20,
+      },
+    ],
+  },
+  equations: [
+    { label: 'Ploidy Conservation in Sexual Reproduction', latex: String.raw`\text{Germ Cell } (n) + \text{Germ Cell } (n) \rightarrow \text{Zygote } (2n)` },
+  ],
+  underTheHood: [
+    'DNA copying introduces slight variations that enable species survival if ecological niches shift.',
+    'Meiosis halves chromosome counts in gametes so fertilization restores diploid content.',
+  ],
+  whyDrawers: [
+    {
+      question: 'Why is variation beneficial to a species over time?',
+      answer: 'If environmental temperature or water availability changes abruptly, certain variants may survive and preserve the population.',
+    },
+  ],
+  scientists: [
+    {
+      name: 'Panchanan Maheshwari',
+      origin: 'Indian',
+      era: '1904–1966',
+      contribution: 'Father of Indian Plant Embryology; pioneered test-tube fertilization of angiosperms.',
+    },
+    {
+      name: 'Eduard Strasburger',
+      origin: 'Global',
+      era: '1844–1912',
+      contribution: 'Described nuclear division phases and fertilization mechanisms in flowering plants.',
+    },
+  ],
+  activities: [
+    {
+      id: 'ch07-act-budding',
+      ncertRef: 'NCERT Activities 7.1 & 7.2',
+      title: 'Budding in Sugar-Fed Yeast vs. Spore Growth in Rhizopus Bread Mould',
+      sceneKey: 'stomata',
+      beforeLabel: 'Dormant Sugar Solution + Dry Bread Slice',
+      beforeHex: '#FEF3C7',
+      afterLabel: 'Outgrowth Yeast Buds & Hyphae Black Sporangia Spores',
+      afterHex: '#78350F',
+      equationLatex: String.raw`\text{Asexual Modes}: \text{Budding (Yeast)} \;\mid\; \text{Spore Formation (Rhizopus)}`,
+      steps: [
+        'Dissolve yeast granules inside 10% warm sugar solution and inspect a drop under microscope after 2 hours: small lateral buds sprout from parent cells.',
+        'Keep a moistened slice of bread sealed in darkness for 3–4 days: white cottony hyphae spread across the bread.',
+        'Tiny dark blob-on-stick sporangia mature and burst to release protective spores ready to germinate on damp surfaces.',
+      ],
+      whyHappens: 'Protective sporangia walls safeguard spores through heat/dryness, whereas nutrient-rich yeast cells multiply swiftly by budding.',
+      boardResult: 'Always distinguish multicellular hyphae sporangia (Rhizopus) from unicellular budding (Yeast).',
+    },
+  ],
+  pyqs: [
+    {
+      id: 'ch07-pyq-1',
+      year: 'CBSE 2024',
+      marks: 1,
+      question: 'After fertilization inside a flower, which floral part develops into the fruit and which into the seed?',
+      options: [
+        'Ovary grows into Fruit; Ovule develops into Seed',
+        'Anther becomes Fruit; Stigma becomes Seed',
+        'Petal becomes Fruit; Sepal becomes Seed',
+      ],
+      correctIndex: 0,
+      answer: 'The ovary wall swells into the protective fruit while fertilized ovules form tough seeds containing the embryo (plumule + radicle).',
+      hint: 'Ovary = Fruit outer coat; Ovule = inner Seed.',
+    },
+    {
+      id: 'ch07-pyq-2',
+      year: 'CBSE 2023',
+      marks: 3,
+      question: 'How does human placenta nourish the developing embryo inside the uterus?',
+      answer: 'The disc-shaped placenta embeds in the uterine wall with villi on the embryo side and maternal blood spaces: glucose and oxygen diffuse from mother to embryo, while embryonic wastes transfer out.',
+      hint: 'Mention villi increasing surface area for glucose, O2, and waste exchange.',
+    },
+    {
+      id: 'ch07-pyq-3',
+      year: 'CBSE 2022',
+      marks: 3,
+      question: 'Give one reason why testes lie suspended inside the scrotum outside the human abdominal cavity.',
+      answer: 'Sperm formation requires a temperature slightly lower (about 2–3 degrees C lower) than normal internal body temperature.',
+      hint: 'Compare enzymatic optimal temperature for spermatogenesis vs body temperature.',
+    },
+  ],
+  games: {
+    matchPairs: [
+      { id: 'm1', prompt: 'Multiple fission in Plasmodium', match: 'Malaria parasite splitting inside cyst' },
+      { id: 'm2', prompt: 'Vegetative leaf notch buds', match: 'Bryophyllum leaf propagation' },
+      { id: 'm3', prompt: 'Regeneration from cut fragments', match: 'Planaria & Hydra specialised cells' },
+      { id: 'm4', prompt: 'Male & female germ cell fusion', match: 'Fertilization restoring 2n zygote' },
+    ],
+    fillBlocks: [
+      {
+        id: 'f1',
+        prompt: 'In human females, fertilization normally happens inside the [ ____ ] (fallopian tube) before uterus implantation.',
+        answer: 'Oviduct',
+        options: ['Oviduct', 'Cervix', 'Prostate gland'],
+        hint: 'Egg travels from ovary into this paired tube.',
+      },
+      {
+        id: 'f2',
+        prompt: 'Surgical contraception blocking the sperm path is called vasectomy, while blocking oviducts in females is [ ____ ].',
+        answer: 'Tubectomy',
+        options: ['Tubectomy', 'Fragmentation', 'Pollination'],
+        hint: 'Named directly after cutting/tying fallopian tubes.',
+      },
+    ],
+    treasureClues: [
+      {
+        id: 't1',
+        clue: 'Clue 1: Unpaired floral carpel/pistil parts where female ovules wait.',
+        answer: 'Stigma, Style, and Ovary',
+        options: ['Stigma, Style, and Ovary', 'Anther and Filament', 'Petals and Sepals'],
+      },
+      {
+        id: 't2',
+        clue: 'Clue 2: Bacterial STI example and Viral STI example in NCERT Ch. 7.',
+        answer: 'Gonorrhoea/Syphilis (bacterial) & Warts/HIV-AIDS (viral)',
+        options: ['Gonorrhoea/Syphilis (bacterial) & Warts/HIV-AIDS (viral)', 'Malaria & Dengue', 'Goitre & Diabetes'],
+      },
+    ],
+    crossword: {
+      rows: 8,
+      cols: 7,
+      clues: [
+        { number: 1, direction: 'across', row: 1, col: 0, answer: 'ZYGOTE', clue: 'Diploid single cell formed when gametes fuse' },
+        { number: 2, direction: 'down', row: 1, col: 3, answer: 'OVARY', clue: 'Swollen flower base maturing into fruit' },
+        { number: 3, direction: 'across', row: 3, col: 1, answer: 'STAMEN', clue: 'Male floral organ made of filament and anther' },
+        { number: 4, direction: 'down', row: 3, col: 1, answer: 'SPORE', clue: 'Thick-walled Rhizopus reproductive unit inside sporangium' },
+      ],
+    },
+    sequencePuzzle: {
+      id: 'ch07-seq',
+      title: 'Order Angiosperm Floral Pollination to Seed Formation',
+      steps: [
+        'Pollen grain transfers from anther to sticky stigma (pollination)',
+        'Pollen tube grows down the style toward the ovary ovule',
+        'Male germ cell fuses with egg cell inside ovule forming 2n zygote',
+        'Ovule develops tough seed coat while ovary swells into fruit',
+      ],
+      hint: 'Pollination on stigma -> Pollen tube -> Fertilization -> Fruit & Seed.',
+    },
+  },
+};

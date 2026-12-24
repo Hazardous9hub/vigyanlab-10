@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { Fragment, useMemo } from 'react';
 import katex from 'katex';
 
 interface KatexFormulaProps {
@@ -34,5 +34,20 @@ export function KatexFormula({ latex, displayMode = false, className = '' }: Kat
       className={`inline-block align-middle text-[#141413] ${className}`}
       dangerouslySetInnerHTML={{ __html: html }}
     />
+  );
+}
+
+/** Renders plain text containing inline `$...$` KaTeX segments. */
+export function RichTextWithMath({ text, className = '' }: { text: string; className?: string }) {
+  const parts = useMemo(() => text.split(/(\$[^$]+\$)/g), [text]);
+  return (
+    <span className={className}>
+      {parts.map((part, idx) => {
+        if (part.startsWith('$') && part.endsWith('$') && part.length > 2) {
+          return <KatexFormula key={idx} latex={part.slice(1, -1)} />;
+        }
+        return <Fragment key={idx}>{part}</Fragment>;
+      })}
+    </span>
   );
 }

@@ -1,0 +1,231 @@
+import type { ChapterMeta } from '../../types/vigyan';
+
+export const chapter: ChapterMeta = {
+  id: 6,
+  slug: 'ch06-control-coordination',
+  title: 'Control and Coordination',
+  unitId: 'biology',
+  engine: 'native',
+  hasNativeLab: false,
+  experienceTitle: 'Reflex Arc & Auxin Tropism Explorer',
+  experienceSummary:
+    'Trace synaptic neural impulses, forebrain/midbrain/hindbrain roles, plant tropisms, and endocrine feedback.',
+  gameConfig: {
+    mode: 'native',
+    componentKey: 'ch06-puzzle',
+    title: 'Neuron & Hormone Feedback Check',
+    instructions: 'Identify reflex arc pathways, plant hormones, and endocrine regulation.',
+  },
+  mapPos: { x: 48, y: 9 },
+  slides: [
+    {
+      id: 'ch06-s1',
+      eyebrow: 'Reflex Arc',
+      title: 'Rapid Spinal Cord Protection Loop',
+      body: 'Touch a hot plate and receptors send an electrical impulse along a sensory neuron to the spinal cord, which relays via an interneuron to a motor neuron—contracting the muscle before conscious thought finishes.',
+      formulaLatex: String.raw`\text{Receptor} \rightarrow \text{Sensory Neuron} \rightarrow \text{Spinal Cord} \rightarrow \text{Motor Neuron} \rightarrow \text{Effector}`,
+    },
+    {
+      id: 'ch06-s2',
+      eyebrow: 'Synapse & Brain',
+      title: 'Neurotransmitter Crossing & Brain Divisions',
+      body: 'At a synapse, an electrical impulse releases chemical neurotransmitters across the gap to trigger an electrical impulse in the next dendrite. Forebrain controls thinking; cerebellum coordinates posture and balance; medulla manages involuntary breathing and heartbeat.',
+    },
+    {
+      id: 'ch06-s3',
+      eyebrow: 'Plant Coordination',
+      title: 'Auxin Phototropism & Growth Hormones',
+      body: 'When light shines from one side, Auxin diffuses to the shady side of the shoot tip, stimulating cell elongation there and bending the shoot toward light. Abscisic acid inhibits growth and induces wilting.',
+      check: {
+        question: 'Which plant hormone promotes cell division rapidly in fruits and seeds?',
+        options: ['Cytokinin', 'Abscisic acid', 'Adrenaline'],
+        correctIndex: 0,
+        explanation: 'Cytokinins stimulate cell division, while auxin promotes elongation and abscisic acid inhibits growth.',
+        xpReward: 15,
+      },
+    },
+    {
+      id: 'ch06-s4',
+      eyebrow: 'Endocrine Feedback',
+      title: 'Thyroxin, Adrenaline & Insulin Regulation',
+      body: 'Hormones act via blood feedback loops. When blood sugar rises, pancreatic cells detect it and secrete more insulin; as sugar falls, insulin secretion decreases automatically.',
+    },
+  ],
+  videoLesson: {
+    title: 'Reflex Arc, Brain Regions & Plant/Animal Hormones (NCERT Ch. 6)',
+    durationLabel: '14 min',
+    chapters: [
+      { timeSec: 0, label: 'Neuron Structure & Reflex Arc' },
+      { timeSec: 270, label: 'Human Brain & Plant Tropisms' },
+      { timeSec: 540, label: 'Endocrine Glands & Feedback Loops' },
+    ],
+    checkpoints: [
+      {
+        id: 'ch06-v1',
+        atTimeSec: 150,
+        question: 'At a synapse, electrical signals convert into:',
+        options: ['Chemical neurotransmitters', 'Magnetic fields', 'Sound waves'],
+        correctIndex: 0,
+        explanation: 'Chemical messengers cross the microscopic synaptic cleft to stimulate the next neuron.',
+        xpReward: 20,
+      },
+      {
+        id: 'ch06-v2',
+        atTimeSec: 380,
+        question: 'Which part of the hindbrain maintains posture, balance, and precision of voluntary actions?',
+        options: ['Cerebellum', 'Medulla', 'Olfactory lobe'],
+        correctIndex: 0,
+        explanation: 'The cerebellum coordinates muscular precision, riding a bicycle, and body balance.',
+        xpReward: 20,
+      },
+      {
+        id: 'ch06-v3',
+        atTimeSec: 650,
+        question: 'Why is iodised salt recommended in the diet?',
+        options: [
+          'Iodine is essential for the thyroid gland to synthesize thyroxin',
+          'Iodine directly digests carbohydrates',
+          'Iodine replaces insulin in the bloodstream',
+        ],
+        correctIndex: 0,
+        explanation: 'Deficiency of iodine impairs thyroxin production, causing goitre.',
+        xpReward: 20,
+      },
+    ],
+  },
+  equations: [
+    { label: 'Reflex Arc Signal Route', latex: String.raw`\text{Receptor} \rightarrow \text{Sensory Neuron} \rightarrow \text{Spinal Cord} \rightarrow \text{Motor Neuron} \rightarrow \text{Effector}` },
+  ],
+  underTheHood: [
+    'Synapses convert electrical impulses into chemical neurotransmitters across the gap.',
+    'Forebrain governs cognition; cerebellum and medulla handle balance and involuntary vital functions.',
+    'Endocrine glands regulate Insulin, Adrenaline, and Thyroxin via negative feedback.',
+  ],
+  whyDrawers: [
+    {
+      question: 'How does Auxin cause a shoot to bend toward light?',
+      answer: 'Auxin moves toward the shaded side of the shoot, making shaded cells grow longer and bending the stem toward light.',
+    },
+  ],
+  scientists: [
+    {
+      name: 'Sir Jagadish Chandra Bose',
+      origin: 'Indian',
+      era: '1858–1937',
+      contribution: 'Invented the Crescograph to measure plant growth and electrical responses to stimuli.',
+    },
+    {
+      name: 'Santiago Ramón y Cajal',
+      origin: 'Global',
+      era: '1852–1934',
+      contribution: 'Established the neuron doctrine proving the nervous system consists of discrete signaling cells.',
+    },
+  ],
+  activities: [
+    {
+      id: 'ch06-act-phototropism',
+      ncertRef: 'NCERT Activity 6.2',
+      title: 'Conical Flask Seedling Bending Toward Unilateral Sunlight',
+      sceneKey: 'stomata',
+      beforeLabel: 'Upright Germinating Shoot Inside Dark Box',
+      beforeHex: '#4ADE80',
+      afterLabel: 'Shoot Curved Toward Open Window Light; Roots Away',
+      afterHex: '#15803D',
+      equationLatex: String.raw`\text{Light on Tip} \rightarrow \text{Auxin Moves to Shaded Side} \rightarrow \text{Shoot Bends Toward Light}`,
+      steps: [
+        'Place a freshly germinated bean flask inside a cardboard box opened only on one window side facing sunlight.',
+        'Auxin hormone synthesised at the shoot tip migrates away toward the shaded side of the stem.',
+        'Shaded-side cells grow longer faster than sunlit cells, causing visible positive phototropic bending toward light.',
+      ],
+      whyHappens: 'Differential Auxin accumulation stretches shaded cells disproportionately compared with illuminated stem cells.',
+      boardResult: 'Shoots show positive phototropism (negative geotropism); roots show positive geotropism and hydrotropism.',
+    },
+  ],
+  pyqs: [
+    {
+      id: 'ch06-pyq-1',
+      year: 'CBSE 2024',
+      marks: 1,
+      question: 'Which part of the human brain regulates precision posture, walking in a straight line, and cycling balance?',
+      options: ['Cerebellum (Hindbrain)', 'Medulla only', 'Olfactory lobe', 'Spinal cord'],
+      correctIndex: 0,
+      answer: 'The cerebellum in the hindbrain coordinates voluntary muscle posture and balance; medulla regulates involuntary heartbeat and breathing.',
+      hint: 'Separate voluntary posture/precision (Cerebellum) from involuntary breathing (Medulla).',
+    },
+    {
+      id: 'ch06-pyq-2',
+      year: 'CBSE 2023',
+      marks: 3,
+      question: 'Why are electrical signals supplemented by chemical synapses between neurons? How do endocrine hormones reach target organs?',
+      answer: 'At synapses, neurotransmitters bridge the microscopic synaptic cleft cleanly. Endocrine glands secrete hormones directly into bloodstream circulation to coordinate distant slow systemic responses.',
+      hint: 'Think of synapse cleft neurotransmitters vs blood-borne hormones.',
+    },
+    {
+      id: 'ch06-pyq-3',
+      year: 'CBSE 2021',
+      marks: 3,
+      question: 'How does adrenaline prepare the human body to tackle an acute fight-or-flight emergency?',
+      answer: 'Adrenal glands release adrenaline into blood: heart beats faster supplying skeletal muscles more O2, breathing deepens, and digestive/skin arterioles constrict diverting blood flow to limbs.',
+      hint: 'List heart rate, breathing rate, and blood flow redirection.',
+    },
+  ],
+  games: {
+    matchPairs: [
+      { id: 'm1', prompt: 'Insulin deficiency', match: 'Diabetes (elevated blood sugar)' },
+      { id: 'm2', prompt: 'Growth promoter at shoot tip', match: 'Auxin (phototropism)' },
+      { id: 'm3', prompt: 'Stress hormone inhibiting growth', match: 'Abscisic acid (wilting of leaves)' },
+      { id: 'm4', prompt: 'Pollen tube growing toward ovule', match: 'Chemotropism' },
+    ],
+    fillBlocks: [
+      {
+        id: 'f1',
+        prompt: 'Touch-me-not (Mimosa pudica) leaves fold instantaneously upon contact due to rapid [ ____ ] rather than growth.',
+        answer: 'Water turgor loss in pulvinus cells',
+        options: ['Water turgor loss in pulvinus cells', 'Cell division growth', 'Spinal cord neurons'],
+        hint: 'Plants use electro-chemical signals shifting internal water amount.',
+      },
+      {
+        id: 'f2',
+        prompt: 'Nerve impulses always travel unidirectionally from axon ending of one neuron across the synapse toward [ ____ ] of the next.',
+        answer: 'Dendrite',
+        options: ['Dendrite', 'Myelin sheath only', 'Nephrons'],
+        hint: 'Which branch receives neurotransmitter chemicals?',
+      },
+    ],
+    treasureClues: [
+      {
+        id: 't1',
+        clue: 'Clue 1: Mineral element needed in diet so thyroid glands synthesise thyroxin safely.',
+        answer: 'Iodine',
+        options: ['Iodine', 'Iron only', 'Mercury'],
+      },
+      {
+        id: 't2',
+        clue: 'Clue 2: Cytokinin hormones concentrate heavily here to promote rapid cell division.',
+        answer: 'Fruits and developing seeds',
+        options: ['Fruits and developing seeds', 'Dead heartwood bark', 'Root cap stone cells'],
+      },
+    ],
+    crossword: {
+      rows: 8,
+      cols: 8,
+      clues: [
+        { number: 1, direction: 'across', row: 1, col: 0, answer: 'AUXIN', clue: 'Plant hormone accumulating on the shaded shoot side' },
+        { number: 2, direction: 'down', row: 1, col: 4, answer: 'NEURON', clue: 'Structural signaling cell of the nervous system' },
+        { number: 3, direction: 'across', row: 4, col: 3, answer: 'BRAIN', clue: 'Central coordinating organ protected by cranium' },
+        { number: 4, direction: 'down', row: 2, col: 6, answer: 'GOITRE', clue: 'Swollen neck disorder caused by iodine deficiency' },
+      ],
+    },
+    sequencePuzzle: {
+      id: 'ch06-seq',
+      title: 'Order the Instantaneous Spinal Reflex Arc Path',
+      steps: [
+        'Heat receptor in finger skin detects painful hot stimulus',
+        'Sensory neuron conducts electrical impulse to spinal cord',
+        'Spinal relay neuron routes signal directly to motor neuron',
+        'Motor neuron triggers arm flexor muscle effector to pull hand away',
+      ],
+      hint: 'Receptor -> Sensory -> Spinal Cord -> Motor -> Effector.',
+    },
+  },
+};

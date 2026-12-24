@@ -1,0 +1,242 @@
+import type { ChapterMeta } from '../../types/vigyan';
+
+export const chapter: ChapterMeta = {
+  id: 12,
+  slug: 'ch12-magnetic-effects',
+  title: 'Magnetic Effects of Electric Current',
+  unitId: 'electromagnetics',
+  engine: 'native',
+  hasNativeLab: false,
+  experienceTitle: 'Compass, Solenoid & Domestic Wiring Lab',
+  experienceSummary:
+    'Explore magnetic field lines, Right-Hand Thumb Rule, Fleming’s Left-Hand Rule, and domestic fuse/earthing safety.',
+  gameConfig: {
+    mode: 'native',
+    componentKey: 'ch12-puzzle',
+    title: 'Electromagnetism & Safety Check',
+    instructions: 'Apply field-line rules, force directions, and Indian domestic wiring standards.',
+  },
+  mapPos: { x: 75, y: 80 },
+  slides: [
+    {
+      id: 'ch12-s1',
+      eyebrow: 'Magnetic Field Lines',
+      title: 'Closed Loops That Never Intersect',
+      body: 'Magnetic field lines emerge from the North pole and enter the South pole outside a magnet, continuing from South to North inside to form closed loops. Closer spacing indicates a stronger field.',
+      whyDrawer: {
+        question: 'Why do two magnetic field lines never intersect?',
+        answer: 'At an intersection, a compass needle would have to point in two directions simultaneously, which is physically impossible.',
+      },
+    },
+    {
+      id: 'ch12-s2',
+      eyebrow: 'Right-Hand Thumb Rule & Solenoid',
+      title: 'Circular Field Around Current & Uniform Solenoid Core',
+      body: 'Point your right thumb along current direction and curled fingers show concentric magnetic field lines. Inside a long solenoid, field lines are parallel and uniform, creating an electromagnet.',
+      formulaLatex: String.raw`B_{\text{solenoid}} \propto n\,I`,
+    },
+    {
+      id: 'ch12-s3',
+      eyebrow: 'Force on Current (CBSE 2026–27)',
+      title: 'Fleming’s Left-Hand Rule (Motors & EMI Excluded)',
+      body: 'A current-carrying conductor in a magnetic field experiences a perpendicular force given by Fleming’s Left-Hand Rule (Thumb = Force, Forefinger = Field, Middle finger = Current). Note: Electric motors, electromagnetic induction, and generators are excluded in CBSE 2026–27.',
+      formulaLatex: String.raw`\vec{F} \perp \vec{I},\;\vec{B}\quad\text{(Fleming's Left-Hand Rule)}`,
+      check: {
+        question: 'In Fleming’s Left-Hand Rule, what does the forefinger indicate?',
+        options: ['Direction of Magnetic Field', 'Direction of Current', 'Direction of Mechanical Force'],
+        correctIndex: 0,
+        explanation: 'Forefinger = Field, Central finger = Current, Thumb = Force (Motion).',
+        xpReward: 15,
+      },
+    },
+    {
+      id: 'ch12-s4',
+      eyebrow: 'Domestic Electric Circuits',
+      title: 'Live, Neutral, Earth & Overloading Protection',
+      body: 'Indian mains supply 220 V AC at 50 Hz via Live (red/brown), Neutral (black/blue), and Earth (green) wires. Earthing leaks stray current safely to ground; a Fuse or MCB melts/trips during overloading or short-circuiting.',
+      formulaLatex: String.raw`V_{\text{mains}} = 220\text{ V},\quad f_{\text{AC}} = 50\text{ Hz}`,
+    },
+  ],
+  videoLesson: {
+    title: 'Magnetic Fields, Solenoids & Domestic Safety (NCERT Ch. 12)',
+    durationLabel: '14 min',
+    chapters: [
+      { timeSec: 0, label: 'Field Lines & Right-Hand Thumb Rule' },
+      { timeSec: 260, label: 'Solenoid & Fleming’s Left-Hand Rule' },
+      { timeSec: 520, label: 'AC vs. DC & Domestic Wiring Safety' },
+    ],
+    checkpoints: [
+      {
+        id: 'ch12-v1',
+        atTimeSec: 150,
+        question: 'Inside a current-carrying long straight solenoid, the magnetic field is:',
+        options: ['Uniform and parallel at all interior points', 'Zero at the axis', 'Strongest only outside the coils'],
+        correctIndex: 0,
+        explanation: 'Parallel equally spaced lines inside a solenoid indicate a nearly uniform magnetic field.',
+        xpReward: 20,
+      },
+      {
+        id: 'ch12-v2',
+        atTimeSec: 390,
+        question: 'What is the frequency of alternating current supplied to homes in India?',
+        options: ['50 Hz', '60 Hz', '100 Hz'],
+        correctIndex: 0,
+        explanation: 'Indian domestic AC reverses direction 100 times per second (50 full cycles per second).',
+        xpReward: 20,
+      },
+      {
+        id: 'ch12-v3',
+        atTimeSec: 630,
+        question: 'What is the primary safety purpose of the green Earth wire?',
+        options: [
+          'Provides a low-resistance path so metallic appliance bodies stay at earth potential',
+          'Increases voltage to heavy appliances',
+          'Replaces the neutral wire in lighting circuits',
+        ],
+        correctIndex: 0,
+        explanation: 'If live insulation fails on a metallic appliance body, earth wire trips the fuse safely instead of shocking the user.',
+        xpReward: 20,
+      },
+    ],
+  },
+  equations: [
+    { label: 'Force Direction & Domestic Mains', latex: String.raw`\vec{F} \perp \vec{I},\; \vec{B}\text{ (Fleming's Left-Hand Rule)}, \qquad 220\text{ V},\; 50\text{ Hz AC}` },
+  ],
+  underTheHood: [
+    'Magnetic field lines form closed loops and never cross.',
+    'Domestic wiring pairs Live, Neutral, and Earth insulation with Fuse/MCB protection (motor/EMI/generator excluded per CBSE 2026–27).',
+  ],
+  whyDrawers: [
+    {
+      question: 'Why do two magnetic field lines never cross each other?',
+      answer: 'A compass needle at an intersection cannot point along two tangents simultaneously.',
+    },
+  ],
+  scientists: [
+    {
+      name: 'Sir Jagadish Chandra Bose',
+      origin: 'Indian',
+      era: '1858–1937',
+      contribution: 'Advanced early electromagnetic wave detectors and millimeter-wave physics in Kolkata.',
+    },
+    {
+      name: 'Hans Christian Oersted',
+      origin: 'Global',
+      era: '1777–1851',
+      contribution: 'Discovered in 1820 that electric current deflects a nearby magnetic compass needle.',
+    },
+    {
+      name: 'André-Marie Ampère',
+      origin: 'Global',
+      era: '1775–1836',
+      contribution: 'Formulated quantitative laws relating electric currents and magnetic forces.',
+    },
+  ],
+  activities: [
+    {
+      id: 'ch12-act-force',
+      ncertRef: 'NCERT Activity 12.7',
+      title: 'Kicking Rod Experiment — Magnetic Force on Current Conductor',
+      sceneKey: 'optics',
+      beforeLabel: 'Aluminium Rod Resting Inside Horseshoe Magnet',
+      beforeHex: '#CBD5E1',
+      afterLabel: 'Rod Displaces Forcefully Perpendicular to Field & Current',
+      afterHex: '#1E40AF',
+      equationLatex: String.raw`\text{Fleming's Left-Hand Rule}: \text{Thumb (Force)} \perp \text{Forefinger (Field)} \perp \text{Centre (Current)}`,
+      steps: [
+        'Suspend a short aluminium rod horizontally between the North and South poles of a strong horseshoe magnet.',
+        'Close switch so current flows from end B to end A: rod immediately kicks sharply outward!',
+        'Reverse battery polarity (current A to B): displacement direction flips cleanly opposite.',
+      ],
+      whyHappens: 'A current-carrying conductor creates its own magnetic field interacting with external magnet poles, generating maximum force at 90 degrees.',
+      boardResult: 'Align Thumb (Force/Motion), Forefinger (North->South Field), Middle finger (Current) mutually perpendicular.',
+    },
+  ],
+  pyqs: [
+    {
+      id: 'ch12-pyq-1',
+      year: 'CBSE 2024',
+      marks: 1,
+      question: 'Look into the circular face of a current-carrying coil and observe current flowing clockwise. Which magnetic pole faces you?',
+      options: ['South pole (Clock Face Rule)', 'North pole', 'Zero field', 'Oscillating neutral pole'],
+      correctIndex: 0,
+      answer: 'By the Clock Face Rule, clockwise loop current acts as South pole; anticlockwise current acts as North pole.',
+      hint: 'Think of the letter S curves vs N arrows!',
+    },
+    {
+      id: 'ch12-pyq-2',
+      year: 'CBSE 2023',
+      marks: 3,
+      question: 'List three properties of magnetic field lines inside and outside a current-carrying straight solenoid.',
+      answer: 'Field lines run parallel and uniform inside the solenoid, curve externally in closed continuous loops from North to South pole, and never intersect each other.',
+      hint: 'Uniform field strength inside + closed loops + zero intersection.',
+    },
+    {
+      id: 'ch12-pyq-3',
+      year: 'CBSE 2021',
+      marks: 3,
+      question: 'Differentiate between Overloading and Short-Circuiting in a domestic 220 V / 50 Hz circuit, and explain why fuse wires use low-melting alloy.',
+      answer: 'Short-circuiting happens when bare live and neutral wires touch directly dropping resistance nearly to zero; overloading occurs when too many high-power appliances draw excess current simultaneously. Low-melting alloy fuse heats via $I^2Rt$ and breaks live line before fire.',
+      hint: 'Keep focus on safety devices (Fuse, MCB, Earth wire) per CBSE 2026–27.',
+    },
+  ],
+  games: {
+    matchPairs: [
+      { id: 'm1', prompt: 'Live wire insulation colour', match: 'Red' },
+      { id: 'm2', prompt: 'Neutral wire insulation colour', match: 'Black' },
+      { id: 'm3', prompt: 'Earth safety wire colour', match: 'Green' },
+      { id: 'm4', prompt: 'Right-Hand Thumb Rule', match: 'Field circle around straight current wire' },
+    ],
+    fillBlocks: [
+      {
+        id: 'f1',
+        prompt: 'Inside a long uniform current-carrying solenoid, magnetic field strength stays [ ____ ] everywhere across its interior.',
+        answer: 'Uniform / same at all points',
+        options: ['Uniform / same at all points', 'Zero at centre', 'Infinite at edges only'],
+        hint: 'Parallel equidistant lines signify uniform magnetic field.',
+      },
+      {
+        id: 'f2',
+        prompt: 'At maximum deflection force, angle between current conductor and external magnetic field is [ ____ ].',
+        answer: '90 degrees (perpendicular)',
+        options: ['90 degrees (perpendicular)', '0 degrees (parallel)', '180 degrees'],
+        hint: 'Parallel conductors experience zero magnetic deflection force.',
+      },
+    ],
+    treasureClues: [
+      {
+        id: 't1',
+        clue: 'Clue 1: Soft iron core inserted inside a current solenoid creates this temporary strong magnet.',
+        answer: 'Electromagnet',
+        options: ['Electromagnet', 'Permanent steel compass', 'Circuit breaker fuse'],
+      },
+      {
+        id: 't2',
+        clue: 'Clue 2: Standard Indian domestic mains AC potential difference and frequency.',
+        answer: '220 V, 50 Hz',
+        options: ['220 V, 50 Hz', '110 V, 60 Hz', '12 V DC'],
+      },
+    ],
+    crossword: {
+      rows: 9,
+      cols: 6,
+      clues: [
+        { number: 1, direction: 'across', row: 0, col: 2, answer: 'FUSE', clue: 'Safety wire that melts when overload current exceeds limit' },
+        { number: 2, direction: 'down', row: 0, col: 4, answer: 'SOLENOID', clue: 'Helical coil producing uniform magnetic field inside' },
+        { number: 3, direction: 'across', row: 4, col: 2, answer: 'LINE', clue: 'Magnetic field path running smoothly from North to South pole' },
+        { number: 4, direction: 'down', row: 4, col: 5, answer: 'EARTH', clue: 'Green safety wire grounding metallic appliance bodies' },
+      ],
+    },
+    sequencePuzzle: {
+      id: 'ch12-seq',
+      title: 'Order How a Domestic Electric Fuse Protects Against Short-Circuit',
+      steps: [
+        'Damaged insulation lets bare Live and Neutral wires touch directly',
+        'Circuit resistance drops nearly to zero causing sudden huge current surge',
+        'Excess Joule heating ($I^2Rt$) rapidly heats the low-melting fuse wire',
+        'Fuse melts and breaks the Live supply line preventing appliance fire',
+      ],
+      hint: 'Insulation fault -> resistance drop -> current surge -> Joule heat melts fuse.',
+    },
+  },
+};

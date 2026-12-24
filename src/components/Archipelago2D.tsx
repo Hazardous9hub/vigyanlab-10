@@ -10,13 +10,13 @@ import {
   Move,
   PlayCircle,
 } from 'lucide-react';
-import { CHAPTERS, ISLANDS, ISLAND_BY_ID } from '../data/curriculum';
+import { CHAPTER_SUMMARIES, ISLANDS, ISLAND_BY_ID } from '../data/chaptersIndex';
 import { useReducedMotion } from '../hooks/useReducedMotion';
-import type { BoardSection, ChapterMeta, VigyanProgress } from '../types/vigyan';
+import type { BoardSection, ChapterSummary, VigyanProgress } from '../types/vigyan';
 
 interface Archipelago2DProps {
   progress: VigyanProgress;
-  onEnterChapter: (chapter: ChapterMeta) => void;
+  onEnterChapter: (chapter: ChapterSummary) => void;
 }
 
 type SectionFilter = 'all' | BoardSection;
@@ -37,20 +37,54 @@ const SECTION_FILTERS: Array<{ id: SectionFilter; label: string; accent?: string
 ];
 
 export function Archipelago2D({ progress, onEnterChapter }: Archipelago2DProps) {
-  const [avatar, setAvatar] = useState<{ x: number; y: number }>({ x: 50, y: 48 });
-  const [target, setTarget] = useState<{ x: number; y: number } | null>(null);
+  const [nearestChapterId, setNearestChapterId] = useState<number | null>(null);
   const [sectionFilter, setSectionFilter] = useState<SectionFilter>('all');
   const keysRef = useRef<Set<string>>(new Set());
   const atlasRef = useRef<HTMLDivElement>(null);
+  const avatarElRef = useRef<HTMLDivElement>(null);
+  const targetElRef = useRef<HTMLDivElement>(null);
+  const avatarPosRef = useRef<{ x: number; y: number }>({ x: 50, y: 48 });
+  const targetPosRef = useRef<{ x: number; y: number } | null>(null);
+  const nearestIdRef = useRef<number | null>(null);
   const reducedMotion = useReducedMotion();
+
+  const syncAvatarDom = () => {
+    const pos = avatarPosRef.current;
+    if (avatarElRef.current) {
+      avatarElRef.current.style.left = `${pos.x}%`;
+      avatarElRef.current.style.top = `${pos.y}%`;
+    }
+    let bestId: number | null = null;
+    let bestDist = 8;
+    for (const ch of CHAPTER_SUMMARIES) {
+      const dist = Math.hypot(ch.mapPos.x - pos.x, ch.mapPos.y - pos.y);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestId = ch.id;
+      }
+    }
+    if (bestId !== nearestIdRef.current) {
+      nearestIdRef.current = bestId;
+      setNearestChapterId(bestId);
+    }
+  };
+
+  const hideTargetDom = () => {
+    targetPosRef.current = null;
+    if (targetElRef.current) {
+      targetElRef.current.style.display = 'none';
+    }
+  };
 
   // Keyboard navigation (WASD + Arrows)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       const k = e.key.toLowerCase();
       if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
         keysRef.current.add(k);
-        setTarget(null);
+        hideTargetDom();
       }
     };
     const onKeyUp = (e: KeyboardEvent) => {
@@ -64,6 +98,7 @@ export function Archipelago2D({ progress, onEnterChapter }: Archipelago2DProps) 
     };
   }, []);
 
+  // Zero-rerender RAF movement loop (mutates DOM ref directly)
   useEffect(() => {
     let rafId = 0;
     let last = performance.now();
@@ -83,25 +118,29 @@ export function Archipelago2D({ progress, onEnterChapter }: Archipelago2DProps) 
       if (vx !== 0 || vy !== 0) {
         const len = Math.hypot(vx, vy);
         const speed = 26;
-        setAvatar((prev) => ({
+        const prev = avatarPosRef.current;
+        avatarPosRef.current = {
           x: Math.max(5, Math.min(95, prev.x + (vx / len) * speed * dt)),
           y: Math.max(6, Math.min(94, prev.y + (vy / len) * speed * dt)),
-        }));
-      } else if (target) {
-        setAvatar((prev) => {
-          const dx = target.x - prev.x;
-          const dy = target.y - prev.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 0.7) {
-            setTarget(null);
-            return target;
-          }
+        };
+        syncAvatarDom();
+      } else if (targetPosRef.current) {
+        const prev = avatarPosRef.current;
+        const tgt = targetPosRef.current;
+        const dx = tgt.x - prev.x;
+        const dy = tgt.y - prev.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 0.7) {
+          avatarPosRef.current = tgt;
+          hideTargetDom();
+        } else {
           const move = Math.min(dist, 30 * dt);
-          return {
+          avatarPosRef.current = {
             x: prev.x + (dx / dist) * move,
             y: prev.y + (dy / dist) * move,
           };
-        });
+        }
+        syncAvatarDom();
       }
 
       rafId = requestAnimationFrame(step);
@@ -109,7 +148,7 @@ export function Archipelago2D({ progress, onEnterChapter }: Archipelago2DProps) 
 
     rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
-  }, [target]);
+  }, []);
 
   // Subtle animejs v5 hover scope on atlas chapter nodes
   useEffect(() => {
@@ -142,16 +181,10 @@ export function Archipelago2D({ progress, onEnterChapter }: Archipelago2DProps) 
     return () => scope.revert();
   }, [reducedMotion, sectionFilter]);
 
-  const nearestChapter = useMemo(() => {
-    let best: { chapter: ChapterMeta; dist: number } | null = null;
-    for (const ch of CHAPTERS) {
-      const dist = Math.hypot(ch.mapPos.x - avatar.x, ch.mapPos.y - avatar.y);
-      if (dist < 8 && (!best || dist < best.dist)) {
-        best = { chapter: ch, dist };
-      }
-    }
-    return best?.chapter ?? null;
-  }, [avatar]);
+  const nearestChapter = useMemo(
+    () => CHAPTER_SUMMARIES.find((ch) => ch.id === nearestChapterId) ?? null,
+    [nearestChapterId],
+  );
 
   useEffect(() => {
     const onEnterKey = (e: KeyboardEvent) => {
@@ -164,19 +197,21 @@ export function Archipelago2D({ progress, onEnterChapter }: Archipelago2DProps) 
   }, [nearestChapter, onEnterChapter]);
 
   const visibleChapters = useMemo(() => {
-    if (sectionFilter === 'all') return CHAPTERS;
-    return CHAPTERS.filter((ch) => ISLAND_BY_ID[ch.unitId].boardSection === sectionFilter);
+    if (sectionFilter === 'all') return CHAPTER_SUMMARIES;
+    return CHAPTER_SUMMARIES.filter((ch) => ISLAND_BY_ID[ch.unitId].boardSection === sectionFilter);
   }, [sectionFilter]);
 
   const handleMapClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!atlasRef.current) return;
     const rect = atlasRef.current.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setTarget({
-      x: Math.max(5, Math.min(95, x)),
-      y: Math.max(6, Math.min(94, y)),
-    });
+    const x = Math.max(5, Math.min(95, ((e.clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(6, Math.min(94, ((e.clientY - rect.top) / rect.height) * 100));
+    targetPosRef.current = { x, y };
+    if (targetElRef.current) {
+      targetElRef.current.style.display = 'block';
+      targetElRef.current.style.left = `${x}%`;
+      targetElRef.current.style.top = `${y}%`;
+    }
   };
 
   return (
@@ -345,9 +380,10 @@ export function Archipelago2D({ progress, onEnterChapter }: Archipelago2DProps) 
 
         {/* Explorer Marker */}
         <div
+          ref={avatarElRef}
           style={{
-            left: `${avatar.x}%`,
-            top: `${avatar.y}%`,
+            left: '50%',
+            top: '48%',
             transform: 'translate(-50%, -50%)',
           }}
           className="pointer-events-none absolute z-30 flex flex-col items-center"
@@ -360,16 +396,16 @@ export function Archipelago2D({ progress, onEnterChapter }: Archipelago2DProps) 
           </span>
         </div>
 
-        {target && (
-          <div
-            style={{
-              left: `${target.x}%`,
-              top: `${target.y}%`,
-              transform: 'translate(-50%, -50%)',
-            }}
-            className="pointer-events-none absolute z-10 h-3 w-3 rounded-full border border-[#141413]/50 bg-[#141413]/10"
-          />
-        )}
+        <div
+          ref={targetElRef}
+          style={{
+            display: 'none',
+            left: '50%',
+            top: '48%',
+            transform: 'translate(-50%, -50%)',
+          }}
+          className="pointer-events-none absolute z-10 h-3 w-3 rounded-full border border-[#141413]/50 bg-[#141413]/10"
+        />
 
         {/* Proximity Open Bar */}
         {nearestChapter && (
@@ -417,7 +453,7 @@ export function Archipelago2D({ progress, onEnterChapter }: Archipelago2DProps) 
                       <span>{bestScore} XP</span>
                     </span>
                   ) : (
-                    <span>{chapter.slides.length} Slides</span>
+                    <span>{chapter.slideCount} Slides</span>
                   )}
                 </div>
 
@@ -444,7 +480,7 @@ export function Archipelago2D({ progress, onEnterChapter }: Archipelago2DProps) 
                 </span>
                 <span className="inline-flex items-center gap-1 border border-[#E5E3DC] bg-[#FAF9F6] px-2 py-0.5 font-mono text-[10px] text-[#141413]">
                   <Gamepad2 className="h-3 w-3" strokeWidth={1.5} />
-                  {chapter.gameConfig.mode === 'iframe' ? 'Game' : 'Puzzle'}
+                  {chapter.gameMode === 'iframe' ? 'Game' : 'Puzzle'}
                 </span>
                 <span className="inline-flex items-center gap-1 border border-[#E5E3DC] bg-[#FAF9F6] px-2 py-0.5 font-mono text-[10px] text-[#141413]">
                   <PlayCircle className="h-3 w-3" strokeWidth={1.5} />
