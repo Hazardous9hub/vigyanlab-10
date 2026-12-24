@@ -76,6 +76,38 @@ export default function CreatorPortal({
     if (!client) return;
     if (!opts?.silent) setIsLoading(true);
     try {
+      // Primary: SECURITY DEFINER RPC for authenticated teachers (immune to table GRANT/RLS edge cases)
+      const rosterRpc = await client.rpc('get_teacher_roster');
+      const rpcPayload = rosterRpc.data as {
+        students?: StudentRow[];
+        progress?: ProgressRow[];
+        attempts?: AttemptRow[];
+      } | null;
+
+      if (!rosterRpc.error && rpcPayload?.students) {
+        const rpcProgMap = new Map<string, ProgressRow>();
+        (rpcPayload.progress ?? []).forEach((row) => rpcProgMap.set(row.student_id, row));
+        const rpcAttMap = new Map<string, AttemptRow[]>();
+        (rpcPayload.attempts ?? []).forEach((row) => {
+          const list = rpcAttMap.get(row.student_id) ?? [];
+          list.push(row);
+          rpcAttMap.set(row.student_id, list);
+        });
+        const rpcCombined: EnrichedStudent[] = rpcPayload.students.map((st) => {
+          const prog = rpcProgMap.get(st.id);
+          return {
+            ...st,
+            xp: prog?.xp ?? 0,
+            completedChapters: prog?.completed_chapters ?? [],
+            attempts: rpcAttMap.get(st.id) ?? [],
+          };
+        });
+        setRoster(rpcCombined);
+        setLastSyncedTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+        setAuthError(null);
+        return;
+      }
+
       const [studentsRes, progressRes, attemptsRes] = await Promise.all([
         client.from('students').select('id, name, phone, email, last_seen_at').order('last_seen_at', { ascending: false }),
         client.from('student_progress').select('student_id, xp, completed_chapters, visited_chapters, chapter_best_scores'),
@@ -113,49 +145,6 @@ export default function CreatorPortal({
           attempts: attemptsMap.get(st.id) ?? [],
         };
       });
-
-      if (combined.length === 0) {
-        const rosterRpc = await client.rpc('get_teacher_roster');
-        const rpcPayload = rosterRpc.data as {
-          students?: StudentRow[];
-          progress?: ProgressRow[];
-          attempts?: AttemptRow[];
-        } | null;
-
-        if (!rosterRpc.error && rpcPayload?.students && rpcPayload.students.length > 0) {
-          const rpcProgMap = new Map<string, ProgressRow>();
-          (rpcPayload.progress ?? []).forEach((row) => rpcProgMap.set(row.student_id, row));
-          const rpcAttMap = new Map<string, AttemptRow[]>();
-          (rpcPayload.attempts ?? []).forEach((row) => {
-            const list = rpcAttMap.get(row.student_id) ?? [];
-            list.push(row);
-            rpcAttMap.set(row.student_id, list);
-          });
-          const rpcCombined: EnrichedStudent[] = rpcPayload.students.map((st) => {
-            const prog = rpcProgMap.get(st.id);
-            return {
-              ...st,
-              xp: prog?.xp ?? 0,
-              completedChapters: prog?.completed_chapters ?? [],
-              attempts: rpcAttMap.get(st.id) ?? [],
-            };
-          });
-          setRoster(rpcCombined);
-          setLastSyncedTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
-          setAuthError(null);
-          return;
-        }
-
-        const lbRes = await client.rpc('get_public_leaderboard', { p_limit: 5 });
-        const lbRows = Array.isArray(lbRes.data) ? lbRes.data : [];
-        if (lbRows.length > 0) {
-          setRoster([]);
-          setAuthError(
-            'Students exist in Supabase, but Row Level Security (RLS) is blocking authenticated teacher reads on public.students. Run the teacher SELECT policy / get_teacher_roster() SQL in Supabase SQL Editor.',
-          );
-          return;
-        }
-      }
 
       setRoster(combined);
       setLastSyncedTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
