@@ -149,6 +149,48 @@ export function LandingHero({
 
     const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
+      mm.add('(max-width: 767px)', () => {
+        gsap.to('[data-hero-parallax="slow"]', {
+          y: -18,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '[data-hero-band]',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+
+        gsap.to('[data-hero-parallax="zoom"]', {
+          scale: 1.03,
+          y: -10,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '[data-hero-band]',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+
+        const cards = gsap.utils.toArray<HTMLElement>('[data-journey-card]');
+        cards.forEach((card, index) => {
+          if (index < cards.length - 1) {
+            gsap.to(card, {
+              scale: 0.98,
+              opacity: 0.92,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 18%',
+                end: 'bottom 14%',
+                scrub: true,
+              },
+            });
+          }
+        });
+      });
+
       mm.add('(min-width: 768px)', () => {
         gsap.to('[data-hero-parallax="slow"]', {
           y: -38,

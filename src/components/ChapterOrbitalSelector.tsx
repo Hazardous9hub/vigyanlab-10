@@ -34,6 +34,7 @@ export function ChapterOrbitalSelector({ progress, onEnterChapter }: ChapterOrbi
   const [sectionFilter, setSectionFilter] = useState<SectionFilter>('all');
   const [activeChapterId, setActiveChapterId] = useState<number>(1);
   const wheelLockRef = useRef<number>(0);
+  const touchStartXRef = useRef<number | null>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
 
@@ -156,7 +157,7 @@ export function ChapterOrbitalSelector({ progress, onEnterChapter }: ChapterOrbi
           {/* Top Focal Indicator */}
           <div className="mb-2 flex w-full items-center justify-between text-xs">
             <span className="font-mono text-[10px] uppercase tracking-widest text-[#575651]">
-              {activeIdx + 1} / {visibleChapters.length} • Scroll Wheel or Tap Node
+              {activeIdx + 1} / {visibleChapters.length} • Scroll, Swipe, or Tap Node
             </span>
             <div className="flex items-center gap-1.5">
               <button
@@ -179,7 +180,21 @@ export function ChapterOrbitalSelector({ progress, onEnterChapter }: ChapterOrbi
           </div>
 
           {/* Orbital Ring Container */}
-          <div className="relative my-2 aspect-square w-full max-w-[380px] select-none">
+          <div
+            onTouchStart={(e) => {
+              touchStartXRef.current = e.touches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(e) => {
+              if (touchStartXRef.current === null) return;
+              const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
+              const dx = endX - touchStartXRef.current;
+              touchStartXRef.current = null;
+              if (Math.abs(dx) >= 28) {
+                stepChapter(dx < 0 ? 1 : -1);
+              }
+            }}
+            className="relative my-2 aspect-square w-full max-w-[380px] touch-pan-y select-none"
+          >
             {/* Static Concentric Drafting Rings & Focal Needle at 12 o'clock */}
             <svg viewBox="0 0 380 380" className="pointer-events-none absolute inset-0 h-full w-full">
               <circle cx={190} cy={190} r={146} fill="none" stroke="#E5E3DC" strokeWidth={1.5} />
@@ -200,7 +215,7 @@ export function ChapterOrbitalSelector({ progress, onEnterChapter }: ChapterOrbi
 
             {/* Rotating Ring of Chapter Nodes */}
             <motion.div
-              className="absolute inset-0"
+              className="pointer-events-none absolute inset-0 z-20"
               animate={{ rotate: dialRotation }}
               transition={
                 reducedMotion
@@ -231,7 +246,7 @@ export function ChapterOrbitalSelector({ progress, onEnterChapter }: ChapterOrbi
                       backgroundColor: isSelected ? chAccent : '#FFFFFF',
                       color: isSelected ? '#FFFFFF' : '#141413',
                     }}
-                    className={`absolute flex h-11 w-11 flex-col items-center justify-center rounded-full border-2 font-mono text-xs font-bold transition-shadow ${
+                    className={`pointer-events-auto absolute flex h-9 w-9 flex-col items-center justify-center rounded-full border-2 font-mono text-[11px] font-bold transition-shadow sm:h-11 sm:w-11 sm:text-xs ${
                       isSelected ? 'z-20 scale-115 shadow-md' : 'z-10 hover:scale-105'
                     }`}
                   >
