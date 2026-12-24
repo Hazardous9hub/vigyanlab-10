@@ -7,11 +7,12 @@ import {
   BookOpen,
   CheckCircle2,
   ChevronDown,
+  FlaskConical,
   ScrollText,
 } from 'lucide-react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import type { ChapterMeta, VigyanProgress } from '../../types/vigyan';
-import { KatexFormula } from '../KatexFormula';
+import { KatexFormula, RichTextWithMath } from '../KatexFormula';
 
 interface SlideDeckProps {
   chapter: ChapterMeta;
@@ -29,7 +30,8 @@ export function SlideDeck({
   onAwardCheckpointXp,
 }: SlideDeckProps) {
   const [slideIdx, setSlideIdx] = useState(0);
-  const [scrollMode, setScrollMode] = useState(false);
+  const [viewMode, setViewMode] = useState<'slides' | 'scroll' | 'reactions'>('slides');
+  const [reactionTypeFilter, setReactionTypeFilter] = useState<string>('All');
   const [whyOpen, setWhyOpen] = useState(false);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -37,6 +39,15 @@ export function SlideDeck({
   const reducedMotion = useReducedMotion();
 
   const currentSlide = chapter.slides[slideIdx] ?? chapter.slides[0];
+  const reactions = chapter.reactions ?? [];
+  const reactionCategories = [
+    'All',
+    ...Array.from(new Set(reactions.map((r) => r.reactionType))),
+  ];
+  const filteredReactions =
+    reactionTypeFilter === 'All'
+      ? reactions
+      : reactions.filter((r) => r.reactionType === reactionTypeFilter);
 
   // Mark active slide as read
   useEffect(() => {
@@ -47,7 +58,7 @@ export function SlideDeck({
 
   // ArrowLeft / ArrowRight keyboard navigation in Slide mode
   useEffect(() => {
-    if (scrollMode) return;
+    if (viewMode !== 'slides') return;
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -61,11 +72,11 @@ export function SlideDeck({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [scrollMode, chapter.slides.length]);
+  }, [viewMode, chapter.slides.length]);
 
   // Subtle slide transition using animejs createScope
   useEffect(() => {
-    if (scrollMode || reducedMotion || !slideCardRef.current) return;
+    if (viewMode !== 'slides' || reducedMotion || !slideCardRef.current) return;
     const el = slideCardRef.current;
     const scope = createScope({ root: el }).add(() => {
       animate(el, {
@@ -75,11 +86,11 @@ export function SlideDeck({
       });
     });
     return () => scope.revert();
-  }, [slideIdx, scrollMode, reducedMotion]);
+  }, [slideIdx, viewMode, reducedMotion]);
 
   // Lenis + animejs reveal in Notebook Scroll View
   useEffect(() => {
-    if (!scrollMode) return;
+    if (viewMode !== 'scroll') return;
 
     const lenis = reducedMotion
       ? null
@@ -118,7 +129,7 @@ export function SlideDeck({
       lenis?.destroy();
       scope?.revert();
     };
-  }, [scrollMode, reducedMotion]);
+  }, [viewMode, reducedMotion]);
 
   const handleCheckSelect = (slideId: string, optionIdx: number, correctIndex: number, xpReward: number) => {
     setSelectedAnswers((prev) => ({ ...prev, [slideId]: optionIdx }));
@@ -148,30 +159,166 @@ export function SlideDeck({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setScrollMode((prev) => !prev)}
-          className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors ${
-            scrollMode
-              ? 'border-[#141413] bg-[#141413] text-[#FAF9F6]'
-              : 'border-[#E5E3DC] bg-[#FAF9F6] text-[#141413] hover:border-[#141413]'
-          }`}
-        >
-          {scrollMode ? (
-            <>
-              <BookOpen className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>Deck Slide View</span>
-            </>
-          ) : (
-            <>
-              <ScrollText className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>Notebook Scroll View</span>
-            </>
+        <div className="flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            onClick={() => setViewMode('slides')}
+            className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors ${
+              viewMode === 'slides'
+                ? 'border-[#141413] bg-[#141413] text-[#FAF9F6]'
+                : 'border-[#E5E3DC] bg-[#FAF9F6] text-[#141413] hover:border-[#141413]'
+            }`}
+          >
+            <BookOpen className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <span>Concept Slides</span>
+          </button>
+
+          {reactions.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setViewMode('reactions')}
+              className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors ${
+                viewMode === 'reactions'
+                  ? 'border-[#141413] bg-[#141413] text-[#FAF9F6]'
+                  : 'border-[#E5E3DC] bg-[#FAF9F6] text-[#141413] hover:border-[#141413]'
+              }`}
+            >
+              <FlaskConical className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <span>Reaction &amp; Colour Sheet ({reactions.length})</span>
+            </button>
           )}
-        </button>
+
+          <button
+            type="button"
+            onClick={() => setViewMode('scroll')}
+            className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors ${
+              viewMode === 'scroll'
+                ? 'border-[#141413] bg-[#141413] text-[#FAF9F6]'
+                : 'border-[#E5E3DC] bg-[#FAF9F6] text-[#141413] hover:border-[#141413]'
+            }`}
+          >
+            <ScrollText className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <span>Notebook Scroll</span>
+          </button>
+        </div>
       </div>
 
-      {!scrollMode ? (
+      {viewMode === 'reactions' && reactions.length > 0 ? (
+        <div className="flex min-w-0 flex-col gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-base font-semibold text-[#141413]">
+                Single-Go Board Reaction, Colour &amp; Gas Master Sheet
+              </h3>
+              <p className="text-xs text-[#575651]">
+                Every essential reaction with colour changes, gas evolution, precipitate notes, and CBSE exam significance.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {reactionCategories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setReactionTypeFilter(cat)}
+                  className={`border px-2.5 py-1 text-xs font-medium transition-colors ${
+                    reactionTypeFilter === cat
+                      ? 'border-[#141413] bg-[#141413] text-[#FAF9F6]'
+                      : 'border-[#E5E3DC] bg-[#FAF9F6] text-[#141413] hover:border-[#141413]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+            {filteredReactions.map((rxn) => (
+              <article
+                key={rxn.id}
+                className="flex min-w-0 flex-col justify-between gap-3 border border-[#E5E3DC] bg-[#FAF9F6] p-4"
+              >
+                <div className="flex flex-col gap-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h4 className="text-sm font-semibold text-[#141413]">
+                      <RichTextWithMath text={rxn.title} />
+                    </h4>
+                    <span
+                      className="border border-[#E5E3DC] bg-white px-2 py-0.5 font-mono text-[10px] font-medium"
+                      style={{ color: accent }}
+                    >
+                      {rxn.reactionType}
+                    </span>
+                  </div>
+
+                  <div className="overflow-x-auto border border-[#E5E3DC] bg-white px-3 py-2">
+                    <KatexFormula latex={rxn.equationLatex} displayMode />
+                  </div>
+
+                  {/* Colour Transition Strip */}
+                  <div className="grid grid-cols-2 gap-2 text-[11px]">
+                    <div className="flex items-center gap-2 border border-[#E5E3DC] bg-white p-2">
+                      {rxn.beforeHex && (
+                        <span
+                          className="h-4 w-4 shrink-0 border border-[#141413]"
+                          style={{ backgroundColor: rxn.beforeHex }}
+                        />
+                      )}
+                      <div className="min-w-0">
+                        <div className="font-mono text-[9px] uppercase text-[#575651]">Before</div>
+                        <div className="text-[#141413]">
+                          <RichTextWithMath text={rxn.colourBefore} />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 border border-[#E5E3DC] bg-white p-2">
+                      {rxn.afterHex && (
+                        <span
+                          className="h-4 w-4 shrink-0 border border-[#141413]"
+                          style={{ backgroundColor: rxn.afterHex }}
+                        />
+                      )}
+                      <div className="min-w-0">
+                        <div className="font-mono text-[9px] uppercase text-[#575651]">After</div>
+                        <div className="text-[#141413]">
+                          <RichTextWithMath text={rxn.colourAfter} />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {(rxn.gasEvolved || rxn.precipitate || rxn.conditions) && (
+                    <div className="flex flex-wrap gap-1.5 text-[11px]">
+                      {rxn.gasEvolved && (
+                        <span className="border border-[#1D4ED8]/35 bg-[#EFF6FF] px-2 py-0.5 text-[#1E3A8A]">
+                          <strong>Gas:</strong> <RichTextWithMath text={rxn.gasEvolved} />
+                        </span>
+                      )}
+                      {rxn.precipitate && (
+                        <span className="border border-[#047857]/35 bg-[#ECFDF5] px-2 py-0.5 text-[#065F46]">
+                          <strong>Precipitate:</strong> <RichTextWithMath text={rxn.precipitate} />
+                        </span>
+                      )}
+                      {rxn.conditions && (
+                        <span className="border border-[#E5E3DC] bg-white px-2 py-0.5 text-[#575651]">
+                          <strong>Condition:</strong> <RichTextWithMath text={rxn.conditions} />
+                        </span>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                <div className="border-t border-[#E5E3DC] pt-2 text-xs leading-relaxed text-[#575651]">
+                  <strong className="text-[#141413]">Board Focus: </strong>
+                  <RichTextWithMath text={rxn.boardImportance} />
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      ) : viewMode === 'slides' ? (
         <div className="flex min-w-0 flex-col gap-4">
           {/* Hairline Progress Rule */}
           <div className="flex items-center gap-3">
@@ -251,7 +398,7 @@ export function SlideDeck({
                   <span className="text-[#047857]">+{currentSlide.check.xpReward} XP</span>
                 </div>
                 <p className="mt-1.5 text-xs font-semibold text-[#141413]">
-                  {currentSlide.check.question}
+                  <RichTextWithMath text={currentSlide.check.question} />
                 </p>
                 <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {currentSlide.check.options.map((opt, idx) => {
@@ -284,7 +431,7 @@ export function SlideDeck({
                         }
                         className={`border px-3 py-2 text-left text-xs font-medium transition-colors ${borderClass}`}
                       >
-                        {opt}
+                        <RichTextWithMath text={opt} />
                       </button>
                     );
                   })}
@@ -297,7 +444,9 @@ export function SlideDeck({
                         <KatexFormula latex={currentSlide.check.explanationLatex} displayMode />
                       </div>
                     )}
-                    <p>{currentSlide.check.explanation}</p>
+                    <p>
+                      <RichTextWithMath text={currentSlide.check.explanation} />
+                    </p>
                   </div>
                 )}
               </div>
@@ -382,7 +531,9 @@ export function SlideDeck({
             <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
               {chapter.equations.map((eq, idx) => (
                 <div key={idx} className="min-w-0 border border-[#E5E3DC] bg-[#FAF9F6] p-4">
-                  <div className="text-xs font-medium text-[#575651]">{eq.label}</div>
+                  <div className="text-xs font-medium text-[#575651]">
+                    <RichTextWithMath text={eq.label} />
+                  </div>
                   <div className="mt-2 overflow-x-auto">
                     <KatexFormula latex={eq.latex} displayMode />
                   </div>
