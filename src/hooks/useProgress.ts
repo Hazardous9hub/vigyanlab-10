@@ -1,75 +1,25 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { VigyanProgress } from '../types/vigyan';
+import {
+  DEFAULT_PROGRESS,
+  mergeVigyanProgress,
+  sanitizeProgressPayload,
+} from '../lib/studentAuth';
+import { supabase } from '../lib/supabase';
+import type { ActivityAttemptInput, StudentProfile, VigyanProgress } from '../types/vigyan';
 
 const STORAGE_KEY = 'vigyanlab10_progress_v1';
-
-const DEFAULT_PROGRESS: VigyanProgress = {
-  xp: 0,
-  completedChapters: [],
-  visitedChapters: [],
-  slidesReadIds: [],
-  checkpointsPassedIds: [],
-  chapterBestScores: {},
-};
-
-interface LegacyProgressShape {
-  xp?: unknown;
-  completedChapters?: unknown;
-  visitedChapters?: unknown;
-  slidesReadIds?: unknown;
-  checkpointsPassedIds?: unknown;
-  chapterBestScores?: unknown;
-  scores?: unknown;
-}
-
-function sanitizeNumberArray(value: unknown): number[] {
-  if (!Array.isArray(value)) return [];
-  return Array.from(
-    new Set(value.filter((item): item is number => typeof item === 'number' && Number.isFinite(item))),
-  );
-}
-
-function sanitizeStringArray(value: unknown): string[] {
-  if (!Array.isArray(value)) return [];
-  return Array.from(new Set(value.filter((item): item is string => typeof item === 'string')));
-}
-
-function sanitizeScoreMap(value: unknown): Record<number, number> {
-  if (!value || typeof value !== 'object') return {};
-  const result: Record<number, number> = {};
-  for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
-    const id = Number(k);
-    if (Number.isInteger(id) && typeof v === 'number' && Number.isFinite(v) && v >= 0) {
-      result[id] = Math.round(v);
-    }
-  }
-  return result;
-}
 
 function readStoredProgress(): VigyanProgress {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_PROGRESS;
-    const parsed = JSON.parse(raw) as LegacyProgressShape;
-    const bestScores = {
-      ...sanitizeScoreMap(parsed.scores),
-      ...sanitizeScoreMap(parsed.chapterBestScores),
-    };
-
-    return {
-      xp: typeof parsed.xp === 'number' && Number.isFinite(parsed.xp) && parsed.xp >= 0 ? Math.round(parsed.xp) : 0,
-      completedChapters: sanitizeNumberArray(parsed.completedChapters),
-      visitedChapters: sanitizeNumberArray(parsed.visitedChapters),
-      slidesReadIds: sanitizeStringArray(parsed.slidesReadIds),
-      checkpointsPassedIds: sanitizeStringArray(parsed.checkpointsPassedIds),
-      chapterBestScores: bestScores,
-    };
+    return sanitizeProgressPayload(JSON.parse(raw));
   } catch {
     return DEFAULT_PROGRESS;
   }
 }
 
-export function useProgress() {
+export function useProgress(student?: StudentProfile | null) {
   const [progress, setProgress] = useState<VigyanProgress>(() => readStoredProgress());
 
   useEffect(() => {
@@ -79,6 +29,33 @@ export function useProgress() {
       // Ignore storage quota errors in restricted/private mode
     }
   }, [progress]);
+
+  // Sync progress snapshot to Supabase when signed in with a valid session token
+  useEffect(() => {
+    const client = supabase;
+    if (!client || !student || student.isGuest || !student.sessionToken) return;
+    const timer = window.setTimeout(() => {
+      void client
+        .rpc('sync_student_progress', {
+          p_student_id: student.id,
+          p_session_token: student.sessionToken,
+          p_xp: progress.xp,
+          p_completed: progress.completedChapters,
+          p_visited: progress.visitedChapters,
+          p_slides: progress.slidesReadIds,
+          p_checkpoints: progress.checkpointsPassedIds,
+          p_best_scores: progress.chapterBestScores,
+        })
+        .then(({ error }) => {
+          if (error) console.error('Supabase progress sync failed:', error.message);
+        });
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [progress, student]);
+
+  const mergeRemoteProgress = useCallback((remote: VigyanProgress) => {
+    setProgress((prev) => mergeVigyanProgress(prev, remote));
+  }, []);
 
   const markVisited = useCallback((chapterId: number) => {
     setProgress((prev) => {
@@ -147,16 +124,36 @@ export function useProgress() {
     });
   }, []);
 
+  const logActivityAttempt = useCallback(
+    (attempt: ActivityAttemptInput) => {
+      if (!supabase || !student || student.isGuest || !student.sessionToken) return;
+      void supabase.rpc('record_student_attempt', {
+        p_student_id: student.id,
+        p_session_token: student.sessionToken,
+        p_chapter_id: attempt.chapterId,
+        p_module_type: attempt.moduleType,
+        p_activity_key: attempt.activityKey,
+        p_score: Math.max(0, Math.round(attempt.score)),
+        p_max_score: Math.max(0, Math.round(attempt.maxScore)),
+        p_attempts_count: Math.max(1, Math.round(attempt.attemptsCount)),
+        p_is_correct: attempt.isCorrect,
+      });
+    },
+    [student],
+  );
+
   const resetProgress = useCallback(() => {
     setProgress(DEFAULT_PROGRESS);
   }, []);
 
   return {
     progress,
+    mergeRemoteProgress,
     markVisited,
     markSlideRead,
     awardCheckpointXp,
     awardChapterXp,
+    logActivityAttempt,
     resetProgress,
   };
 }

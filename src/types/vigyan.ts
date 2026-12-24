@@ -6,6 +6,10 @@ export type PortalEngine = 'native' | 'playground';
 
 export type StudioTab = 'slides' | 'experiment' | 'game' | 'video' | 'scientists';
 
+export type StudioMode = 'learn' | 'lab' | 'pyqs' | 'games';
+
+export type ModuleType = 'notes' | 'activity' | 'lab' | 'pyq' | 'game' | 'quiz';
+
 export interface IslandMeta {
   id: UnitId;
   roman: string;
@@ -93,6 +97,92 @@ export interface ScientistEntry {
   contribution: string;
 }
 
+export interface ReactionEntry {
+  id: string;
+  title: string;
+  equationLatex: string;
+  reactionType: string;
+  colourBefore: string;
+  colourAfter: string;
+  beforeHex?: string;
+  afterHex?: string;
+  gasEvolved?: string;
+  precipitate?: string;
+  conditions?: string;
+  boardImportance: string;
+}
+
+export type ActivitySceneKey =
+  | 'displacement'
+  | 'decomposition'
+  | 'precipitate'
+  | 'acidGas'
+  | 'thermite'
+  | 'esterification'
+  | 'stomata'
+  | 'optics'
+  | 'genetics'
+  | 'ecosystem';
+
+export interface ActivityWalkthrough {
+  id: string;
+  ncertRef: string;
+  title: string;
+  sceneKey: ActivitySceneKey;
+  beforeLabel: string;
+  beforeHex: string;
+  afterLabel: string;
+  afterHex: string;
+  gasEvolved?: string;
+  precipitate?: string;
+  equationLatex?: string;
+  steps: string[];
+  whyHappens: string;
+  boardResult: string;
+}
+
+export interface BoardPyqItem {
+  id: string;
+  year: string;
+  marks: 1 | 2 | 3 | 5;
+  question: string;
+  options?: string[];
+  correctIndex?: number;
+  answer: string;
+  answerLatex?: string;
+  hint: string;
+}
+
+export interface CrosswordClue {
+  number: number;
+  direction: 'across' | 'down';
+  row: number;
+  col: number;
+  answer: string;
+  clue: string;
+}
+
+export interface CrosswordPuzzleData {
+  rows: number;
+  cols: number;
+  clues: CrosswordClue[];
+}
+
+export interface SequencePuzzleData {
+  id: string;
+  title: string;
+  steps: string[];
+  hint: string;
+}
+
+export interface ChapterGamesData {
+  matchPairs: Array<{ id: string; prompt: string; match: string }>;
+  fillBlocks: Array<{ id: string; prompt: string; answer: string; options: string[]; hint: string }>;
+  treasureClues: Array<{ id: string; clue: string; answer: string; options: string[] }>;
+  crossword?: CrosswordPuzzleData;
+  sequencePuzzle?: SequencePuzzleData;
+}
+
 export interface ChapterMeta {
   id: number;
   slug: string;
@@ -110,6 +200,53 @@ export interface ChapterMeta {
   underTheHood: string[];
   whyDrawers: WhyDrawerItem[];
   scientists: ScientistEntry[];
+  reactions?: ReactionEntry[];
+  activities?: ActivityWalkthrough[];
+  pyqs?: BoardPyqItem[];
+  games?: ChapterGamesData;
+}
+
+export interface ChapterSummary {
+  id: number;
+  slug: string;
+  title: string;
+  unitId: UnitId;
+  engine: PortalEngine;
+  hasNativeLab: boolean;
+  experienceTitle: string;
+  experienceSummary: string;
+  gameMode: GameConfig['mode'];
+  slideCount: number;
+  mapPos: { x: number; y: number };
+}
+
+export interface ChapterTheme {
+  chapterId: number;
+  paper: string;
+  surface: string;
+  wash: string;
+  accent: string;
+  accentSoft: string;
+  motifLabel: string;
+}
+
+export interface StudentProfile {
+  id: string;
+  name: string;
+  phone: string;
+  email: string;
+  sessionToken?: string;
+  isGuest: boolean;
+}
+
+export interface ActivityAttemptInput {
+  chapterId: number;
+  moduleType: ModuleType;
+  activityKey: string;
+  score: number;
+  maxScore: number;
+  attemptsCount: number;
+  isCorrect: boolean;
 }
 
 export interface VigyanProgress {
