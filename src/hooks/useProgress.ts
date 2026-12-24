@@ -127,17 +127,23 @@ export function useProgress(student?: StudentProfile | null) {
   const logActivityAttempt = useCallback(
     (attempt: ActivityAttemptInput) => {
       if (!supabase || !student || student.isGuest || !student.sessionToken) return;
-      void supabase.rpc('record_student_attempt', {
-        p_student_id: student.id,
-        p_session_token: student.sessionToken,
-        p_chapter_id: attempt.chapterId,
-        p_module_type: attempt.moduleType,
-        p_activity_key: attempt.activityKey,
-        p_score: Math.max(0, Math.round(attempt.score)),
-        p_max_score: Math.max(0, Math.round(attempt.maxScore)),
-        p_attempts_count: Math.max(1, Math.round(attempt.attemptsCount)),
-        p_is_correct: attempt.isCorrect,
-      });
+      void supabase
+        .rpc('record_student_attempt', {
+          p_student_id: student.id,
+          p_session_token: student.sessionToken,
+          p_chapter_id: attempt.chapterId,
+          p_module_type: attempt.moduleType,
+          p_activity_key: attempt.activityKey,
+          p_score: Math.max(0, Math.round(attempt.score)),
+          p_max_score: Math.max(0, Math.round(attempt.maxScore)),
+          p_attempts_count: Math.max(1, Math.round(attempt.attemptsCount)),
+          p_is_correct: attempt.isCorrect,
+        })
+        .then(({ error }) => {
+          if (error) {
+            console.warn('Supabase attempt log failed:', error.message);
+          }
+        });
     },
     [student],
   );

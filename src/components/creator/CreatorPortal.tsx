@@ -53,6 +53,8 @@ interface AttemptRow {
 interface EnrichedStudent extends StudentRow {
   xp: number;
   completedChapters: number[];
+  visitedChapters: number[];
+  chapterBestScores: Record<string, number>;
   attempts: AttemptRow[];
 }
 
@@ -99,6 +101,8 @@ export default function CreatorPortal({
             ...st,
             xp: prog?.xp ?? 0,
             completedChapters: prog?.completed_chapters ?? [],
+            visitedChapters: prog?.visited_chapters ?? [],
+            chapterBestScores: prog?.chapter_best_scores ?? {},
             attempts: rpcAttMap.get(st.id) ?? [],
           };
         });
@@ -142,6 +146,8 @@ export default function CreatorPortal({
           ...st,
           xp: prog?.xp ?? 0,
           completedChapters: prog?.completed_chapters ?? [],
+          visitedChapters: prog?.visited_chapters ?? [],
+          chapterBestScores: prog?.chapter_best_scores ?? {},
           attempts: attemptsMap.get(st.id) ?? [],
         };
       });
@@ -242,6 +248,10 @@ export default function CreatorPortal({
         last_seen_at: 'Local session',
         xp: localProgress.xp,
         completedChapters: localProgress.completedChapters,
+        visitedChapters: localProgress.visitedChapters,
+        chapterBestScores: Object.fromEntries(
+          Object.entries(localProgress.chapterBestScores).map(([k, v]) => [String(k), v]),
+        ),
         attempts: localProgress.completedChapters.map((chId) => ({
           id: `local-${chId}`,
           student_id: localStudent?.id ?? 'local-preview',
@@ -485,9 +495,51 @@ export default function CreatorPortal({
                 <Badge variant="success">{selectedStudent.xp} Total XP</Badge>
               </div>
 
+              {(() => {
+                const chapterIds = Array.from(
+                  new Set([
+                    ...selectedStudent.completedChapters,
+                    ...Object.keys(selectedStudent.chapterBestScores).map(Number),
+                    ...selectedStudent.visitedChapters,
+                  ]),
+                )
+                  .filter((id) => Number.isFinite(id) && id >= 1 && id <= 13)
+                  .sort((a, b) => a - b);
+
+                if (chapterIds.length === 0) return null;
+                return (
+                  <div className="mt-4">
+                    <div className="mb-2 font-mono text-[10px] uppercase tracking-wider text-[#575651]">
+                      Chapter Mastery &amp; Best Scores ({chapterIds.length} chapters)
+                    </div>
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                      {chapterIds.map((chId) => {
+                        const score = selectedStudent.chapterBestScores[String(chId)] ?? 0;
+                        const done = selectedStudent.completedChapters.includes(chId);
+                        return (
+                          <div
+                            key={chId}
+                            className="flex items-center justify-between gap-2 border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2 text-xs"
+                          >
+                            <span className="truncate font-medium text-[#141413]">
+                              Ch. {chId}: {CHAPTER_SUMMARY_BY_ID[chId]?.title ?? 'Science'}
+                            </span>
+                            <Badge variant={done ? 'success' : 'default'}>
+                              {score > 0 ? `${score} XP` : 'Visited'}
+                            </Badge>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })()}
+
               {selectedStudent.attempts.length === 0 ? (
                 <p className="mt-4 text-xs text-[#575651]">
-                  No activity attempts recorded for this student yet.
+                  {selectedStudent.completedChapters.length > 0
+                    ? 'Chapter completion scores above are synced. Individual granular quiz/lab/PYQ attempt rows appear here as the student submits new answers.'
+                    : 'No activity attempts recorded for this student yet.'}
                 </p>
               ) : (
                 <div className="mt-4">
