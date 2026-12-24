@@ -315,13 +315,13 @@ export function App() {
                       Launch directly or spin the Circular Chapter Dial below to explore all 13 chapters.
                     </span>
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-nowrap gap-2 overflow-x-auto pb-1.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
                     {featuredChapters.map((ch) => (
                       <button
                         key={ch.id}
                         type="button"
                         onClick={() => handleOpenChapter(ch)}
-                        className="inline-flex min-h-[36px] items-center gap-1.5 border border-[#141413] bg-[#FAF9F6] px-2.5 py-1 text-xs font-medium text-[#141413] hover:bg-[#141413] hover:text-[#FAF9F6]"
+                        className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 border border-[#141413] bg-[#FAF9F6] px-2.5 py-1 text-xs font-medium text-[#141413] hover:bg-[#141413] hover:text-[#FAF9F6]"
                       >
                         <FlaskConical className="h-3 w-3 text-[#D9381E]" strokeWidth={1.5} />
                         <span>

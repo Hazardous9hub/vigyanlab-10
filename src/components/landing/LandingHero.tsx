@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
@@ -127,7 +128,20 @@ export function LandingHero({
   onQuickEnterChapter,
 }: LandingHeroProps) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const heroBandRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
+
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroBandRef,
+    offset: ['start start', 'end start'],
+  });
+  const heroTextY = useTransform(heroScroll, [0, 1], [0, -34]);
+  const heroCardY = useTransform(heroScroll, [0, 1], [0, 26]);
+  const heroCardScale = useTransform(heroScroll, [0, 1], [1, 1.04]);
+
+  const forwardTouchToMascot = (clientX: number, clientY: number) => {
+    window.dispatchEvent(new MouseEvent('mousemove', { clientX, clientY, bubbles: true }));
+  };
 
   useEffect(() => {
     if (reducedMotion || !rootRef.current) return;
@@ -289,9 +303,13 @@ export function LandingHero({
       </header>
 
       {/* Band 1: Immediate Hero with Canva Emblem, Subject Icons & 3D Prism */}
-      <section data-hero-band className="drafting-grid border-b border-[#E5E3DC]">
+      <section ref={heroBandRef} data-hero-band className="drafting-grid overflow-hidden border-b border-[#E5E3DC]">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:py-16">
-          <div data-hero-parallax="slow" className="min-w-0 lg:col-span-7">
+          <motion.div
+            style={reducedMotion ? undefined : { y: heroTextY }}
+            data-hero-parallax="slow"
+            className="min-w-0 lg:col-span-7"
+          >
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="outline">CBSE 2026–27 Syllabus</Badge>
               <Badge>13 Chapters • 5 Units • 80 Marks</Badge>
@@ -338,10 +356,19 @@ export function LandingHero({
             <p className="mt-3 text-xs text-[#575651]">
               Sign in with your name, phone number, and email ID to save scores across quizzes, labs, and games for teacher feedback.
             </p>
-          </div>
+          </motion.div>
 
-          <div
+          <motion.div
+            style={reducedMotion ? undefined : { y: heroCardY, scale: heroCardScale }}
             data-hero-parallax="zoom"
+            onTouchStart={(e) => {
+              const t = e.touches[0];
+              if (t) forwardTouchToMascot(t.clientX, t.clientY);
+            }}
+            onTouchMove={(e) => {
+              const t = e.touches[0];
+              if (t) forwardTouchToMascot(t.clientX, t.clientY);
+            }}
             className="min-w-0 border border-[#E5E3DC] bg-white p-4 sm:p-6 lg:col-span-5"
           >
             <div className="mb-3 flex items-center justify-between gap-3 border-b border-[#E5E3DC] pb-2">
@@ -375,7 +402,7 @@ export function LandingHero({
               <span>Drag or move cursor to inspect prism dispersion</span>
               <span className="font-mono text-[#141413]">2D + 3D Lab Engine</span>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -467,7 +494,7 @@ export function LandingHero({
             </Button>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 md:grid md:grid-cols-2 md:overflow-visible md:pb-0 lg:grid-cols-3">
             {ISLANDS.map((island) => {
               const unitChapters = CHAPTER_SUMMARIES.filter((ch) => ch.unitId === island.id);
               const visual = UNIT_VISUALS[island.id];
@@ -475,7 +502,7 @@ export function LandingHero({
               return (
                 <div
                   key={island.id}
-                  className="flex flex-col justify-between border border-[#E5E3DC] bg-[#FAF9F6] p-5"
+                  className="flex w-[84vw] max-w-[330px] shrink-0 snap-center flex-col justify-between border border-[#E5E3DC] bg-[#FAF9F6] p-5 md:w-auto md:max-w-none"
                 >
                   <div>
                     <div className="mb-3 flex aspect-[16/9] items-center justify-center overflow-hidden border border-[#E5E3DC] bg-white p-2">

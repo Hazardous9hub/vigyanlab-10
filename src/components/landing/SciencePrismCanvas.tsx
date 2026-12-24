@@ -198,7 +198,7 @@ export default function SciencePrismCanvas() {
   }, [reducedMotion, webglSupported]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== 'mouse' || !hostRef.current) return;
+    if (!hostRef.current) return;
     const rect = hostRef.current.getBoundingClientRect();
     pointerRef.current = {
       x: ((e.clientX - rect.left) / rect.width - 0.5) * 2,
@@ -217,12 +217,16 @@ export default function SciencePrismCanvas() {
   return (
     <div
       ref={hostRef}
+      onPointerDown={handlePointerMove}
       onPointerMove={handlePointerMove}
       onPointerLeave={() => {
         pointerRef.current = { x: 0, y: 0 };
       }}
+      onPointerCancel={() => {
+        pointerRef.current = { x: 0, y: 0 };
+      }}
       aria-label="Interactive 3D science prism and atomic orbitals"
-      className="h-[280px] w-full cursor-grab active:cursor-grabbing sm:h-[360px]"
+      className="h-[280px] w-full touch-none cursor-grab active:cursor-grabbing sm:h-[360px]"
     />
   );
 }

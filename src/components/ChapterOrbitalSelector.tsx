@@ -34,7 +34,12 @@ export function ChapterOrbitalSelector({ progress, onEnterChapter }: ChapterOrbi
   const [sectionFilter, setSectionFilter] = useState<SectionFilter>('all');
   const [activeChapterId, setActiveChapterId] = useState<number>(1);
   const wheelLockRef = useRef<number>(0);
-  const touchStartXRef = useRef<number | null>(null);
+  const dialRingRef = useRef<HTMLDivElement>(null);
+  const dragStateRef = useRef<{ active: boolean; lastAngle: number | null; moved: boolean }>({
+    active: false,
+    lastAngle: null,
+    moved: false,
+  });
   const stripRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
 
@@ -76,6 +81,15 @@ export function ChapterOrbitalSelector({ progress, onEnterChapter }: ChapterOrbi
     wheelLockRef.current = now;
     const dir = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX) > 0 ? 1 : -1;
     stepChapter(dir);
+  };
+
+  const getPointerAngle = (clientX: number, clientY: number): number | null => {
+    const el = dialRingRef.current;
+    if (!el) return null;
+    const rect = el.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    return (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI;
   };
 
   const count = Math.max(1, visibleChapters.length);
@@ -179,21 +193,35 @@ export function ChapterOrbitalSelector({ progress, onEnterChapter }: ChapterOrbi
             </div>
           </div>
 
-          {/* Orbital Ring Container */}
+          {/* Orbital Ring Container (touch-none captures finger rotation directly) */}
           <div
-            onTouchStart={(e) => {
-              touchStartXRef.current = e.touches[0]?.clientX ?? null;
+            ref={dialRingRef}
+            onPointerDown={(e) => {
+              const angle = getPointerAngle(e.clientX, e.clientY);
+              dragStateRef.current = { active: true, lastAngle: angle, moved: false };
             }}
-            onTouchEnd={(e) => {
-              if (touchStartXRef.current === null) return;
-              const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
-              const dx = endX - touchStartXRef.current;
-              touchStartXRef.current = null;
-              if (Math.abs(dx) >= 28) {
-                stepChapter(dx < 0 ? 1 : -1);
+            onPointerMove={(e) => {
+              if (!dragStateRef.current.active || dragStateRef.current.lastAngle === null) return;
+              const angle = getPointerAngle(e.clientX, e.clientY);
+              if (angle === null) return;
+              let diff = angle - dragStateRef.current.lastAngle;
+              if (diff > 180) diff -= 360;
+              if (diff < -180) diff += 360;
+              const threshold = Math.max(16, stepDeg * 0.65);
+              if (Math.abs(diff) >= threshold) {
+                dragStateRef.current.moved = true;
+                dragStateRef.current.lastAngle = angle;
+                // Dragging clockwise (positive angle) brings previous chapter to 12 o'clock
+                stepChapter(diff > 0 ? -1 : 1);
               }
             }}
-            className="relative my-2 aspect-square w-full max-w-[380px] touch-pan-y select-none"
+            onPointerUp={() => {
+              dragStateRef.current = { active: false, lastAngle: null, moved: false };
+            }}
+            onPointerCancel={() => {
+              dragStateRef.current = { active: false, lastAngle: null, moved: false };
+            }}
+            className="relative my-2 aspect-square w-full max-w-[380px] touch-none select-none"
           >
             {/* Static Concentric Drafting Rings & Focal Needle at 12 o'clock */}
             <svg viewBox="0 0 380 380" className="pointer-events-none absolute inset-0 h-full w-full">
