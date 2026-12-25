@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   DEFAULT_PROGRESS,
   mergeVigyanProgress,
@@ -21,6 +21,12 @@ function readStoredProgress(): VigyanProgress {
 
 export function useProgress(student?: StudentProfile | null) {
   const [progress, setProgress] = useState<VigyanProgress>(() => readStoredProgress());
+  const syncTimerRef = useRef<number | null>(null);
+  const activeStudentIdRef = useRef<string | null>(student?.id ?? null);
+
+  useEffect(() => {
+    activeStudentIdRef.current = student?.id ?? null;
+  }, [student?.id]);
 
   useEffect(() => {
     try {
@@ -33,28 +39,51 @@ export function useProgress(student?: StudentProfile | null) {
   // Sync progress snapshot to Supabase when signed in with a valid session token
   useEffect(() => {
     const client = supabase;
+    if (syncTimerRef.current !== null) {
+      window.clearTimeout(syncTimerRef.current);
+      syncTimerRef.current = null;
+    }
     if (!client || !student || student.isGuest || !student.sessionToken) return;
-    const timer = window.setTimeout(() => {
+    const targetId = student.id;
+    const targetToken = student.sessionToken;
+
+    syncTimerRef.current = window.setTimeout(() => {
+      syncTimerRef.current = null;
+      if (activeStudentIdRef.current !== targetId) return;
       void client
         .rpc('sync_student_progress', {
-          p_student_id: student.id,
-          p_session_token: student.sessionToken,
+          p_student_id: targetId,
+          p_session_token: targetToken,
           p_xp: progress.xp,
           p_completed: progress.completedChapters,
           p_visited: progress.visitedChapters,
           p_slides: progress.slidesReadIds,
           p_checkpoints: progress.checkpointsPassedIds,
           p_best_scores: progress.chapterBestScores,
+          p_pyqs: progress.pyqsSolvedIds ?? [],
         })
         .then(({ error }) => {
           if (error) console.error('Supabase progress sync failed:', error.message);
         });
     }, 250);
-    return () => window.clearTimeout(timer);
+    return () => {
+      if (syncTimerRef.current !== null) {
+        window.clearTimeout(syncTimerRef.current);
+        syncTimerRef.current = null;
+      }
+    };
   }, [progress, student]);
 
   const mergeRemoteProgress = useCallback((remote: VigyanProgress) => {
     setProgress((prev) => mergeVigyanProgress(prev, remote));
+  }, []);
+
+  const replaceProgress = useCallback((next: VigyanProgress) => {
+    if (syncTimerRef.current !== null) {
+      window.clearTimeout(syncTimerRef.current);
+      syncTimerRef.current = null;
+    }
+    setProgress(sanitizeProgressPayload(next));
   }, []);
 
   const markVisited = useCallback((chapterId: number) => {
@@ -73,6 +102,18 @@ export function useProgress(student?: StudentProfile | null) {
       return {
         ...prev,
         slidesReadIds: [...prev.slidesReadIds, slideId],
+      };
+    });
+  }, []);
+
+  const markPyqSolved = useCallback((pyqId: string, solved: boolean) => {
+    setProgress((prev) => {
+      const current = prev.pyqsSolvedIds ?? [];
+      if (solved && current.includes(pyqId)) return prev;
+      if (!solved && !current.includes(pyqId)) return prev;
+      return {
+        ...prev,
+        pyqsSolvedIds: solved ? [...current, pyqId] : current.filter((id) => id !== pyqId),
       };
     });
   }, []);
@@ -149,14 +190,20 @@ export function useProgress(student?: StudentProfile | null) {
   );
 
   const resetProgress = useCallback(() => {
+    if (syncTimerRef.current !== null) {
+      window.clearTimeout(syncTimerRef.current);
+      syncTimerRef.current = null;
+    }
     setProgress(DEFAULT_PROGRESS);
   }, []);
 
   return {
     progress,
     mergeRemoteProgress,
+    replaceProgress,
     markVisited,
     markSlideRead,
+    markPyqSolved,
     awardCheckpointXp,
     awardChapterXp,
     logActivityAttempt,

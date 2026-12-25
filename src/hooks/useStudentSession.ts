@@ -12,6 +12,7 @@ import type { StudentProfile, VigyanProgress } from '../types/vigyan';
 export interface SignInResult {
   ok: boolean;
   error?: string;
+  student?: StudentProfile;
   remoteProgress?: VigyanProgress;
 }
 
@@ -102,7 +103,7 @@ export function useStudentSession() {
         };
         setStudent(localProfile);
         writeStoredStudent(localProfile);
-        return { ok: true };
+        return { ok: true, student: localProfile };
       }
 
       setIsSyncing(true);
@@ -134,6 +135,7 @@ export function useStudentSession() {
 
         return {
           ok: true,
+          student: profile,
           remoteProgress: sanitizeProgressPayload(payload.progress),
         };
       } finally {

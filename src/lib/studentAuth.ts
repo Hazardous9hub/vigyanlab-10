@@ -8,8 +8,18 @@ export const DEFAULT_PROGRESS: VigyanProgress = {
   visitedChapters: [],
   slidesReadIds: [],
   checkpointsPassedIds: [],
+  pyqsSolvedIds: [],
   chapterBestScores: {},
 };
+
+/** Short human-friendly Student ID derived consistently from UUID (e.g. VL-3044BE). */
+export function formatStudentCode(id: string): string {
+  const clean = id.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+  if (!clean) return 'VL-GUEST';
+  if (id.startsWith('guest-')) return `GUEST-${clean.slice(-4)}`;
+  if (id.startsWith('local-')) return `LOC-${clean.slice(-4)}`;
+  return `VL-${clean.slice(0, 6)}`;
+}
 
 interface RawProgressShape {
   xp?: unknown;
@@ -17,6 +27,7 @@ interface RawProgressShape {
   visitedChapters?: unknown;
   slidesReadIds?: unknown;
   checkpointsPassedIds?: unknown;
+  pyqsSolvedIds?: unknown;
   chapterBestScores?: unknown;
   scores?: unknown;
 }
@@ -72,6 +83,7 @@ export function sanitizeProgressPayload(raw: unknown): VigyanProgress {
     visitedChapters: sanitizeNumberArray(parsed.visitedChapters),
     slidesReadIds: sanitizeStringArray(parsed.slidesReadIds),
     checkpointsPassedIds: sanitizeStringArray(parsed.checkpointsPassedIds),
+    pyqsSolvedIds: sanitizeStringArray(parsed.pyqsSolvedIds),
     chapterBestScores: bestScores,
   };
 }
@@ -90,6 +102,9 @@ export function mergeVigyanProgress(local: VigyanProgress, remote: VigyanProgres
     slidesReadIds: Array.from(new Set([...local.slidesReadIds, ...remote.slidesReadIds])),
     checkpointsPassedIds: Array.from(
       new Set([...local.checkpointsPassedIds, ...remote.checkpointsPassedIds]),
+    ),
+    pyqsSolvedIds: Array.from(
+      new Set([...(local.pyqsSolvedIds ?? []), ...(remote.pyqsSolvedIds ?? [])]),
     ),
     chapterBestScores: mergedScores,
   };

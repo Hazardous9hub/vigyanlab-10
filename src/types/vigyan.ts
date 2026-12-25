@@ -81,7 +81,7 @@ export interface SamplePaperPyqItem {
   hint?: string;
 }
 
-export type ModuleType = 'notes' | 'activity' | 'lab' | 'pyq' | 'game' | 'quiz';
+export type ModuleType = 'notes' | 'activity' | 'lab' | 'pyq' | 'game' | 'quiz' | 'feedback';
 
 export interface IslandMeta {
   id: UnitId;
@@ -356,6 +356,7 @@ export interface VigyanProgress {
   visitedChapters: number[];
   slidesReadIds: string[];
   checkpointsPassedIds: string[];
+  pyqsSolvedIds?: string[];
   chapterBestScores: Record<number, number>;
 }
 
