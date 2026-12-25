@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DoodleIcon } from '@oreo-design/doodle-icons';
-import { ArrowLeft, Search, Users } from 'lucide-react';
+import { ArrowLeft, Download, Search, Users } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -13,8 +13,9 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { CHAPTER_SUMMARY_BY_ID } from '@/data/chaptersIndex';
+import { formatStudentCode } from '@/lib/studentAuth';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
-import type { StudentProfile, VigyanProgress } from '@/types/vigyan';
+import type { ModuleType, StudentProfile, VigyanProgress } from '@/types/vigyan';
 
 interface CreatorPortalProps {
   localStudent: StudentProfile | null;
@@ -27,6 +28,7 @@ interface StudentRow {
   name: string;
   phone: string;
   email: string;
+  created_at?: string;
   last_seen_at: string;
 }
 
@@ -35,7 +37,11 @@ interface ProgressRow {
   xp: number;
   completed_chapters: number[];
   visited_chapters: number[];
+  slides_read_ids?: string[];
+  checkpoints_passed_ids?: string[];
+  pyqs_solved_ids?: string[];
   chapter_best_scores: Record<string, number>;
+  updated_at?: string;
 }
 
 interface AttemptRow {
@@ -55,8 +61,86 @@ interface EnrichedStudent extends StudentRow {
   xp: number;
   completedChapters: number[];
   visitedChapters: number[];
+  slidesReadIds: string[];
+  checkpointsPassedIds: string[];
+  pyqsSolvedIds: string[];
   chapterBestScores: Record<string, number>;
   attempts: AttemptRow[];
+}
+
+const MODULE_FILTERS: Array<{ id: 'all' | ModuleType; label: string }> = [
+  { id: 'all', label: 'All' },
+  { id: 'notes', label: 'Notes' },
+  { id: 'activity', label: 'Experiments' },
+  { id: 'pyq', label: 'PYQs' },
+  { id: 'quiz', label: 'MCQ Sprint' },
+  { id: 'game', label: 'Games' },
+  { id: 'lab', label: 'Labs' },
+  { id: 'feedback', label: 'Ratings' },
+];
+
+function formatRelativeTime(iso?: string): string {
+  if (!iso || iso === 'Local session') return iso || '—';
+  const ts = Date.parse(iso);
+  if (Number.isNaN(ts)) return iso;
+  const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+  if (diffSec < 60) return 'Just now';
+  if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+  if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}h ago`;
+  const days = Math.floor(diffSec / 86400);
+  if (days < 7) return `${days}d ago`;
+  return new Date(ts).toLocaleDateString();
+}
+
+function isActiveWithinHours(iso: string | undefined, hours: number): boolean {
+  if (!iso || iso === 'Local session') return false;
+  const ts = Date.parse(iso);
+  if (Number.isNaN(ts)) return false;
+  return Date.now() - ts <= hours * 3600 * 1000;
+}
+
+function escapeCsvCell(val: string | number): string {
+  const s = String(val);
+  return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+}
+
+function exportRosterCsv(students: EnrichedStudent[]): void {
+  const header = [
+    'Student ID',
+    'Name',
+    'Phone',
+    'Email',
+    'Chapters Completed',
+    'Notes Read',
+    'PYQs Solved',
+    'Checks Passed',
+    'Total XP',
+    'Logged Attempts',
+    'Last Seen',
+  ];
+  const rows = students.map((s) => [
+    formatStudentCode(s.id),
+    s.name,
+    s.phone,
+    s.email,
+    `${s.completedChapters.length}/13`,
+    s.slidesReadIds.length,
+    s.pyqsSolvedIds.length,
+    s.checkpointsPassedIds.length,
+    s.xp,
+    s.attempts.length,
+    s.last_seen_at,
+  ]);
+  const csv = [header, ...rows].map((r) => r.map(escapeCsvCell).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `vigyanlab10-roster-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 }
 
 export default function CreatorPortal({
@@ -71,8 +155,12 @@ export default function CreatorPortal({
   const [isLoading, setIsLoading] = useState(false);
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [moduleFilter, setModuleFilter] = useState<'all' | ModuleType>('all');
   const [roster, setRoster] = useState<EnrichedStudent[]>([]);
   const [lastSyncedTime, setLastSyncedTime] = useState<string | null>(null);
+  const [liveStatus, setLiveStatus] = useState<'connecting' | 'realtime' | 'polling' | 'local'>(
+    isSupabaseConfigured ? 'connecting' : 'local',
+  );
   const rosterReqSeqRef = useRef(0);
 
   const loadRoster = useCallback(async (opts?: { silent?: boolean }) => {
@@ -81,7 +169,7 @@ export default function CreatorPortal({
     const reqId = ++rosterReqSeqRef.current;
     if (!opts?.silent) setIsLoading(true);
     try {
-      // Primary: SECURITY DEFINER RPC for authenticated teachers (immune to table GRANT/RLS edge cases)
+      // Primary: SECURITY DEFINER RPC for authenticated teachers
       const rosterRpc = await client.rpc('get_teacher_roster');
       if (reqId !== rosterReqSeqRef.current) return;
       const rpcPayload = rosterRpc.data as {
@@ -106,20 +194,38 @@ export default function CreatorPortal({
             xp: prog?.xp ?? 0,
             completedChapters: prog?.completed_chapters ?? [],
             visitedChapters: prog?.visited_chapters ?? [],
+            slidesReadIds: prog?.slides_read_ids ?? [],
+            checkpointsPassedIds: prog?.checkpoints_passed_ids ?? [],
+            pyqsSolvedIds: prog?.pyqs_solved_ids ?? [],
             chapterBestScores: prog?.chapter_best_scores ?? {},
             attempts: rpcAttMap.get(st.id) ?? [],
           };
         });
         setRoster(rpcCombined);
-        setLastSyncedTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+        setLastSyncedTime(
+          new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+        );
         setAuthError(null);
         return;
       }
 
       const [studentsRes, progressRes, attemptsRes] = await Promise.all([
-        client.from('students').select('id, name, phone, email, last_seen_at').order('last_seen_at', { ascending: false }),
-        client.from('student_progress').select('student_id, xp, completed_chapters, visited_chapters, chapter_best_scores'),
-        client.from('activity_attempts').select('id, student_id, chapter_id, module_type, activity_key, score, max_score, attempts_count, is_correct, created_at').order('created_at', { ascending: false }).limit(500),
+        client
+          .from('students')
+          .select('id, name, phone, email, created_at, last_seen_at')
+          .order('last_seen_at', { ascending: false }),
+        client
+          .from('student_progress')
+          .select(
+            'student_id, xp, completed_chapters, visited_chapters, slides_read_ids, checkpoints_passed_ids, pyqs_solved_ids, chapter_best_scores, updated_at',
+          ),
+        client
+          .from('activity_attempts')
+          .select(
+            'id, student_id, chapter_id, module_type, activity_key, score, max_score, attempts_count, is_correct, created_at',
+          )
+          .order('created_at', { ascending: false })
+          .limit(1000),
       ]);
       if (reqId !== rosterReqSeqRef.current) return;
 
@@ -152,16 +258,23 @@ export default function CreatorPortal({
           xp: prog?.xp ?? 0,
           completedChapters: prog?.completed_chapters ?? [],
           visitedChapters: prog?.visited_chapters ?? [],
+          slidesReadIds: prog?.slides_read_ids ?? [],
+          checkpointsPassedIds: prog?.checkpoints_passed_ids ?? [],
+          pyqsSolvedIds: prog?.pyqs_solved_ids ?? [],
           chapterBestScores: prog?.chapter_best_scores ?? {},
           attempts: attemptsMap.get(st.id) ?? [],
         };
       });
 
       setRoster(combined);
-      setLastSyncedTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+      setLastSyncedTime(
+        new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+      );
       setAuthError(null);
     } finally {
-      setIsLoading(false);
+      if (reqId === rosterReqSeqRef.current) {
+        setIsLoading(false);
+      }
     }
   }, []);
 
@@ -213,6 +326,7 @@ export default function CreatorPortal({
       })
       .subscribe((status) => {
         realtimeSubscribed = status === 'SUBSCRIBED';
+        setLiveStatus(status === 'SUBSCRIBED' ? 'realtime' : 'polling');
       });
 
     return () => {
@@ -250,6 +364,7 @@ export default function CreatorPortal({
     setLastSyncedTime(null);
     setAuthError(null);
     setTeacherPassword('');
+    setLiveStatus('connecting');
   };
 
   // Fallback local view when Supabase env vars are not yet configured
@@ -265,6 +380,9 @@ export default function CreatorPortal({
         xp: localProgress.xp,
         completedChapters: localProgress.completedChapters,
         visitedChapters: localProgress.visitedChapters,
+        slidesReadIds: localProgress.slidesReadIds,
+        checkpointsPassedIds: localProgress.checkpointsPassedIds,
+        pyqsSolvedIds: localProgress.pyqsSolvedIds ?? [],
         chapterBestScores: Object.fromEntries(
           Object.entries(localProgress.chapterBestScores).map(([k, v]) => [String(k), v]),
         ),
@@ -291,7 +409,8 @@ export default function CreatorPortal({
       (s) =>
         s.name.toLowerCase().includes(q) ||
         s.phone.toLowerCase().includes(q) ||
-        s.email.toLowerCase().includes(q),
+        s.email.toLowerCase().includes(q) ||
+        formatStudentCode(s.id).toLowerCase().includes(q),
     );
   }, [previewStudents, query]);
 
@@ -300,14 +419,54 @@ export default function CreatorPortal({
     [filteredStudents, selectedId],
   );
 
-  const avgXp = useMemo(() => {
-    if (filteredStudents.length === 0) return 0;
-    const total = filteredStudents.reduce((sum, s) => sum + s.xp, 0);
-    return Math.round(total / filteredStudents.length);
+  const selectedAttempts = useMemo(() => {
+    if (!selectedStudent) return [];
+    if (moduleFilter === 'all') return selectedStudent.attempts;
+    return selectedStudent.attempts.filter((a) => a.module_type === moduleFilter);
+  }, [selectedStudent, moduleFilter]);
+
+  const classStats = useMemo(() => {
+    const count = filteredStudents.length;
+    const avgXp =
+      count === 0 ? 0 : Math.round(filteredStudents.reduce((sum, s) => sum + s.xp, 0) / count);
+    const activeToday = filteredStudents.filter((s) => isActiveWithinHours(s.last_seen_at, 24)).length;
+    const totalAttempts = filteredStudents.reduce((sum, s) => sum + s.attempts.length, 0);
+    const allAttempts = filteredStudents.flatMap((s) => s.attempts);
+    const graded = allAttempts.filter((a) => a.module_type !== 'feedback');
+    const accuracy =
+      graded.length === 0
+        ? 0
+        : Math.round((graded.filter((a) => a.is_correct).length / graded.length) * 100);
+
+    // Chapter insights
+    const chMap = new Map<number, { count: number; ratings: number[]; passed: number }>();
+    for (const a of allAttempts) {
+      const entry = chMap.get(a.chapter_id) ?? { count: 0, ratings: [], passed: 0 };
+      entry.count += 1;
+      if (a.module_type === 'feedback') entry.ratings.push(a.score);
+      if (a.is_correct) entry.passed += 1;
+      chMap.set(a.chapter_id, entry);
+    }
+    const chapterInsights = Array.from(chMap.entries())
+      .map(([chapterId, data]) => ({
+        chapterId,
+        title: CHAPTER_SUMMARY_BY_ID[chapterId]?.title ?? `Chapter ${chapterId}`,
+        attempts: data.count,
+        avgRating:
+          data.ratings.length > 0
+            ? (data.ratings.reduce((s, x) => s + x, 0) / data.ratings.length).toFixed(1)
+            : null,
+        passPct: Math.round((data.passed / data.count) * 100),
+      }))
+      .sort((a, b) => b.attempts - a.attempts)
+      .slice(0, 6);
+
+    return { count, avgXp, activeToday, totalAttempts, accuracy, chapterInsights };
   }, [filteredStudents]);
 
   return (
-    <section className="legacy-journal-scope flex min-w-0 flex-col gap-6">
+    <section className="flex min-w-0 flex-col gap-5">
+      {/* Header */}
       <div className="journal-card flex flex-wrap items-center justify-between gap-4 bg-[var(--journal-header)] p-5">
         <div className="flex items-start gap-3">
           <Button variant="outline" size="sm" onClick={onBack}>
@@ -320,19 +479,41 @@ export default function CreatorPortal({
               <span>Teacher &amp; Creator Assessment Portal</span>
             </div>
             <h2 className="mt-0.5 text-xl font-extrabold tracking-tight text-[var(--journal-ink)]">
-              Student Activity, Scores &amp; Mastery Tracker
+              Live Student Progress, Attempts &amp; Mastery Tracker
             </h2>
           </div>
         </div>
 
         {authEmail && (
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="success" className="max-w-full truncate">{authEmail}</Badge>
-            {lastSyncedTime && (
-              <span className="rounded-full border border-[var(--journal-border)] bg-[var(--journal-surface)] px-2.5 py-1 font-mono text-[11px] font-bold text-[#047857]">
-                Live • {lastSyncedTime}
-              </span>
-            )}
+            <Badge variant="success" className="max-w-full truncate">
+              {authEmail}
+            </Badge>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--journal-border)] bg-[var(--journal-surface)] px-2.5 py-1 font-mono text-[11px] font-bold text-[var(--journal-ink)]">
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  liveStatus === 'realtime'
+                    ? 'bg-[#047857]'
+                    : liveStatus === 'polling'
+                      ? 'bg-[#D97706]'
+                      : 'bg-[#64748B]'
+                }`}
+              />
+              {liveStatus === 'realtime'
+                ? `Live${lastSyncedTime ? ` • ${lastSyncedTime}` : ''}`
+                : liveStatus === 'polling'
+                  ? `Auto-Sync${lastSyncedTime ? ` • ${lastSyncedTime}` : ''}`
+                  : 'Local'}
+            </span>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => exportRosterCsv(filteredStudents)}
+              disabled={filteredStudents.length === 0}
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>Export CSV</span>
+            </Button>
             <Button variant="outline" size="sm" onClick={() => void loadRoster()} disabled={isLoading}>
               <DoodleIcon name="refresh-cw" size={15} strokeWidth={3.2} />
               <span>Refresh</span>
@@ -346,7 +527,10 @@ export default function CreatorPortal({
       </div>
 
       {authError && authEmail && (
-        <div role="alert" className="rounded-2xl border-2 border-[#D9381E] bg-[var(--marker-rose)] p-4 text-xs font-bold text-[#D9381E]">
+        <div
+          role="alert"
+          className="rounded-2xl border-2 border-[#D9381E] bg-[var(--marker-rose)] p-4 text-xs font-bold text-[#D9381E]"
+        >
           <strong>Roster Sync Notice:</strong> {authError}
         </div>
       )}
@@ -355,12 +539,12 @@ export default function CreatorPortal({
         <div className="journal-card mx-auto w-full max-w-md p-6">
           <h3 className="text-base font-extrabold text-[var(--journal-ink)]">Teacher Sign In</h3>
           <p className="mt-1 text-xs leading-relaxed text-[var(--journal-muted)]">
-            Sign in with your Supabase teacher account to inspect student phone numbers, emails, chapter completion, and quiz/game attempts.
+            Sign in with your Supabase teacher account to track live student IDs, notes read, PYQs solved, MCQ sprints, labs, games, and clarity ratings.
           </p>
 
           <form onSubmit={(e) => void handleTeacherSignIn(e)} className="mt-4 flex flex-col gap-3">
             <div className="flex flex-col gap-1">
-              <label htmlFor="teacher-email" className="text-xs font-semibold text-[#141413]">
+              <label htmlFor="teacher-email" className="text-xs font-bold text-[var(--journal-ink)]">
                 Teacher Email
               </label>
               <Input
@@ -375,7 +559,7 @@ export default function CreatorPortal({
             </div>
 
             <div className="flex flex-col gap-1">
-              <label htmlFor="teacher-password" className="text-xs font-semibold text-[#141413]">
+              <label htmlFor="teacher-password" className="text-xs font-bold text-[var(--journal-ink)]">
                 Password
               </label>
               <Input
@@ -390,7 +574,10 @@ export default function CreatorPortal({
             </div>
 
             {authError && (
-              <div role="alert" className="border border-[#D9381E] bg-[#D9381E]/10 px-3 py-2 text-xs text-[#D9381E]">
+              <div
+                role="alert"
+                className="rounded-xl border-2 border-[#D9381E] bg-[#D9381E]/10 px-3 py-2 text-xs font-bold text-[#D9381E]"
+              >
                 {authError}
               </div>
             )}
@@ -403,195 +590,309 @@ export default function CreatorPortal({
       ) : (
         <>
           {!isSupabaseConfigured && (
-            <div className="border border-[#B45309] bg-[#FFFBEB] p-4 text-xs text-[#141413]">
+            <div className="rounded-2xl border-2 border-[#B45309] bg-[var(--marker-amber)] p-4 text-xs text-[var(--journal-ink)]">
               <strong>Local Preview Mode:</strong> Set <code>VITE_SUPABASE_URL</code> and{' '}
-              <code>VITE_SUPABASE_ANON_KEY</code> in <code>.env</code> and apply{' '}
-              <code>supabase/migrations/001_vigyanlab_schema.sql</code> to aggregate every student across devices. Showing current browser session below.
+              <code>VITE_SUPABASE_ANON_KEY</code> in <code>.env</code> and apply migrations in{' '}
+              <code>supabase/migrations/</code> to sync every student live across devices.
             </div>
           )}
 
           {/* Summary KPI Strip */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="border border-[#E5E3DC] bg-white p-4">
-              <div className="flex items-center gap-2 text-xs text-[#575651]">
-                <Users className="h-4 w-4 text-[#1D4ED8]" strokeWidth={1.5} />
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <div className="journal-card p-4">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[var(--journal-muted)]">
+                <Users className="h-4 w-4 text-[#1D4ED8]" strokeWidth={2} />
                 <span>Tracked Students</span>
               </div>
-              <div className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#141413]">
-                {filteredStudents.length}
+              <div className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-[var(--journal-ink)]">
+                {classStats.count}
               </div>
             </div>
 
-            <div className="border border-[#E5E3DC] bg-white p-4">
-              <div className="text-xs text-[#575651]">Average Student XP</div>
-              <div className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#047857]">
-                {avgXp} XP
+            <div className="journal-card p-4">
+              <div className="text-xs font-semibold text-[var(--journal-muted)]">Active (Last 24h)</div>
+              <div className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-[#047857]">
+                {classStats.activeToday}
               </div>
             </div>
 
-            <div className="border border-[#E5E3DC] bg-white p-4">
-              <div className="text-xs text-[#575651]">Logged Activity Attempts</div>
-              <div className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#141413]">
-                {filteredStudents.reduce((sum, s) => sum + s.attempts.length, 0)}
+            <div className="journal-card p-4">
+              <div className="text-xs font-semibold text-[var(--journal-muted)]">Average Student XP</div>
+              <div className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-[#1D4ED8]">
+                {classStats.avgXp} XP
+              </div>
+            </div>
+
+            <div className="journal-card p-4">
+              <div className="text-xs font-semibold text-[var(--journal-muted)]">Attempts • Pass Rate</div>
+              <div className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-[var(--journal-ink)]">
+                {classStats.totalAttempts}
+                <span className="ml-2 text-xs font-bold text-[#047857]">({classStats.accuracy}%)</span>
               </div>
             </div>
           </div>
 
+          {/* Class Chapter Insights */}
+          {classStats.chapterInsights.length > 0 && (
+            <div className="journal-card p-4">
+              <div className="mb-2.5 flex items-center gap-1.5 text-xs font-extrabold text-[var(--journal-ink)]">
+                <DoodleIcon name="book-open" size={16} strokeWidth={3.2} className="text-[#1D4ED8]" />
+                <span className="marker-amber">Most Active Chapters (Class Overview)</span>
+              </div>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                {classStats.chapterInsights.map((ch) => (
+                  <div
+                    key={ch.chapterId}
+                    className="flex items-center justify-between gap-2 rounded-xl border border-dashed border-[var(--journal-border)] bg-[var(--journal-wash)] px-3 py-2 text-xs"
+                  >
+                    <span className="min-w-0 truncate font-semibold text-[var(--journal-ink)]">
+                      Ch. {ch.chapterId}: {ch.title}
+                    </span>
+                    <div className="flex shrink-0 items-center gap-1.5 font-mono text-[10px] font-bold">
+                      <span className="rounded-full bg-[var(--journal-surface)] px-2 py-0.5 text-[var(--journal-ink)]">
+                        {ch.attempts} tries
+                      </span>
+                      <span className="rounded-full bg-[var(--marker-green)] px-2 py-0.5 text-[#065F46]">
+                        {ch.passPct}%
+                      </span>
+                      {ch.avgRating && (
+                        <span className="rounded-full bg-[var(--marker-amber)] px-2 py-0.5 text-[#92400E]">
+                          {ch.avgRating}/5
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Search Bar */}
-          <div className="flex items-center gap-2 border border-[#E5E3DC] bg-white px-3 py-2">
-            <Search className="h-4 w-4 shrink-0 text-[#575651]" strokeWidth={1.5} />
+          <div className="journal-card flex items-center gap-2 px-3.5 py-2.5">
+            <Search className="h-4 w-4 shrink-0 text-[var(--journal-muted)]" strokeWidth={2} />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter students by name, phone number, or email…"
+              placeholder="Search students by name, Student ID (VL-…), phone, or email…"
               aria-label="Filter students"
-              className="w-full bg-transparent text-sm text-[#141413] placeholder:text-[#575651] focus:outline-none"
+              className="w-full bg-transparent text-sm text-[var(--journal-ink)] placeholder:text-[var(--journal-muted)] focus:outline-none"
             />
           </div>
 
           {/* Student Roster Table */}
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Student</TableHead>
-                <TableHead>Phone</TableHead>
-                <TableHead>Email</TableHead>
-                <TableHead>Chapters Done</TableHead>
-                <TableHead>Total XP</TableHead>
-                <TableHead>Inspect</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {filteredStudents.length === 0 ? (
+          <div className="journal-card overflow-x-auto p-1">
+            <Table>
+              <TableHeader>
                 <TableRow>
-                  <TableCell colSpan={6} className="py-6 text-center text-[#575651]">
-                    No student records match your search yet.
-                  </TableCell>
+                  <TableHead>Student / ID</TableHead>
+                  <TableHead>Contact</TableHead>
+                  <TableHead>Last Active</TableHead>
+                  <TableHead>Chapters</TableHead>
+                  <TableHead>Notes / PYQs</TableHead>
+                  <TableHead>XP</TableHead>
+                  <TableHead>Inspect</TableHead>
                 </TableRow>
-              ) : (
-                filteredStudents.map((st) => (
-                  <TableRow key={st.id}>
-                    <TableCell className="font-semibold text-[#141413]">{st.name}</TableCell>
-                    <TableCell className="font-mono tabular-nums text-[#575651]">{st.phone}</TableCell>
-                    <TableCell className="text-[#575651]">{st.email}</TableCell>
-                    <TableCell className="font-mono tabular-nums">
-                      {st.completedChapters.length}/13
-                    </TableCell>
-                    <TableCell className="font-mono font-semibold tabular-nums text-[#047857]">
-                      {st.xp} XP
-                    </TableCell>
-                    <TableCell>
-                      <Button
-                        variant={selectedStudent?.id === st.id ? 'default' : 'outline'}
-                        size="sm"
-                        onClick={() => setSelectedId(st.id)}
-                      >
-                        Details
-                      </Button>
+              </TableHeader>
+              <TableBody>
+                {filteredStudents.length === 0 ? (
+                  <TableRow>
+                    <TableCell colSpan={7} className="py-6 text-center text-[var(--journal-muted)]">
+                      No student records match your search yet.
                     </TableCell>
                   </TableRow>
-                ))
-              )}
-            </TableBody>
-          </Table>
+                ) : (
+                  filteredStudents.map((st) => {
+                    const activeNow = isActiveWithinHours(st.last_seen_at, 0.25);
+                    return (
+                      <TableRow key={st.id}>
+                        <TableCell>
+                          <div className="font-bold text-[var(--journal-ink)]">{st.name}</div>
+                          <div className="font-mono text-[10px] font-bold text-[#1D4ED8]">
+                            {formatStudentCode(st.id)}
+                          </div>
+                        </TableCell>
+                        <TableCell className="text-xs text-[var(--journal-muted)]">
+                          <div className="font-mono tabular-nums">{st.phone}</div>
+                          <div className="truncate max-w-[190px]">{st.email}</div>
+                        </TableCell>
+                        <TableCell>
+                          <span
+                            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
+                              activeNow
+                                ? 'bg-[var(--marker-green)] text-[#065F46]'
+                                : 'bg-[var(--journal-wash)] text-[var(--journal-muted)]'
+                            }`}
+                          >
+                            {activeNow && <span className="h-1.5 w-1.5 rounded-full bg-[#047857]" />}
+                            {formatRelativeTime(st.last_seen_at)}
+                          </span>
+                        </TableCell>
+                        <TableCell className="font-mono tabular-nums font-bold">
+                          {st.completedChapters.length}/13
+                        </TableCell>
+                        <TableCell className="font-mono tabular-nums text-xs text-[var(--journal-muted)]">
+                          {st.slidesReadIds.length} notes • {st.pyqsSolvedIds.length} PYQs
+                        </TableCell>
+                        <TableCell className="font-mono font-extrabold tabular-nums text-[#047857]">
+                          {st.xp} XP
+                        </TableCell>
+                        <TableCell>
+                          <Button
+                            variant={selectedStudent?.id === st.id ? 'default' : 'outline'}
+                            size="sm"
+                            onClick={() => {
+                              setSelectedId(st.id);
+                              setModuleFilter('all');
+                            }}
+                          >
+                            Details
+                          </Button>
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })
+                )}
+              </TableBody>
+            </Table>
+          </div>
 
           {/* Selected Student Breakdown */}
           {selectedStudent && (
-            <div className="border border-[#141413] bg-white p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E3DC] pb-3">
+            <div className="journal-card space-y-4 p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-dashed border-[var(--journal-border)] pb-3">
                 <div>
-                  <h3 className="text-base font-semibold text-[#141413]">
-                    Activity Log — {selectedStudent.name}
-                  </h3>
-                  <p className="text-xs text-[#575651]">
-                    {selectedStudent.phone} • {selectedStudent.email}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-base font-extrabold text-[var(--journal-ink)]">
+                      {selectedStudent.name}
+                    </h3>
+                    <span className="rounded-full border border-[#1D4ED8]/40 bg-[var(--marker-blue)] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#1D4ED8]">
+                      {formatStudentCode(selectedStudent.id)}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-xs text-[var(--journal-muted)]">
+                    {selectedStudent.phone} • {selectedStudent.email} • Last seen{' '}
+                    {formatRelativeTime(selectedStudent.last_seen_at)}
                   </p>
                 </div>
-                <Badge variant="success">{selectedStudent.xp} Total XP</Badge>
+
+                <div className="flex flex-wrap gap-2 font-mono text-xs">
+                  <Badge variant="default">{selectedStudent.slidesReadIds.length} Notes Read</Badge>
+                  <Badge variant="default">{selectedStudent.pyqsSolvedIds.length} PYQs Solved</Badge>
+                  <Badge variant="default">{selectedStudent.checkpointsPassedIds.length} Checks</Badge>
+                  <Badge variant="success">{selectedStudent.xp} Total XP</Badge>
+                </div>
               </div>
 
-              {(() => {
-                const chapterIds = Array.from(
-                  new Set([
-                    ...selectedStudent.completedChapters,
-                    ...Object.keys(selectedStudent.chapterBestScores).map(Number),
-                    ...selectedStudent.visitedChapters,
-                  ]),
-                )
-                  .filter((id) => Number.isFinite(id) && id >= 1 && id <= 13)
-                  .sort((a, b) => a - b);
-
-                if (chapterIds.length === 0) return null;
-                return (
-                  <div className="mt-4">
-                    <div className="mb-2 font-mono text-[10px] uppercase tracking-wider text-[#575651]">
-                      Chapter Mastery &amp; Best Scores ({chapterIds.length} chapters)
-                    </div>
-                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                      {chapterIds.map((chId) => {
-                        const score = selectedStudent.chapterBestScores[String(chId)] ?? 0;
-                        const done = selectedStudent.completedChapters.includes(chId);
-                        return (
-                          <div
-                            key={chId}
-                            className="flex items-center justify-between gap-2 border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2 text-xs"
-                          >
-                            <span className="truncate font-medium text-[#141413]">
-                              Ch. {chId}: {CHAPTER_SUMMARY_BY_ID[chId]?.title ?? 'Science'}
-                            </span>
-                            <Badge variant={done ? 'success' : 'default'}>
-                              {score > 0 ? `${score} XP` : 'Visited'}
-                            </Badge>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              })()}
-
-              {selectedStudent.attempts.length === 0 ? (
-                <p className="mt-4 text-xs text-[#575651]">
-                  {selectedStudent.completedChapters.length > 0
-                    ? 'Chapter completion scores above are synced. Individual granular quiz/lab/PYQ attempt rows appear here as the student submits new answers.'
-                    : 'No activity attempts recorded for this student yet.'}
-                </p>
-              ) : (
-                <div className="mt-4">
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Chapter</TableHead>
-                        <TableHead>Mode</TableHead>
-                        <TableHead>Activity</TableHead>
-                        <TableHead>Score</TableHead>
-                        <TableHead>Result</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {selectedStudent.attempts.map((att) => (
-                        <TableRow key={att.id}>
-                          <TableCell className="font-medium">
-                            Ch. {att.chapter_id}:{' '}
-                            {CHAPTER_SUMMARY_BY_ID[att.chapter_id]?.title ?? 'Science'}
-                          </TableCell>
-                          <TableCell className="font-mono uppercase">{att.module_type}</TableCell>
-                          <TableCell className="font-mono text-[#575651]">{att.activity_key}</TableCell>
-                          <TableCell className="font-mono tabular-nums">
-                            {att.score}/{att.max_score}
-                          </TableCell>
-                          <TableCell>
-                            <Badge variant={att.is_correct ? 'success' : 'warning'}>
-                              {att.is_correct ? 'Passed' : `Retry (${att.attempts_count})`}
-                            </Badge>
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
+              {/* 13-Chapter Mastery Grid */}
+              <div>
+                <div className="mb-2 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--journal-muted)]">
+                  Chapter Mastery Grid ({selectedStudent.completedChapters.length}/13 Completed)
                 </div>
-              )}
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                  {Array.from({ length: 13 }, (_, i) => i + 1).map((chId) => {
+                    const score = selectedStudent.chapterBestScores[String(chId)] ?? 0;
+                    const done = selectedStudent.completedChapters.includes(chId);
+                    const visited = selectedStudent.visitedChapters.includes(chId);
+                    return (
+                      <div
+                        key={chId}
+                        className="flex items-center justify-between gap-2 rounded-xl border border-dashed border-[var(--journal-border)] bg-[var(--journal-wash)] px-3 py-2 text-xs"
+                      >
+                        <span className="min-w-0 truncate font-semibold text-[var(--journal-ink)]">
+                          Ch. {chId}: {CHAPTER_SUMMARY_BY_ID[chId]?.title ?? 'Science'}
+                        </span>
+                        <Badge variant={done ? 'success' : visited ? 'warning' : 'default'}>
+                          {score > 0 ? `${score} XP` : done ? 'Done' : visited ? 'Visited' : 'New'}
+                        </Badge>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Module Filter Tabs */}
+              <div className="space-y-2.5 border-t-2 border-dashed border-[var(--journal-border)] pt-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--journal-muted)]">
+                    Live Activity Feed ({selectedAttempts.length})
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {MODULE_FILTERS.map((f) => {
+                      const active = moduleFilter === f.id;
+                      return (
+                        <button
+                          key={f.id}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => setModuleFilter(f.id)}
+                          className={`rounded-full border px-2.5 py-1 text-[11px] font-bold transition-colors ${
+                            active
+                              ? 'border-[var(--journal-ink)] bg-[var(--journal-ink)] text-[var(--journal-paper)]'
+                              : 'border-[var(--journal-border)] bg-[var(--journal-surface)] text-[var(--journal-ink)] hover:border-[var(--journal-ink)]'
+                          }`}
+                        >
+                          {f.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {selectedAttempts.length === 0 ? (
+                  <p className="rounded-xl border border-dashed border-[var(--journal-border)] bg-[var(--journal-wash)] p-4 text-xs text-[var(--journal-muted)]">
+                    No {moduleFilter === 'all' ? '' : `${moduleFilter} `}activity attempts recorded for this student yet. New notes, experiments, PYQs, MCQ sprints, games, labs, and clarity ratings appear here in real time.
+                  </p>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>When</TableHead>
+                          <TableHead>Chapter</TableHead>
+                          <TableHead>Module</TableHead>
+                          <TableHead>Activity</TableHead>
+                          <TableHead>Score</TableHead>
+                          <TableHead>Result</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {selectedAttempts.map((att) => (
+                          <TableRow key={att.id}>
+                            <TableCell className="whitespace-nowrap font-mono text-[11px] text-[var(--journal-muted)]">
+                              {formatRelativeTime(att.created_at)}
+                            </TableCell>
+                            <TableCell className="font-medium text-[var(--journal-ink)]">
+                              Ch. {att.chapter_id}:{' '}
+                              {CHAPTER_SUMMARY_BY_ID[att.chapter_id]?.title ?? 'Science'}
+                            </TableCell>
+                            <TableCell>
+                              <span className="rounded-full border border-[var(--journal-border)] bg-[var(--journal-wash)] px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[var(--journal-ink)]">
+                                {att.module_type}
+                              </span>
+                            </TableCell>
+                            <TableCell className="font-mono text-xs text-[var(--journal-muted)]">
+                              {att.activity_key}
+                            </TableCell>
+                            <TableCell className="font-mono tabular-nums font-semibold">
+                              {att.score}/{att.max_score}
+                            </TableCell>
+                            <TableCell>
+                              <Badge variant={att.is_correct ? 'success' : 'warning'}>
+                                {att.module_type === 'feedback'
+                                  ? `${att.score}/5 Clarity`
+                                  : att.is_correct
+                                    ? 'Passed'
+                                    : `Retry (${att.attempts_count})`}
+                              </Badge>
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                )}
+              </div>
             </div>
           )}
         </>

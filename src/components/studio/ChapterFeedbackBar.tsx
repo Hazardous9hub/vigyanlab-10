@@ -8,6 +8,7 @@ interface ChapterFeedbackBarProps {
   accent: string;
   currentBestScore: number;
   onBonusXp: (xp: number) => void;
+  onSubmitRating?: (stars: number) => void;
 }
 
 /** Relocated from homepage InteractiveShowcaseBand into each chapter studio. */
@@ -16,6 +17,7 @@ export function ChapterFeedbackBar({
   accent,
   currentBestScore,
   onBonusXp,
+  onSubmitRating,
 }: ChapterFeedbackBarProps) {
   const [stars, setStars] = useState(4);
   const [claimed, setClaimed] = useState(false);
@@ -50,6 +52,7 @@ export function ChapterFeedbackBar({
         setAwardedDelta(delta);
         setClaimed(true);
         if (delta > 0) onBonusXp(10);
+        onSubmitRating?.(stars);
       }
     };
     ratingEl?.addEventListener('change', onStar);
@@ -58,7 +61,7 @@ export function ChapterFeedbackBar({
       ratingEl?.removeEventListener('change', onStar);
       btnEl?.removeEventListener('click', onClaim);
     };
-  }, [claimed, currentBestScore, onBonusXp]);
+  }, [claimed, currentBestScore, stars, onBonusXp, onSubmitRating]);
 
   const sakugaStyle: CSSProperties = {
     ['--sk-card' as string]: 'var(--journal-surface)',

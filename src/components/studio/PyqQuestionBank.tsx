@@ -36,6 +36,7 @@ interface PyqQuestionBankProps {
   /** Omit to browse all 13 chapters globally. */
   chapterId?: number;
   accent?: string;
+  onToggleSolved?: (pyq: SamplePaperPyqItem, solved: boolean) => void;
 }
 
 const MARK_TABS: Array<{ id: 'all' | MarkWeight; label: string }> = [
@@ -47,7 +48,7 @@ const MARK_TABS: Array<{ id: 'all' | MarkWeight; label: string }> = [
   { id: 5, label: '5 Marks' },
 ];
 
-export function PyqQuestionBank({ chapterId, accent = '#1D4ED8' }: PyqQuestionBankProps) {
+export function PyqQuestionBank({ chapterId, accent = '#1D4ED8', onToggleSolved }: PyqQuestionBankProps) {
   const reducedMotion = useReducedMotion();
   const [pyqs, setPyqs] = useState<SamplePaperPyqItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -254,12 +255,14 @@ export function PyqQuestionBank({ chapterId, accent = '#1D4ED8' }: PyqQuestionBa
                   <button
                     type="button"
                     aria-pressed={isSolved}
-                    onClick={() =>
+                    onClick={() => {
+                      const nextSolved = !isSolved;
                       setSaved((prev) => ({
                         ...prev,
-                        solved: { ...prev.solved, [q.id]: !isSolved },
-                      }))
-                    }
+                        solved: { ...prev.solved, [q.id]: nextSolved },
+                      }));
+                      onToggleSolved?.(q, nextSolved);
+                    }}
                     className={`no-print inline-flex min-h-[34px] items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition-colors ${
                       isSolved
                         ? 'border-[#047857] bg-[#ECFDF5] text-[#065F46]'

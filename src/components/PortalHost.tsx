@@ -39,6 +39,7 @@ interface PortalHostProps {
   progress: VigyanProgress;
   onBack: () => void;
   onMarkSlideRead: (slideId: string) => void;
+  onMarkPyqSolved?: (pyqId: string, solved: boolean) => void;
   onAwardCheckpointXp: (checkpointId: string, xpReward: number) => void;
   onAwardChapterXp: (chapterId: number, score: number, complete?: boolean) => void;
   onLogAttempt?: (attempt: ActivityAttemptInput) => void;
@@ -61,6 +62,7 @@ export function PortalHost({
   progress,
   onBack,
   onMarkSlideRead,
+  onMarkPyqSolved,
   onAwardChapterXp,
   onLogAttempt,
 }: PortalHostProps) {
@@ -237,7 +239,21 @@ export function PortalHost({
                   notes={activeExtracted.notes}
                   accent={theme.accent}
                   progress={progress}
-                  onMarkNoteRead={onMarkSlideRead}
+                  onMarkNoteRead={(noteId) => {
+                    const already = progress.slidesReadIds.includes(noteId);
+                    onMarkSlideRead(noteId);
+                    if (!already) {
+                      onLogAttempt?.({
+                        chapterId: chapter.id,
+                        moduleType: 'notes',
+                        activityKey: noteId,
+                        score: 1,
+                        maxScore: 1,
+                        attemptsCount: 1,
+                        isCorrect: true,
+                      });
+                    }
+                  }}
                   onJumpToExperiments={handleJumpToExperiments}
                 />
               ) : notesError ? (
@@ -264,6 +280,17 @@ export function PortalHost({
                 accent={theme.accent}
                 expanded={experimentsExpanded}
                 onToggleExpand={() => setExperimentsExpanded((p) => !p)}
+                onLogActivity={(activityKey) =>
+                  onLogAttempt?.({
+                    chapterId: chapter.id,
+                    moduleType: 'activity',
+                    activityKey,
+                    score: 1,
+                    maxScore: 1,
+                    attemptsCount: 1,
+                    isCorrect: true,
+                  })
+                }
               />
             </div>
           </div>
@@ -291,7 +318,24 @@ export function PortalHost({
 
         {/* Pillar 4: Questions-Only PYQs (1M-5M) + Hidden Optional Hint */}
         <TabsContent value="pyqs" className="flex flex-col gap-5">
-          <PyqQuestionBank chapterId={chapter.id} accent={theme.accent} />
+          <PyqQuestionBank
+            chapterId={chapter.id}
+            accent={theme.accent}
+            onToggleSolved={(pyq, solved) => {
+              onMarkPyqSolved?.(pyq.id, solved);
+              if (solved) {
+                onLogAttempt?.({
+                  chapterId: pyq.chapterId,
+                  moduleType: 'pyq',
+                  activityKey: pyq.id,
+                  score: pyq.marks,
+                  maxScore: pyq.marks,
+                  attemptsCount: 1,
+                  isCorrect: true,
+                });
+              }
+            }}
+          />
           {chapter.boardTraps && chapter.boardTraps.length > 0 && (
             <div className="no-print">
               <BoardTrapsCarousel traps={chapter.boardTraps} accent={theme.accent} />
@@ -327,12 +371,12 @@ export function PortalHost({
           <GameStage
             chapter={chapter}
             accent={theme.accent}
-            onAwardXp={(score) => {
+            onAwardXp={(score, gameKey) => {
               onAwardChapterXp(chapter.id, score, true);
               onLogAttempt?.({
                 chapterId: chapter.id,
                 moduleType: 'game',
-                activityKey: `game-ch${chapter.id}`,
+                activityKey: `game-ch${chapter.id}-${gameKey ?? 'play'}`,
                 score,
                 maxScore: 100,
                 attemptsCount: 1,
@@ -349,6 +393,17 @@ export function PortalHost({
         accent={theme.accent}
         currentBestScore={earnedScore}
         onBonusXp={(xp) => onAwardChapterXp(chapter.id, Math.max(earnedScore, xp), false)}
+        onSubmitRating={(stars) =>
+          onLogAttempt?.({
+            chapterId: chapter.id,
+            moduleType: 'feedback',
+            activityKey: `clarity-rating-ch${chapter.id}`,
+            score: stars,
+            maxScore: 5,
+            attemptsCount: 1,
+            isCorrect: stars >= 3,
+          })
+        }
       />
     </section>
   );

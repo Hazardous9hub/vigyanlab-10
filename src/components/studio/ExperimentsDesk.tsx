@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { DoodleIcon } from '@oreo-design/doodle-icons';
 import { formatChemicalText, rawEquationToLatex } from '@/lib/formatChemicalMath';
 import type { ChapterMeta, PdfExperimentItem } from '@/types/vigyan';
@@ -12,6 +12,7 @@ interface ExperimentsDeskProps {
   accent: string;
   expanded: boolean;
   onToggleExpand: () => void;
+  onLogActivity?: (activityKey: string) => void;
 }
 
 /**
@@ -25,9 +26,17 @@ export function ExperimentsDesk({
   accent,
   expanded,
   onToggleExpand,
+  onLogActivity,
 }: ExperimentsDeskProps) {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [showWalkthrough, setShowWalkthrough] = useState<'pdf' | 'animated'>('pdf');
+  const loggedKeysRef = useRef<Set<string>>(new Set());
+
+  const logOnce = (key: string) => {
+    if (!onLogActivity || loggedKeysRef.current.has(key)) return;
+    loggedKeysRef.current.add(key);
+    onLogActivity(key);
+  };
 
   const hasActivities = Boolean(chapter.activities && chapter.activities.length > 0);
   // Derive effective mode on render so async PDF loads never stay stuck on 'animated' or hidden
@@ -79,7 +88,11 @@ export function ExperimentsDesk({
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => setShowWalkthrough('pdf')}
+            onClick={() => {
+              setShowWalkthrough('pdf');
+              const first = pdfExperiments[safeSelectedIdx];
+              if (first) logOnce(first.id);
+            }}
             className={`min-h-[38px] flex-1 rounded-full border-2 border-[var(--journal-ink)] px-3 py-1.5 text-xs font-bold transition-colors ${
               effectiveMode === 'pdf'
                 ? 'bg-[var(--journal-ink)] text-[var(--journal-paper)]'
@@ -90,7 +103,10 @@ export function ExperimentsDesk({
           </button>
           <button
             type="button"
-            onClick={() => setShowWalkthrough('animated')}
+            onClick={() => {
+              setShowWalkthrough('animated');
+              logOnce(`animated-lab-ch${chapter.id}`);
+            }}
             className={`min-h-[38px] flex-1 rounded-full border-2 border-[var(--journal-ink)] px-3 py-1.5 text-xs font-bold transition-colors ${
               effectiveMode === 'animated'
                 ? 'bg-[var(--journal-ink)] text-[var(--journal-paper)]'
@@ -116,7 +132,10 @@ export function ExperimentsDesk({
                   key={exp.id}
                   type="button"
                   aria-pressed={idx === safeSelectedIdx}
-                  onClick={() => setSelectedIdx(idx)}
+                  onClick={() => {
+                    setSelectedIdx(idx);
+                    logOnce(exp.id);
+                  }}
                   className={`rounded-full border px-2.5 py-1 font-mono text-[10px] font-bold transition-colors ${
                     idx === safeSelectedIdx
                       ? 'border-[var(--journal-ink)] text-white'

@@ -34,8 +34,10 @@ export function App() {
   const {
     progress,
     mergeRemoteProgress,
+    replaceProgress,
     markVisited,
     markSlideRead,
+    markPyqSolved,
     awardCheckpointXp,
     awardChapterXp,
     logActivityAttempt,
@@ -351,7 +353,23 @@ export function App() {
                   </div>
                 }
               >
-                <PyqQuestionBank accent="#1D4ED8" />
+                <PyqQuestionBank
+                  accent="#1D4ED8"
+                  onToggleSolved={(pyq, solved) => {
+                    markPyqSolved(pyq.id, solved);
+                    if (solved) {
+                      logActivityAttempt({
+                        chapterId: pyq.chapterId,
+                        moduleType: 'pyq',
+                        activityKey: pyq.id,
+                        score: pyq.marks,
+                        maxScore: pyq.marks,
+                        attemptsCount: 1,
+                        isCorrect: true,
+                      });
+                    }
+                  }}
+                />
               </Suspense>
             ) : route.page === 'chapter' ? (
               activeChapter ? (
@@ -368,6 +386,7 @@ export function App() {
                     progress={progress}
                     onBack={() => navigateTo({ page: 'atlas' })}
                     onMarkSlideRead={markSlideRead}
+                    onMarkPyqSolved={markPyqSolved}
                     onAwardCheckpointXp={handleCheckpointAward}
                     onAwardChapterXp={handleChapterAward}
                     onLogAttempt={logActivityAttempt}
@@ -420,6 +439,7 @@ export function App() {
           signOut();
         }}
         onMergeProgress={mergeRemoteProgress}
+        onReplaceProgress={replaceProgress}
         onComplete={handleAuthComplete}
       />
 

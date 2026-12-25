@@ -29,7 +29,7 @@ import { RichTextWithMath } from '../KatexFormula';
 interface GameStageProps {
   chapter: ChapterMeta;
   accent: string;
-  onAwardXp: (score: number) => void;
+  onAwardXp: (score: number, gameKey?: string) => void;
 }
 
 type ArcadeGame = 'match' | 'crossword' | 'wordle' | 'sort' | 'sequence' | 'fill' | 'treasure' | 'sprint';
@@ -1248,7 +1248,7 @@ export function GameStage({ chapter, accent, onAwardXp }: GameStageProps) {
       if (!isValidPlaygroundMessage(event.data)) return;
       if (event.data.chapterId !== chapter.id) return;
 
-      onAwardXp(event.data.score);
+      onAwardXp(event.data.score, 'iframe-arcade');
       setXpNotice(`Received +${Math.round(event.data.score)} XP from Playground`);
     };
 
@@ -1257,7 +1257,7 @@ export function GameStage({ chapter, accent, onAwardXp }: GameStageProps) {
   }, [chapter.id, chapter.gameConfig.mode, onAwardXp]);
 
   const awardAndNotify = (score: number) => {
-    onAwardXp(score);
+    onAwardXp(score, activeGame);
     setXpNotice(`Recorded ${Math.round(score)} XP`);
   };
 

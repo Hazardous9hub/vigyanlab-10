@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import type { SignInResult } from '@/hooks/useStudentSession';
+import { formatStudentCode } from '@/lib/studentAuth';
 import type { StudentProfile, VigyanProgress } from '@/types/vigyan';
 
 interface StudentSignInDialogProps {
@@ -21,6 +22,7 @@ interface StudentSignInDialogProps {
   onGuestContinue: (name?: string) => void;
   onSignOut?: () => void;
   onMergeProgress: (remote: VigyanProgress) => void;
+  onReplaceProgress?: (remote: VigyanProgress) => void;
   onComplete: () => void;
 }
 
@@ -33,12 +35,14 @@ export function StudentSignInDialog({
   onGuestContinue,
   onSignOut,
   onMergeProgress,
+  onReplaceProgress,
   onComplete,
 }: StudentSignInDialogProps) {
   const [name, setName] = useState(student && !student.isGuest ? student.name : '');
   const [phone, setPhone] = useState(student && !student.isGuest ? student.phone : '');
   const [email, setEmail] = useState(student && !student.isGuest ? student.email : '');
   const [error, setError] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState(false);
 
   const nameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
@@ -59,7 +63,13 @@ export function StudentSignInDialog({
     }
 
     if (res.remoteProgress) {
-      onMergeProgress(res.remoteProgress);
+      const switchingAccount =
+        Boolean(student && !student.isGuest && res.student && res.student.id !== student.id);
+      if (switchingAccount && onReplaceProgress) {
+        onReplaceProgress(res.remoteProgress);
+      } else {
+        onMergeProgress(res.remoteProgress);
+      }
     }
     onOpenChange(false);
     onComplete();
@@ -95,8 +105,22 @@ export function StudentSignInDialog({
         {student && onSignOut && (
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-dashed border-[var(--journal-border)] bg-[var(--journal-wash)] px-3.5 py-2.5 text-xs">
             <div className="min-w-0">
-              <div className="font-bold text-[var(--journal-ink)]">
-                Signed in as {student.name} {student.isGuest ? '(Guest)' : ''}
+              <div className="flex flex-wrap items-center gap-2 font-bold text-[var(--journal-ink)]">
+                <span>Signed in as {student.name} {student.isGuest ? '(Guest)' : ''}</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const code = formatStudentCode(student.id);
+                    void navigator.clipboard?.writeText(code).then(() => {
+                      setCopiedId(true);
+                      window.setTimeout(() => setCopiedId(false), 1800);
+                    });
+                  }}
+                  title="Copy Student ID"
+                  className="rounded-full border border-[var(--journal-border)] bg-[var(--journal-surface)] px-2 py-0.5 font-mono text-[10px] font-bold text-[#1D4ED8]"
+                >
+                  {copiedId ? 'Copied!' : `ID: ${formatStudentCode(student.id)}`}
+                </button>
               </div>
               {!student.isGuest && (
                 <div className="font-mono text-[11px] text-[var(--journal-muted)]">
