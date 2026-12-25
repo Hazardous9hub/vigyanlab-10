@@ -18,10 +18,60 @@
     --ch-wash: #f3f1eb;
     --ch-accent: #1d4ed8;
     --ch-accent-soft: rgba(29, 78, 216, 0.12);
+    --nav-h: 72px;
+
+    /* Option B: Illustrated Field Journal Tokens (Light) */
+    --journal-bg: #faf9f6;
+    --journal-paper: #fffdf7;
+    --journal-surface: #ffffff;
+    --journal-wash: #f6f3e8;
+    --journal-header: #fff8e7;
+    --journal-ink: #141413;
+    --journal-muted: #575651;
+    --journal-border: #c8c3b3;
+    --journal-rule: #e5e3dc;
+    --journal-line: rgba(29, 78, 216, 0.08);
+    --journal-shadow: #141413;
+    --marker-blue: rgba(219, 234, 254, 0.92);
+    --marker-amber: rgba(254, 243, 199, 0.94);
+    --marker-green: rgba(209, 250, 229, 0.92);
+    --marker-rose: rgba(255, 228, 230, 0.9);
+
     --font-sans: 'Atkinson Hyperlegible Next', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-display: 'Bricolage Grotesque', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     color-scheme: light;
+  }
+
+  /* Archival Chalkboard Dark Mode — zero neon cyberpunk gradients */
+  [data-theme='dark'] {
+    --paper: #141412;
+    --paper-elevated: #1e1d19;
+    --paper-subtle: #272520;
+    --ink: #f4f1ea;
+    --ink-muted: #b8b2a6;
+    --hairline: #36332c;
+
+    --ch-paper: #181714;
+    --ch-surface: #201f1b;
+    --ch-wash: #292721;
+
+    --journal-bg: #141412;
+    --journal-paper: #1a1916;
+    --journal-surface: #22211d;
+    --journal-wash: #2b2923;
+    --journal-header: #24211a;
+    --journal-ink: #f4f1ea;
+    --journal-muted: #b8b2a6;
+    --journal-border: #4d483e;
+    --journal-rule: #36332c;
+    --journal-line: rgba(147, 197, 253, 0.08);
+    --journal-shadow: #090908;
+    --marker-blue: rgba(59, 130, 246, 0.30);
+    --marker-amber: rgba(245, 158, 11, 0.28);
+    --marker-green: rgba(16, 185, 129, 0.28);
+    --marker-rose: rgba(244, 63, 94, 0.26);
+    color-scheme: dark;
   }
 
   html,
@@ -33,6 +83,7 @@
     color: var(--ink);
     font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
+    transition: background-color 220ms ease, color 220ms ease;
   }
 
   h1,
@@ -58,13 +109,138 @@
   }
 }
 
+/* Field Journal utilities */
+.journal-lined {
+  background-color: var(--journal-paper);
+  background-image: linear-gradient(to bottom, transparent 27px, var(--journal-line) 28px);
+  background-size: 100% 28px;
+}
+
+.journal-card {
+  border: 2px solid var(--journal-ink);
+  border-radius: 1rem;
+  background-color: var(--journal-surface);
+  box-shadow: 3px 3px 0 var(--journal-shadow);
+}
+
+.journal-dashed {
+  border: 2px dashed var(--journal-border);
+  border-radius: 0.875rem;
+}
+
+.marker-blue {
+  background: linear-gradient(104deg, transparent 0.5%, var(--marker-blue) 2.5%, var(--marker-blue) 97%, transparent 99%);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.marker-amber {
+  background: linear-gradient(104deg, transparent 0.5%, var(--marker-amber) 2.5%, var(--marker-amber) 97%, transparent 99%);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.marker-green {
+  background: linear-gradient(104deg, transparent 0.5%, var(--marker-green) 2.5%, var(--marker-green) 97%, transparent 99%);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
 /* Subtle drafting paper grid for 2D Atlas & instrument panels */
 .drafting-grid {
   background-color: var(--ch-paper, #faf9f6);
   background-image:
-    linear-gradient(to right, rgba(20, 20, 19, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 20, 19, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, var(--journal-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--journal-line) 1px, transparent 1px);
   background-size: 28px 28px;
+}
+
+/* ponytail: clean Field Journal remap so all existing labs (Ch01-13) & GameStage share cohesive rounded cards + dark mode */
+.legacy-journal-scope .border-\[\#E5E3DC\],
+.legacy-journal-scope .border-\[\#141413\] {
+  border-radius: 0.875rem;
+}
+.legacy-journal-scope input,
+.legacy-journal-scope select,
+.legacy-journal-scope textarea {
+  border-radius: 0.75rem;
+}
+
+/* Dark mode remap for pre-existing hardcoded Tailwind hex utilities */
+[data-theme='dark'] .bg-white {
+  background-color: var(--paper-elevated) !important;
+}
+[data-theme='dark'] .bg-\[\#FAF9F6\],
+[data-theme='dark'] .bg-\[\#faf9f6\] {
+  background-color: var(--paper) !important;
+}
+[data-theme='dark'] .bg-\[\#F3F1EB\] {
+  background-color: var(--paper-subtle) !important;
+}
+[data-theme='dark'] .bg-\[\#ECFDF5\],
+[data-theme='dark'] .bg-\[\#DCFCE7\] {
+  background-color: rgba(16, 185, 129, 0.18) !important;
+}
+[data-theme='dark'] .bg-\[\#EFF6FF\],
+[data-theme='dark'] .bg-\[\#DBEAFE\] {
+  background-color: rgba(59, 130, 246, 0.2) !important;
+}
+[data-theme='dark'] .bg-\[\#FEF3C7\],
+[data-theme='dark'] .bg-\[\#FFFBEB\],
+[data-theme='dark'] .bg-\[\#FEF9C3\] {
+  background-color: rgba(245, 158, 11, 0.2) !important;
+}
+[data-theme='dark'] .bg-\[\#FEF2F2\],
+[data-theme='dark'] .bg-\[\#FEE2E2\] {
+  background-color: rgba(244, 63, 94, 0.2) !important;
+}
+[data-theme='dark'] .text-\[\#141413\],
+[data-theme='dark'] .text-\[\#1E3A8A\],
+[data-theme='dark'] .text-\[\#065F46\],
+[data-theme='dark'] .text-\[\#92400E\],
+[data-theme='dark'] .text-\[\#991B1B\] {
+  color: var(--ink) !important;
+}
+[data-theme='dark'] .text-\[\#575651\] {
+  color: var(--ink-muted) !important;
+}
+[data-theme='dark'] .text-\[\#047857\] {
+  color: #6ee7b7 !important;
+}
+[data-theme='dark'] .text-\[\#1D4ED8\],
+[data-theme='dark'] .text-\[\#1E40AF\] {
+  color: #93c5fd !important;
+}
+[data-theme='dark'] .text-\[\#DC2626\],
+[data-theme='dark'] .text-\[\#D9381E\] {
+  color: #fca5a5 !important;
+}
+[data-theme='dark'] .text-\[\#B45309\],
+[data-theme='dark'] .text-\[\#92400E\] {
+  color: #fcd34d !important;
+}
+[data-theme='dark'] .text-\[\#3F6212\] {
+  color: #bef264 !important;
+}
+[data-theme='dark'] .border-\[\#E5E3DC\] {
+  border-color: var(--hairline) !important;
+}
+[data-theme='dark'] .border-\[\#141413\] {
+  border-color: var(--journal-border) !important;
+}
+[data-theme='dark'] .katex,
+[data-theme='dark'] .katex * {
+  color: var(--ink) !important;
+}
+[data-theme='dark'] .drafting-grid {
+  background-color: var(--journal-paper) !important;
+}
+[data-theme='dark'] input,
+[data-theme='dark'] textarea,
+[data-theme='dark'] select {
+  background-color: var(--journal-surface) !important;
+  color: var(--journal-ink) !important;
+  border-color: var(--journal-border) !important;
 }
 
 /* Hover spotlight guarded for mouse/trackpad devices only */
@@ -114,5 +290,27 @@ svg .svg-origin-center {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Clean exam-sheet printing for PYQ Question Bank */
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  html,
+  #root {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .print-pyq-card {
+    break-inside: avoid;
+    border: 1px solid #111111 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
   }
 }

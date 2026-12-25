@@ -10,7 +10,7 @@ export function TabsList({
 }: ComponentPropsWithoutRef<typeof TabsPrimitive.List>) {
   return (
     <TabsPrimitive.List
-      className={cn('flex min-w-0 max-w-full items-center gap-2 overflow-x-auto pb-1', className)}
+      className={cn('flex min-w-0 max-w-full items-center gap-2 overflow-x-auto pb-1.5', className)}
       {...props}
     />
   );
@@ -23,7 +23,7 @@ export function TabsTrigger({
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        'inline-flex min-h-[44px] shrink-0 items-center gap-2 border border-[#E5E3DC] bg-white px-4 py-2 text-xs font-semibold tracking-wide text-[#141413] transition-colors hover:border-[#141413] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141413] data-[state=active]:border-[#141413] data-[state=active]:bg-[#141413] data-[state=active]:text-[#FAF9F6]',
+        'inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-full border-2 border-[var(--journal-ink)] bg-[var(--journal-surface)] px-4 py-2 text-xs font-bold tracking-wide text-[var(--journal-ink)] shadow-[2px_2px_0_var(--journal-shadow)] transition-colors hover:bg-[var(--journal-wash)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--journal-ink)] data-[state=active]:bg-[var(--journal-ink)] data-[state=active]:text-[var(--journal-paper)]',
         className,
       )}
       {...props}

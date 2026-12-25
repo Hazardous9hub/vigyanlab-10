@@ -12,7 +12,7 @@ export function Input({
       ref={ref}
       type={type}
       className={cn(
-        'flex min-h-[44px] w-full border border-[#E5E3DC] bg-white px-3 py-2 text-base text-[#141413] placeholder:text-[#575651]/70 focus-visible:border-[#141413] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141413] disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm',
+        'flex min-h-[44px] w-full rounded-xl border-2 border-[var(--journal-border)] bg-[var(--journal-surface)] px-3.5 py-2 text-base text-[var(--journal-ink)] placeholder:text-[var(--journal-muted)]/70 focus-visible:border-[var(--journal-ink)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm',
         className,
       )}
       {...props}

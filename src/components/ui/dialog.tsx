@@ -1,5 +1,5 @@
 import * as DialogPrimitive from '@radix-ui/react-dialog';
-import { X } from 'lucide-react';
+import { DoodleIcon } from '@oreo-design/doodle-icons';
 import type { ComponentPropsWithoutRef } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -14,10 +14,10 @@ export function DialogContent({
 }: ComponentPropsWithoutRef<typeof DialogPrimitive.Content>) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[#141413]/45" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50 backdrop-blur-[1px]" />
       <DialogPrimitive.Content
         className={cn(
-          'fixed left-1/2 top-1/2 z-50 max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain border border-[#141413] bg-[#FAF9F6] p-6 text-[#141413] shadow-lg focus:outline-none',
+          'journal-lined fixed left-1/2 top-1/2 z-50 max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-2xl border-2 border-[var(--journal-ink)] p-5 text-[var(--journal-ink)] shadow-[5px_5px_0_var(--journal-shadow)] focus:outline-none sm:p-6',
           className,
         )}
         {...props}
@@ -25,9 +25,9 @@ export function DialogContent({
         {children}
         <DialogPrimitive.Close
           aria-label="Close dialog"
-          className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center border border-[#E5E3DC] bg-white text-[#575651] hover:border-[#141413] hover:text-[#141413] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141413]"
+          className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-[var(--journal-ink)] bg-[var(--journal-surface)] text-[var(--journal-ink)] shadow-[2px_2px_0_var(--journal-shadow)] hover:bg-[var(--journal-wash)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--journal-ink)]"
         >
-          <X className="h-4 w-4" strokeWidth={1.75} />
+          <DoodleIcon name="close" size={16} strokeWidth={3.5} />
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>
@@ -35,19 +35,29 @@ export function DialogContent({
 }
 
 export function DialogHeader({ className, ...props }: ComponentPropsWithoutRef<'div'>) {
-  return <div className={cn('flex flex-col gap-1.5 pr-8 text-left', className)} {...props} />;
+  return <div className={cn('flex flex-col gap-1 pr-10 text-left', className)} {...props} />;
 }
 
 export function DialogTitle({
   className,
   ...props
 }: ComponentPropsWithoutRef<typeof DialogPrimitive.Title>) {
-  return <DialogPrimitive.Title className={cn('text-lg font-semibold tracking-tight text-[#141413]', className)} {...props} />;
+  return (
+    <DialogPrimitive.Title
+      className={cn('text-lg font-extrabold tracking-tight text-[var(--journal-ink)]', className)}
+      {...props}
+    />
+  );
 }
 
 export function DialogDescription({
   className,
   ...props
 }: ComponentPropsWithoutRef<typeof DialogPrimitive.Description>) {
-  return <DialogPrimitive.Description className={cn('text-sm text-[#575651]', className)} {...props} />;
+  return (
+    <DialogPrimitive.Description
+      className={cn('text-xs leading-relaxed text-[var(--journal-muted)] sm:text-sm', className)}
+      {...props}
+    />
+  );
 }

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { ArrowRight, Compass, LogOut, UserCheck } from 'lucide-react';
+import { DoodleIcon } from '@oreo-design/doodle-icons';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -88,18 +88,18 @@ export function StudentSignInDialog({
         <DialogHeader>
           <DialogTitle>{student ? 'Student Profile & Session' : 'Enter Your Student Details'}</DialogTitle>
           <DialogDescription>
-            Your name, phone number, and email ID uniquely track your chapter scores, quizzes, and lab progress for your teacher.
+            Your name, phone number, and email ID track your notes, quizzes, labs, and XP for your teacher.
           </DialogDescription>
         </DialogHeader>
 
         {student && onSignOut && (
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2.5 text-xs">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-dashed border-[var(--journal-border)] bg-[var(--journal-wash)] px-3.5 py-2.5 text-xs">
             <div className="min-w-0">
-              <div className="font-semibold text-[#141413]">
+              <div className="font-bold text-[var(--journal-ink)]">
                 Signed in as {student.name} {student.isGuest ? '(Guest)' : ''}
               </div>
               {!student.isGuest && (
-                <div className="font-mono text-[11px] text-[#575651]">
+                <div className="font-mono text-[11px] text-[var(--journal-muted)]">
                   {student.phone} • {student.email}
                 </div>
               )}
@@ -112,9 +112,9 @@ export function StudentSignInDialog({
                 onSignOut();
                 onOpenChange(false);
               }}
-              className="border-[#D9381E]/50 text-[#D9381E] hover:border-[#D9381E] hover:bg-[#D9381E]/10"
+              className="border-[#D9381E] text-[#D9381E] hover:bg-[#D9381E]/10"
             >
-              <LogOut className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <DoodleIcon name="log-out" size={15} strokeWidth={3.2} />
               <span>Log Out</span>
             </Button>
           </div>
@@ -122,7 +122,7 @@ export function StudentSignInDialog({
 
         <form onSubmit={(e) => void handleSubmit(e)} className="mt-5 flex flex-col gap-4" noValidate>
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="student-name" className="text-xs font-semibold text-[#141413]">
+            <label htmlFor="student-name" className="text-xs font-bold text-[var(--journal-ink)]">
               Full Name
             </label>
             <Input
@@ -139,7 +139,7 @@ export function StudentSignInDialog({
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="student-phone" className="text-xs font-semibold text-[#141413]">
+            <label htmlFor="student-phone" className="text-xs font-bold text-[var(--journal-ink)]">
               Phone Number (10 digits)
             </label>
             <Input
@@ -158,7 +158,7 @@ export function StudentSignInDialog({
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="student-email" className="text-xs font-semibold text-[#141413]">
+            <label htmlFor="student-email" className="text-xs font-bold text-[var(--journal-ink)]">
               Email ID
             </label>
             <Input
@@ -180,21 +180,21 @@ export function StudentSignInDialog({
             <div
               role="alert"
               aria-live="polite"
-              className="border border-[#D9381E] bg-[#D9381E]/10 px-3 py-2 text-xs font-medium text-[#D9381E]"
+              className="rounded-xl border-2 border-[#D9381E] bg-[#D9381E]/10 px-3 py-2 text-xs font-bold text-[#D9381E]"
             >
               {error}
             </div>
           )}
 
           <div className="mt-1 flex flex-col gap-2 sm:flex-row">
-            <Button type="submit" disabled={isSyncing} className="flex-1">
-              <UserCheck className="h-4 w-4" strokeWidth={1.75} />
+            <Button type="submit" disabled={isSyncing} className="flex-1 bg-[#1D4ED8] text-white">
+              <DoodleIcon name="user" size={16} strokeWidth={3.2} />
               <span>{isSyncing ? 'Saving Session…' : 'Save & Open Chapters'}</span>
-              <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+              <DoodleIcon name="arrow-right" size={16} strokeWidth={3.2} />
             </Button>
 
             <Button type="button" variant="outline" onClick={handleGuest}>
-              <Compass className="h-4 w-4 text-[#1D4ED8]" strokeWidth={1.5} />
+              <DoodleIcon name="book-open" size={16} strokeWidth={3.2} className="text-[#047857]" />
               <span>Preview as Guest</span>
             </Button>
           </div>

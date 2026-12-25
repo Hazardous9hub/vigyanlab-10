@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import type { ReactNode } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Sparkles } from 'lucide-react';
+import { DoodleIcon } from '@oreo-design/doodle-icons';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { cn } from '@/lib/utils';
 
@@ -87,12 +87,12 @@ export function RewardToast({
             animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 120, damping: 18 }}
-            className="pointer-events-auto flex max-w-sm items-center gap-2.5 border border-[#047857] bg-[#FFFFFF] px-4 py-2.5 text-xs font-semibold text-[#141413] shadow-md"
+            className="pointer-events-auto flex max-w-sm items-center gap-2.5 rounded-full border-2 border-[#047857] bg-[var(--journal-surface)] px-4 py-2 text-xs font-bold text-[var(--journal-ink)] shadow-[3px_3px_0_var(--journal-shadow)]"
           >
-            <Sparkles className="h-4 w-4 text-[#047857]" strokeWidth={1.75} />
+            <DoodleIcon name="clipboard-check" size={18} strokeWidth={3.2} className="text-[#047857]" />
             <span>{message}</span>
             {xpDelta !== null && xpDelta > 0 && (
-              <span className="border border-[#047857] bg-[#047857]/10 px-2 py-0.5 font-mono text-[11px] tabular-nums text-[#047857]">
+              <span className="rounded-full border border-[#047857] bg-[var(--marker-green)] px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums text-[#047857]">
                 +{xpDelta} XP
               </span>
             )}

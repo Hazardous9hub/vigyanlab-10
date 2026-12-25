@@ -128,9 +128,6 @@ export function getChapterTheme(chapterId: number): ChapterTheme {
 export function getChapterCssVars(chapterId: number): CSSProperties {
   const theme = getChapterTheme(chapterId);
   return {
-    '--ch-paper': theme.paper,
-    '--ch-surface': theme.surface,
-    '--ch-wash': theme.wash,
     '--ch-accent': theme.accent,
     '--ch-accent-soft': theme.accentSoft,
   } as CSSProperties;

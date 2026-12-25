@@ -14,6 +14,7 @@ export function KatexFormula({ latex, displayMode = false, className = '' }: Kat
         displayMode,
         throwOnError: false,
         strict: false,
+        trust: false,
       });
     } catch {
       return latex;

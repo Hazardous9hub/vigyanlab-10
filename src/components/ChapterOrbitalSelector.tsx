@@ -1,20 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import {
-  ArrowRight,
-  Award,
-  BookOpen,
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  FlaskConical,
-  Gamepad2,
-  PlayCircle,
-  Sparkles,
-} from 'lucide-react';
-import { CHAPTER_SUMMARIES, ISLAND_BY_ID } from '../data/chaptersIndex';
+import { useMemo, useRef, useState } from 'react';
+import { motion } from 'motion/react';
+import { BoilFilter, DoodleIcon } from '@oreo-design/doodle-icons';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { CHAPTER_SUMMARIES, ISLANDS, ISLAND_BY_ID } from '../data/chaptersIndex';
 import { useReducedMotion } from '../hooks/useReducedMotion';
-import type { BoardSection, ChapterSummary, VigyanProgress } from '../types/vigyan';
+import type { BoardSection, ChapterSummary, UnitId, VigyanProgress } from '../types/vigyan';
 
 interface ChapterOrbitalSelectorProps {
   progress: VigyanProgress;
@@ -22,461 +12,297 @@ interface ChapterOrbitalSelectorProps {
 }
 
 type SectionFilter = 'all' | BoardSection;
+type BrowseLayout = 'stack' | 'horizontal';
 
 const SECTION_FILTERS: Array<{ id: SectionFilter; label: string; accent?: string }> = [
-  { id: 'all', label: 'All 13 Chapters (80M)' },
+  { id: 'all', label: 'All 13 (80M)' },
   { id: 'Chemistry', label: 'Chemistry (25M)', accent: '#1D4ED8' },
   { id: 'Biology', label: 'Biology (30M)', accent: '#047857' },
   { id: 'Physics', label: 'Physics (25M)', accent: '#D9381E' },
 ];
 
+const UNIT_DOODLE: Record<UnitId, 'flask' | 'leaf' | 'eye' | 'bolt' | 'globe'> = {
+  chemistry: 'flask',
+  biology: 'leaf',
+  optics: 'eye',
+  electromagnetics: 'bolt',
+  environment: 'globe',
+};
+
+/**
+ * Field Journal Chapter Picker — replaces the old Circular Dial & Featured Labs wall.
+ * Students switch effortlessly between Layered Sticky Scroll Stack and Horizontal Scroll Shelf.
+ */
 export function ChapterOrbitalSelector({ progress, onEnterChapter }: ChapterOrbitalSelectorProps) {
   const [sectionFilter, setSectionFilter] = useState<SectionFilter>('all');
-  const [activeChapterId, setActiveChapterId] = useState<number>(1);
-  const wheelLockRef = useRef<number>(0);
-  const dialRingRef = useRef<HTMLDivElement>(null);
-  const dragStateRef = useRef<{ active: boolean; lastAngle: number | null; moved: boolean }>({
-    active: false,
-    lastAngle: null,
-    moved: false,
-  });
-  const stripRef = useRef<HTMLDivElement>(null);
+  const [layout, setLayout] = useState<BrowseLayout>('stack');
+  const railRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
+  const boilRef = reducedMotion ? undefined : 'atlas-boil';
+
+  const visibleIslands = useMemo(() => {
+    if (sectionFilter === 'all') return ISLANDS;
+    return ISLANDS.filter((i) => i.boardSection === sectionFilter);
+  }, [sectionFilter]);
 
   const visibleChapters = useMemo(() => {
     if (sectionFilter === 'all') return CHAPTER_SUMMARIES;
     return CHAPTER_SUMMARIES.filter((ch) => ISLAND_BY_ID[ch.unitId]?.boardSection === sectionFilter);
   }, [sectionFilter]);
 
-  const activeIdx = useMemo(() => {
-    const idx = visibleChapters.findIndex((c) => c.id === activeChapterId);
-    return idx >= 0 ? idx : 0;
-  }, [visibleChapters, activeChapterId]);
-
-  const activeChapter = visibleChapters[activeIdx] ?? visibleChapters[0];
-  const activeIsland = activeChapter ? ISLAND_BY_ID[activeChapter.unitId] : undefined;
-  const activeAccent = activeIsland?.accent ?? '#1D4ED8';
-
-  const stepChapter = (delta: number) => {
-    if (visibleChapters.length === 0) return;
-    const nextIdx = (activeIdx + delta + visibleChapters.length) % visibleChapters.length;
-    const next = visibleChapters[nextIdx];
-    if (next) setActiveChapterId(next.id);
+  const scrollRail = (dx: number) => {
+    railRef.current?.scrollBy({ left: dx, behavior: reducedMotion ? 'auto' : 'smooth' });
   };
-
-  // Sync horizontal strip scroll when activeChapter changes
-  useEffect(() => {
-    const strip = stripRef.current;
-    if (!strip || !activeChapter) return;
-    const card = strip.querySelector(`[data-ch-card="${activeChapter.id}"]`) as HTMLElement | null;
-    if (card) {
-      card.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
-    }
-  }, [activeChapter, reducedMotion]);
-
-  const handleDialWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    const now = Date.now();
-    if (now - wheelLockRef.current < 160) return;
-    if (Math.abs(e.deltaY) < 8 && Math.abs(e.deltaX) < 8) return;
-    wheelLockRef.current = now;
-    const dir = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX) > 0 ? 1 : -1;
-    stepChapter(dir);
-  };
-
-  const getPointerAngle = (clientX: number, clientY: number): number | null => {
-    const el = dialRingRef.current;
-    if (!el) return null;
-    const rect = el.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    return (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI;
-  };
-
-  const count = Math.max(1, visibleChapters.length);
-  const stepDeg = 360 / count;
-  const dialRotation = -activeIdx * stepDeg;
-
-  const isCompleted = activeChapter ? progress.completedChapters.includes(activeChapter.id) : false;
-  const earnedXp = activeChapter ? progress.chapterBestScores[activeChapter.id] ?? 0 : 0;
 
   return (
     <div className="flex min-w-0 flex-col gap-5">
-      {/* Unit Filter Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border border-[#E5E3DC] bg-white px-4 py-3">
+      <BoilFilter id="atlas-boil" amplitude={1.5} duration="0.5s" frequency={0.04} frames={3} />
+
+      {/* Clean Field Journal Filter & Layout Switcher */}
+      <div className="journal-card flex flex-wrap items-center justify-between gap-4 bg-[var(--journal-header)] p-4 sm:p-5">
         <div>
-          <div className="font-mono text-[10px] uppercase tracking-widest text-[#575651]">
-            Interactive Chapter Dial • Scroll, Click, or Use Arrow Keys
+          <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--journal-muted)]">
+            <DoodleIcon name="library" size={18} strokeWidth={3.2} boilId={boilRef} className="text-[#1D4ED8]" />
+            <span>Class 10 Science Chapters</span>
           </div>
-          <h2 className="font-display mt-0.5 text-base font-semibold text-[#141413]">
-            Select Any NCERT Class 10 Science Chapter
+          <h2 className="mt-0.5 text-lg font-extrabold text-[var(--journal-ink)]">
+            Pick a Chapter to Open Your <span className="marker-amber">Field Journal</span>
           </h2>
         </div>
 
-        <div
-          className="flex max-w-full flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
-          role="tablist"
-          aria-label="Filter chapters by science unit"
-        >
-          {SECTION_FILTERS.map((f) => {
-            const active = sectionFilter === f.id;
-            return (
-              <button
-                key={f.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => {
-                  setSectionFilter(f.id);
-                  const first =
-                    f.id === 'all'
-                      ? CHAPTER_SUMMARIES[0]
-                      : CHAPTER_SUMMARIES.find((c) => ISLAND_BY_ID[c.unitId]?.boardSection === f.id);
-                  if (first) setActiveChapterId(first.id);
-                }}
-                className={`relative shrink-0 border px-3 py-1.5 text-xs font-medium transition-colors ${
-                  active
-                    ? 'border-[#141413] bg-[#141413] text-white'
-                    : 'border-[#E5E3DC] bg-[#FAF9F6] text-[#575651] hover:border-[#141413] hover:text-[#141413]'
-                }`}
-              >
-                {f.accent && !active && (
-                  <span
-                    className="mr-1.5 inline-block h-2 w-2 rounded-full"
-                    style={{ backgroundColor: f.accent }}
-                  />
-                )}
-                <span>{f.label}</span>
-              </button>
-            );
-          })}
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Unit Filter Pills */}
+          <div
+            className="flex max-w-full flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+            role="group"
+            aria-label="Filter chapters by science unit"
+          >
+            {SECTION_FILTERS.map((f) => {
+              const active = sectionFilter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSectionFilter(f.id)}
+                  className="relative shrink-0 rounded-full border-2 border-[var(--journal-ink)] px-3 py-1.5 text-xs font-bold transition-colors"
+                  style={
+                    active
+                      ? { backgroundColor: f.accent ?? 'var(--journal-ink)', color: '#FFFFFF' }
+                      : { backgroundColor: 'var(--journal-surface)', color: 'var(--journal-ink)' }
+                  }
+                >
+                  {f.accent && !active && (
+                    <span
+                      className="mr-1.5 inline-block h-2 w-2 rounded-full"
+                      style={{ backgroundColor: f.accent }}
+                    />
+                  )}
+                  <span>{f.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Layout Toggle: Layered Scroll vs Horizontal Shelf */}
+          <div className="flex gap-1 rounded-full border-2 border-[var(--journal-ink)] bg-[var(--journal-surface)] p-0.5">
+            <button
+              type="button"
+              aria-pressed={layout === 'stack'}
+              onClick={() => setLayout('stack')}
+              className={`rounded-full px-3 py-1 text-xs font-bold transition-colors ${
+                layout === 'stack'
+                  ? 'bg-[var(--journal-ink)] text-[var(--journal-paper)]'
+                  : 'text-[var(--journal-ink)]'
+              }`}
+            >
+              Layered Scroll
+            </button>
+            <button
+              type="button"
+              aria-pressed={layout === 'horizontal'}
+              onClick={() => setLayout('horizontal')}
+              className={`rounded-full px-3 py-1 text-xs font-bold transition-colors ${
+                layout === 'horizontal'
+                  ? 'bg-[var(--journal-ink)] text-[var(--journal-paper)]'
+                  : 'text-[var(--journal-ink)]'
+              }`}
+            >
+              Horizontal Shelf
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Circular Orbital Dial + Active Chapter Dossier */}
-      <div className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-12">
-        {/* Left: Circular Dial */}
-        <div
-          tabIndex={0}
-          onWheel={handleDialWheel}
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-              e.preventDefault();
-              stepChapter(1);
-            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-              e.preventDefault();
-              stepChapter(-1);
-            } else if (e.key === 'Enter' && activeChapter) {
-              onEnterChapter(activeChapter);
-            }
-          }}
-          aria-label="Circular Chapter Selector Dial"
-          className="drafting-grid relative flex min-w-0 flex-col items-center justify-center overflow-hidden border border-[#141413] bg-[#FAF9F6] p-4 outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] sm:p-6 lg:col-span-7"
-        >
-          {/* Top Focal Indicator */}
-          <div className="mb-2 flex w-full items-center justify-between text-xs">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-[#575651]">
-              {activeIdx + 1} / {visibleChapters.length} • Scroll, Swipe, or Tap Node
+      {/* Mode 1: Layered Sticky Scroll Stack (Unit-by-Unit) */}
+      {layout === 'stack' ? (
+        <div className="journal-lined flex flex-col gap-5 rounded-2xl border-2 border-dashed border-[var(--journal-border)] p-4 sm:p-5">
+          {visibleIslands.map((island, idx) => {
+            const unitChapters = CHAPTER_SUMMARIES.filter((ch) => ch.unitId === island.id);
+            const doodleName = UNIT_DOODLE[island.id];
+            return (
+              <motion.section
+                key={island.id}
+                initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.36, delay: Math.min(idx * 0.05, 0.2), ease: [0.16, 1, 0.3, 1] }}
+                style={{ top: `calc(var(--nav-h, 72px) + ${12 + idx * 14}px)`, borderLeftWidth: '6px', borderLeftColor: island.accent }}
+                className="journal-card p-5 lg:sticky"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-[var(--journal-border)] pb-3">
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-white"
+                      style={{ backgroundColor: island.accent }}
+                    >
+                      <DoodleIcon name={doodleName} size={20} strokeWidth={3.2} boilId={boilRef} className="text-white" />
+                    </span>
+                    <div>
+                      <div className="font-mono text-[10px] font-bold uppercase tracking-wider" style={{ color: island.accent }}>
+                        Unit {island.roman} • {island.boardSection}
+                      </div>
+                      <h3 className="text-base font-extrabold text-[var(--journal-ink)]">{island.name}</h3>
+                    </div>
+                  </div>
+                  <span
+                    className="rounded-full px-3 py-1 font-mono text-xs font-bold text-white"
+                    style={{ backgroundColor: island.accent }}
+                  >
+                    {island.marksWeight} Marks • {unitChapters.length} Ch.
+                  </span>
+                </div>
+
+                <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+                  {unitChapters.map((ch) => {
+                    const done = progress.completedChapters.includes(ch.id);
+                    const xp = progress.chapterBestScores[ch.id] ?? 0;
+                    return (
+                      <button
+                        key={ch.id}
+                        type="button"
+                        onClick={() => onEnterChapter(ch)}
+                        className="group flex flex-col justify-between gap-2 rounded-2xl border-2 border-dashed border-[var(--journal-border)] bg-[var(--journal-wash)] p-4 text-left transition-all hover:-translate-y-0.5 hover:border-solid hover:border-[var(--journal-ink)] hover:bg-[var(--journal-surface)]"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span
+                              className="rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold text-white"
+                              style={{ backgroundColor: island.accent }}
+                            >
+                              CH {String(ch.id).padStart(2, '0')}
+                            </span>
+                            {done ? (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-[var(--marker-green)] px-2 py-0.5 font-mono text-[10px] font-bold text-[#065F46]">
+                                <DoodleIcon name="check" size={12} strokeWidth={3.5} /> Done ({xp} XP)
+                              </span>
+                            ) : (
+                              <span className="font-mono text-[10px] font-semibold text-[var(--journal-muted)]">
+                                {xp} XP
+                              </span>
+                            )}
+                          </div>
+                          <div className="mt-2 text-sm font-extrabold leading-snug text-[var(--journal-ink)]">
+                            {ch.title}
+                          </div>
+                          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--journal-muted)]">
+                            Notes, experiments, 1-min MCQ sprint, PYQs &amp; {ch.experienceTitle}.
+                          </p>
+                        </div>
+
+                        <div
+                          className="inline-flex items-center gap-1 text-xs font-extrabold group-hover:underline"
+                          style={{ color: island.accent }}
+                        >
+                          <span>Open Chapter Studio</span>
+                          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </motion.section>
+            );
+          })}
+        </div>
+      ) : (
+        /* Mode 2: Horizontal Snap-Scroll Shelf */
+        <div className="journal-lined rounded-2xl border-2 border-dashed border-[var(--journal-border)] p-4 sm:p-5">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <span className="text-xs font-bold text-[var(--journal-muted)]">
+              Swipe or scroll horizontally across {visibleChapters.length} chapters
             </span>
-            <div className="flex items-center gap-1.5">
+            <div className="flex gap-1.5">
               <button
                 type="button"
-                onClick={() => stepChapter(-1)}
-                aria-label="Previous chapter"
-                className="inline-flex h-10 w-10 items-center justify-center border border-[#141413] bg-white text-[#141413] hover:bg-[#141413] hover:text-white"
+                aria-label="Scroll chapters left"
+                onClick={() => scrollRail(-320)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[var(--journal-ink)] bg-[var(--journal-surface)] text-[var(--journal-ink)] shadow-[2px_2px_0_var(--journal-shadow)] hover:bg-[var(--journal-wash)]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
               <button
                 type="button"
-                onClick={() => stepChapter(1)}
-                aria-label="Next chapter"
-                className="inline-flex h-10 w-10 items-center justify-center border border-[#141413] bg-white text-[#141413] hover:bg-[#141413] hover:text-white"
+                aria-label="Scroll chapters right"
+                onClick={() => scrollRail(320)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[var(--journal-ink)] bg-[var(--journal-surface)] text-[var(--journal-ink)] shadow-[2px_2px_0_var(--journal-shadow)] hover:bg-[var(--journal-wash)]"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
           </div>
 
-          {/* Orbital Ring Container (touch-none captures finger rotation directly) */}
           <div
-            ref={dialRingRef}
-            onPointerDown={(e) => {
-              e.currentTarget.setPointerCapture?.(e.pointerId);
-              const angle = getPointerAngle(e.clientX, e.clientY);
-              dragStateRef.current = { active: true, lastAngle: angle, moved: false };
-            }}
-            onPointerMove={(e) => {
-              if (!dragStateRef.current.active || dragStateRef.current.lastAngle === null) return;
-              const angle = getPointerAngle(e.clientX, e.clientY);
-              if (angle === null) return;
-              let diff = angle - dragStateRef.current.lastAngle;
-              if (diff > 180) diff -= 360;
-              if (diff < -180) diff += 360;
-              const threshold = Math.max(16, stepDeg * 0.65);
-              if (Math.abs(diff) >= threshold) {
-                const steps = Math.trunc(diff / threshold);
-                dragStateRef.current.moved = true;
-                dragStateRef.current.lastAngle = angle;
-                // Dragging clockwise (positive angle) brings previous chapter to 12 o'clock
-                stepChapter(-steps);
-              }
-            }}
-            onPointerUp={() => {
-              dragStateRef.current = { active: false, lastAngle: null, moved: false };
-            }}
-            onPointerCancel={() => {
-              dragStateRef.current = { active: false, lastAngle: null, moved: false };
-            }}
-            className="relative my-2 aspect-square w-full max-w-[380px] touch-none select-none"
+            ref={railRef}
+            className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3"
           >
-            {/* Static Concentric Drafting Rings & Focal Needle at 12 o'clock */}
-            <svg viewBox="0 0 380 380" className="pointer-events-none absolute inset-0 h-full w-full">
-              <circle cx={190} cy={190} r={146} fill="none" stroke="#E5E3DC" strokeWidth={1.5} />
-              <circle
-                cx={190}
-                cy={190}
-                r={146}
-                fill="none"
-                stroke={activeAccent}
-                strokeWidth={1.2}
-                strokeDasharray="6 6"
-                strokeOpacity={0.45}
-              />
-              <circle cx={190} cy={190} r={78} fill="#FFFFFF" stroke="#141413" strokeWidth={1.5} />
-              {/* 12 o'clock Focal Marker */}
-              <polygon points="190,14 184,4 196,4" fill={activeAccent} />
-            </svg>
-
-            {/* Rotating Ring of Chapter Nodes */}
-            <motion.div
-              className="pointer-events-none absolute inset-0 z-20"
-              animate={{ rotate: dialRotation }}
-              transition={
-                reducedMotion
-                  ? { duration: 0.01 }
-                  : { type: 'spring', stiffness: 110, damping: 18 }
-              }
-            >
-              {visibleChapters.map((ch, idx) => {
-                const angleRad = ((idx * stepDeg - 90) * Math.PI) / 180;
-                const radiusPct = 38.4; // 146 / 380
-                const leftPct = 50 + radiusPct * Math.cos(angleRad);
-                const topPct = 50 + radiusPct * Math.sin(angleRad);
-                const isSelected = ch.id === activeChapter?.id;
-                const chDone = progress.completedChapters.includes(ch.id);
-                const chAccent = ISLAND_BY_ID[ch.unitId]?.accent ?? '#1D4ED8';
-
-                return (
-                  <motion.button
-                    key={ch.id}
-                    type="button"
-                    onClick={() => {
-                      if (dragStateRef.current.moved) {
-                        dragStateRef.current.moved = false;
-                        return;
-                      }
-                      setActiveChapterId(ch.id);
-                    }}
-                    aria-label={`Select Chapter ${ch.id}: ${ch.title}`}
-                    animate={{ rotate: -dialRotation }}
-                    transition={
-                      reducedMotion
-                        ? { duration: 0.01 }
-                        : { type: 'spring', stiffness: 110, damping: 18 }
-                    }
-                    style={{
-                      left: `${leftPct}%`,
-                      top: `${topPct}%`,
-                      x: '-50%',
-                      y: '-50%',
-                      borderColor: isSelected ? '#141413' : chAccent,
-                      backgroundColor: isSelected ? chAccent : '#FFFFFF',
-                      color: isSelected ? '#FFFFFF' : '#141413',
-                    }}
-                    className={`pointer-events-auto absolute flex h-10 w-10 flex-col items-center justify-center rounded-full border-2 font-mono text-[11px] font-bold transition-shadow sm:h-11 sm:w-11 sm:text-xs ${
-                      isSelected ? 'z-20 scale-115 shadow-md' : 'z-10 hover:scale-105'
-                    }`}
-                  >
-                    <span>{String(ch.id).padStart(2, '0')}</span>
-                    {chDone && (
+            {visibleChapters.map((ch) => {
+              const island = ISLAND_BY_ID[ch.unitId];
+              const accent = island?.accent ?? '#1D4ED8';
+              const done = progress.completedChapters.includes(ch.id);
+              const xp = progress.chapterBestScores[ch.id] ?? 0;
+              return (
+                <article
+                  key={ch.id}
+                  className="journal-card flex w-[270px] shrink-0 snap-center flex-col justify-between gap-4 p-5 sm:w-[295px]"
+                  style={{ borderTopWidth: '6px', borderTopColor: accent }}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
                       <span
-                        className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full border border-white bg-[#047857] text-[9px] text-white"
-                        title="Completed"
+                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold text-white"
+                        style={{ backgroundColor: accent }}
                       >
-                        ✓
+                        <DoodleIcon name={UNIT_DOODLE[ch.unitId]} size={14} strokeWidth={3.2} className="text-white" />
+                        <span>CH {String(ch.id).padStart(2, '0')}</span>
                       </span>
-                    )}
-                  </motion.button>
-                );
-              })}
-            </motion.div>
-
-            {/* Center Hub Readout */}
-            {activeChapter && (
-              <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
-                <div className="pointer-events-auto flex w-[118px] flex-col items-center text-center sm:w-[136px]">
-                  <span
-                    className="font-mono text-[10px] font-semibold uppercase tracking-widest"
-                    style={{ color: activeAccent }}
-                  >
-                    Chapter {String(activeChapter.id).padStart(2, '0')}
-                  </span>
-                  <div className="font-display mt-0.5 line-clamp-2 text-xs font-semibold leading-tight text-[#141413]">
-                    {activeChapter.title}
+                      <span className="font-mono text-[10px] font-bold text-[var(--journal-muted)]">
+                        {done ? `Done • ${xp} XP` : `${island?.marksWeight ?? 0}M Unit`}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 text-base font-extrabold leading-snug text-[var(--journal-ink)]">
+                      {ch.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--journal-muted)]">
+                      {ch.experienceSummary}
+                    </p>
                   </div>
+
                   <button
                     type="button"
-                    onClick={() => onEnterChapter(activeChapter)}
-                    style={{ backgroundColor: activeAccent }}
-                    className="mt-2 inline-flex min-h-[36px] items-center gap-1 px-3 py-1.5 text-[11px] font-semibold text-white hover:opacity-90"
+                    onClick={() => onEnterChapter(ch)}
+                    className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-full border-2 border-[var(--journal-ink)] px-4 text-xs font-extrabold text-white shadow-[2px_2px_0_var(--journal-shadow)] transition-transform active:translate-x-[1px] active:translate-y-[1px]"
+                    style={{ backgroundColor: accent }}
                   >
-                    <span>Open</span>
-                    <ArrowRight className="h-3 w-3" />
+                    <span>Open Chapter {ch.id}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </button>
-                </div>
-              </div>
-            )}
+                </article>
+              );
+            })}
           </div>
         </div>
-
-        {/* Right: Active Chapter Preview Dossier */}
-        {activeChapter && (
-          <div className="flex min-w-0 flex-col justify-between border border-[#141413] bg-white p-5 lg:col-span-5">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeChapter.id}
-                initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-col gap-4"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E3DC] pb-3">
-                  <span
-                    className="border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider"
-                    style={{ borderColor: activeAccent, color: activeAccent }}
-                  >
-                    {activeIsland?.name} • {activeIsland?.marksWeight} Marks
-                  </span>
-                  {isCompleted ? (
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#047857]">
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      <span>Completed ({earnedXp} XP)</span>
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#575651]">
-                      <Award className="h-3.5 w-3.5" />
-                      <span>{earnedXp} XP Earned</span>
-                    </span>
-                  )}
-                </div>
-
-                <div>
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-[#575651]">
-                    NCERT Chapter {activeChapter.id}
-                  </div>
-                  <h3 className="font-display mt-1 text-xl font-bold text-[#141413]">
-                    {activeChapter.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#575651]">
-                    {activeChapter.experienceSummary}
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <div className="border border-[#E5E3DC] bg-[#FAF9F6] p-2.5">
-                    <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
-                      <BookOpen className="h-3.5 w-3.5" style={{ color: activeAccent }} />
-                      <span>Board Notes</span>
-                    </div>
-                    <p className="mt-0.5 text-[11px] text-[#575651]">Equations, ions &amp; slides</p>
-                  </div>
-                  <div className="border border-[#E5E3DC] bg-[#FAF9F6] p-2.5">
-                    <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
-                      <PlayCircle className="h-3.5 w-3.5" style={{ color: activeAccent }} />
-                      <span>Video &amp; Activities</span>
-                    </div>
-                    <p className="mt-0.5 text-[11px] text-[#575651]">Real video + step lab</p>
-                  </div>
-                  <div className="border border-[#E5E3DC] bg-[#FAF9F6] p-2.5">
-                    <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
-                      <FlaskConical className="h-3.5 w-3.5" style={{ color: activeAccent }} />
-                      <span>Interactive Lab</span>
-                    </div>
-                    <p className="mt-0.5 text-[11px] text-[#575651]">{activeChapter.experienceTitle}</p>
-                  </div>
-                  <div className="border border-[#E5E3DC] bg-[#FAF9F6] p-2.5">
-                    <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
-                      <Gamepad2 className="h-3.5 w-3.5" style={{ color: activeAccent }} />
-                      <span>6 Games + PYQs</span>
-                    </div>
-                    <p className="mt-0.5 text-[11px] text-[#575651]">Crossword, match &amp; sprint</p>
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-            <button
-              type="button"
-              onClick={() => onEnterChapter(activeChapter)}
-              style={{ backgroundColor: activeAccent }}
-              className="mt-5 flex w-full items-center justify-center gap-2 border border-[#141413] px-4 py-3 text-sm font-semibold text-white transition-transform hover:translate-y-[-1px]"
-            >
-              <Sparkles className="h-4 w-4" />
-              <span>Enter Chapter {activeChapter.id} Studio</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* Scrollable Horizontal Chapter Strip */}
-      <div className="border border-[#E5E3DC] bg-white p-3">
-        <div className="mb-2 flex items-center justify-between px-1">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-[#575651]">
-            Scrollable Quick-Jump Strip
-          </span>
-          <span className="font-mono text-[10px] text-[#575651]">
-            {visibleChapters.length} chapters
-          </span>
-        </div>
-        <div
-          ref={stripRef}
-          className="flex snap-x snap-mandatory gap-2.5 overflow-x-auto pb-2"
-        >
-          {visibleChapters.map((ch) => {
-            const active = ch.id === activeChapter?.id;
-            const chAccent = ISLAND_BY_ID[ch.unitId]?.accent ?? '#1D4ED8';
-            const done = progress.completedChapters.includes(ch.id);
-            return (
-              <button
-                key={ch.id}
-                type="button"
-                data-ch-card={ch.id}
-                onClick={() => setActiveChapterId(ch.id)}
-                onDoubleClick={() => onEnterChapter(ch)}
-                style={active ? { borderColor: chAccent, backgroundColor: '#FAF9F6' } : undefined}
-                className={`w-48 shrink-0 snap-center border p-3 text-left transition-colors ${
-                  active ? 'border-2' : 'border-[#E5E3DC] bg-white hover:border-[#141413]'
-                }`}
-              >
-                <div className="flex items-center justify-between font-mono text-[10px]">
-                  <span className="font-semibold" style={{ color: chAccent }}>
-                    CH {String(ch.id).padStart(2, '0')}
-                  </span>
-                  {done && <CheckCircle2 className="h-3.5 w-3.5 text-[#047857]" />}
-                </div>
-                <div className="mt-1 line-clamp-2 text-xs font-semibold text-[#141413]">
-                  {ch.title}
-                </div>
-                <div className="mt-1 truncate text-[10px] text-[#575651]">
-                  {ch.experienceTitle}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      )}
     </div>
   );
 }

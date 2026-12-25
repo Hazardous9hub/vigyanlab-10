@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, LogOut, RefreshCw, Search, ShieldCheck, Users } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { DoodleIcon } from '@oreo-design/doodle-icons';
+import { ArrowLeft, Search, Users } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -72,14 +73,17 @@ export default function CreatorPortal({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [roster, setRoster] = useState<EnrichedStudent[]>([]);
   const [lastSyncedTime, setLastSyncedTime] = useState<string | null>(null);
+  const rosterReqSeqRef = useRef(0);
 
   const loadRoster = useCallback(async (opts?: { silent?: boolean }) => {
     const client = supabase;
     if (!client) return;
+    const reqId = ++rosterReqSeqRef.current;
     if (!opts?.silent) setIsLoading(true);
     try {
       // Primary: SECURITY DEFINER RPC for authenticated teachers (immune to table GRANT/RLS edge cases)
       const rosterRpc = await client.rpc('get_teacher_roster');
+      if (reqId !== rosterReqSeqRef.current) return;
       const rpcPayload = rosterRpc.data as {
         students?: StudentRow[];
         progress?: ProgressRow[];
@@ -117,6 +121,7 @@ export default function CreatorPortal({
         client.from('student_progress').select('student_id, xp, completed_chapters, visited_chapters, chapter_best_scores'),
         client.from('activity_attempts').select('id, student_id, chapter_id, module_type, activity_key, score, max_score, attempts_count, is_correct, created_at').order('created_at', { ascending: false }).limit(500),
       ]);
+      if (reqId !== rosterReqSeqRef.current) return;
 
       if (studentsRes.error || progressRes.error || attemptsRes.error) {
         setAuthError(
@@ -188,9 +193,12 @@ export default function CreatorPortal({
     const onFocus = () => void loadRoster({ silent: true });
     window.addEventListener('focus', onFocus);
 
+    let realtimeSubscribed = false;
     const pollId = window.setInterval(() => {
-      void loadRoster({ silent: true });
-    }, 3500);
+      if (!realtimeSubscribed) {
+        void loadRoster({ silent: true });
+      }
+    }, 30000);
 
     const channel = client
       .channel('creator-live-roster')
@@ -203,7 +211,9 @@ export default function CreatorPortal({
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'activity_attempts' }, () => {
         void loadRoster({ silent: true });
       })
-      .subscribe();
+      .subscribe((status) => {
+        realtimeSubscribed = status === 'SUBSCRIBED';
+      });
 
     return () => {
       window.removeEventListener('focus', onFocus);
@@ -297,19 +307,19 @@ export default function CreatorPortal({
   }, [filteredStudents]);
 
   return (
-    <section className="flex min-w-0 flex-col gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border border-[#E5E3DC] bg-white p-5">
+    <section className="legacy-journal-scope flex min-w-0 flex-col gap-6">
+      <div className="journal-card flex flex-wrap items-center justify-between gap-4 bg-[var(--journal-header)] p-5">
         <div className="flex items-start gap-3">
           <Button variant="outline" size="sm" onClick={onBack}>
-            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={2} />
             <span>Back</span>
           </Button>
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#1D4ED8]">
-              <ShieldCheck className="h-4 w-4" strokeWidth={1.75} />
+            <div className="flex items-center gap-2 text-xs font-extrabold text-[#1D4ED8]">
+              <DoodleIcon name="shield-check" size={18} strokeWidth={3.2} />
               <span>Teacher &amp; Creator Assessment Portal</span>
             </div>
-            <h2 className="mt-0.5 text-xl font-semibold tracking-tight text-[#141413]">
+            <h2 className="mt-0.5 text-xl font-extrabold tracking-tight text-[var(--journal-ink)]">
               Student Activity, Scores &amp; Mastery Tracker
             </h2>
           </div>
@@ -319,16 +329,16 @@ export default function CreatorPortal({
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="success" className="max-w-full truncate">{authEmail}</Badge>
             {lastSyncedTime && (
-              <span className="border border-[#E5E3DC] bg-[#FAF9F6] px-2.5 py-1 font-mono text-[11px] text-[#047857]">
+              <span className="rounded-full border border-[var(--journal-border)] bg-[var(--journal-surface)] px-2.5 py-1 font-mono text-[11px] font-bold text-[#047857]">
                 Live • {lastSyncedTime}
               </span>
             )}
             <Button variant="outline" size="sm" onClick={() => void loadRoster()} disabled={isLoading}>
-              <RefreshCw className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <DoodleIcon name="refresh-cw" size={15} strokeWidth={3.2} />
               <span>Refresh</span>
             </Button>
             <Button variant="outline" size="sm" onClick={() => void handleSignOut()}>
-              <LogOut className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <DoodleIcon name="log-out" size={15} strokeWidth={3.2} />
               <span>Sign Out</span>
             </Button>
           </div>
@@ -336,15 +346,15 @@ export default function CreatorPortal({
       </div>
 
       {authError && authEmail && (
-        <div role="alert" className="border border-[#D9381E] bg-[#D9381E]/10 p-4 text-xs text-[#D9381E]">
+        <div role="alert" className="rounded-2xl border-2 border-[#D9381E] bg-[var(--marker-rose)] p-4 text-xs font-bold text-[#D9381E]">
           <strong>Roster Sync Notice:</strong> {authError}
         </div>
       )}
 
       {isSupabaseConfigured && !authEmail ? (
-        <div className="mx-auto w-full max-w-md border border-[#141413] bg-white p-6">
-          <h3 className="text-base font-semibold text-[#141413]">Teacher Sign In</h3>
-          <p className="mt-1 text-xs leading-relaxed text-[#575651]">
+        <div className="journal-card mx-auto w-full max-w-md p-6">
+          <h3 className="text-base font-extrabold text-[var(--journal-ink)]">Teacher Sign In</h3>
+          <p className="mt-1 text-xs leading-relaxed text-[var(--journal-muted)]">
             Sign in with your Supabase teacher account to inspect student phone numbers, emails, chapter completion, and quiz/game attempts.
           </p>
 

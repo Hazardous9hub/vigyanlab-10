@@ -4,12 +4,16 @@ export type AppRoute =
   | { page: 'landing' }
   | { page: 'atlas' }
   | { page: 'chapter'; chapterId: number }
+  | { page: 'mcq-sprint' }
+  | { page: 'pyqs' }
   | { page: 'creator' };
 
 function parseHash(hash: string): AppRoute {
   const clean = hash.replace(/^#/, '') || '/';
   if (clean === '/' || clean === '') return { page: 'landing' };
   if (clean === '/atlas') return { page: 'atlas' };
+  if (clean === '/mcq-sprint') return { page: 'mcq-sprint' };
+  if (clean === '/pyqs') return { page: 'pyqs' };
   if (clean === '/creator') return { page: 'creator' };
   const match = clean.match(/^\/chapter\/(\d+)$/);
   if (match) {
@@ -27,6 +31,10 @@ function toHash(route: AppRoute): string {
       return '#/';
     case 'atlas':
       return '#/atlas';
+    case 'mcq-sprint':
+      return '#/mcq-sprint';
+    case 'pyqs':
+      return '#/pyqs';
     case 'creator':
       return '#/creator';
     case 'chapter':

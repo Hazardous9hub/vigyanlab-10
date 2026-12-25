@@ -1,23 +1,16 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import {
-  Award,
-  Compass,
-  FlaskConical,
-  Home,
-  LogOut,
-  RotateCcw,
-  ShieldCheck,
-  UserCheck,
-} from 'lucide-react';
+import { DoodleIcon } from '@oreo-design/doodle-icons';
+import { ThemeToggle } from './components/ThemeToggle';
 import { StudentSignInDialog } from './components/auth/StudentSignInDialog';
+import { DiscoveryFooter } from './components/landing/DiscoveryFooter';
 import { LandingHero } from './components/landing/LandingHero';
 import { RewardToast } from './components/motion/EditorialPrimitives';
 import { Button } from './components/ui/button';
-import { CHAPTER_SUMMARIES } from './data/chaptersIndex';
 import { loadChapter } from './data/loadChapter';
 import { useAppRoute } from './hooks/useAppRoute';
 import { useProgress } from './hooks/useProgress';
 import { useStudentSession } from './hooks/useStudentSession';
+import { useTheme } from './hooks/useTheme';
 import type { ChapterMeta, ChapterSummary } from './types/vigyan';
 
 const ChapterOrbitalSelector = lazy(() =>
@@ -27,8 +20,15 @@ const PortalHost = lazy(() =>
   import('./components/PortalHost').then((m) => ({ default: m.PortalHost })),
 );
 const CreatorPortal = lazy(() => import('./components/creator/CreatorPortal'));
+const CompetitiveMcqSprint = lazy(() =>
+  import('./components/studio/CompetitiveMcqSprint').then((m) => ({ default: m.CompetitiveMcqSprint })),
+);
+const PyqQuestionBank = lazy(() =>
+  import('./components/studio/PyqQuestionBank').then((m) => ({ default: m.PyqQuestionBank })),
+);
 
 export function App() {
+  const { theme, toggleTheme } = useTheme();
   const { route, navigateTo } = useAppRoute();
   const { student, isSyncing, signInStudent, continueAsGuest, signOut } = useStudentSession();
   const {
@@ -45,8 +45,25 @@ export function App() {
   const [signInOpen, setSignInOpen] = useState(false);
   const [pendingChapterId, setPendingChapterId] = useState<number | null>(null);
   const [loadedChapter, setLoadedChapter] = useState<ChapterMeta | null>(null);
+  const [chapterLoadError, setChapterLoadError] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; xpDelta: number } | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const headerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const syncNavHeight = () => {
+      document.documentElement.style.setProperty('--nav-h', `${Math.ceil(header.getBoundingClientRect().height)}px`);
+    };
+    syncNavHeight();
+    const ro = new ResizeObserver(syncNavHeight);
+    ro.observe(header);
+    return () => {
+      ro.disconnect();
+      document.documentElement.style.removeProperty('--nav-h');
+    };
+  }, [route.page, student]);
 
   const showReward = useCallback((message: string, xpDelta: number) => {
     if (xpDelta <= 0) return;
@@ -55,16 +72,22 @@ export function App() {
     toastTimerRef.current = window.setTimeout(() => setToast(null), 2600);
   }, []);
 
-  // Load full chapter payload whenever URL routes to #/chapter/:id
   useEffect(() => {
     if (route.page !== 'chapter') return;
     let cancelled = false;
-    void loadChapter(route.chapterId).then((chapterData) => {
-      if (!cancelled) {
-        setLoadedChapter(chapterData);
-        markVisited(chapterData.id);
-      }
-    });
+    void loadChapter(route.chapterId)
+      .then((chapterData) => {
+        if (!cancelled) {
+          setChapterLoadError(null);
+          setLoadedChapter(chapterData);
+          markVisited(chapterData.id);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setChapterLoadError(`Could not load Chapter ${route.chapterId}. Please refresh or choose another chapter.`);
+        }
+      });
     return () => {
       cancelled = true;
     };
@@ -122,63 +145,96 @@ export function App() {
     }
   };
 
-  const featuredChapters = CHAPTER_SUMMARIES.filter((ch) => ch.hasNativeLab || ch.engine === 'playground');
   const activeChapter =
     route.page === 'chapter' && loadedChapter?.id === route.chapterId ? loadedChapter : null;
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#141413]">
+    <div className="flex min-h-screen flex-col bg-[var(--journal-bg)] text-[var(--journal-ink)]">
       {route.page === 'landing' ? (
         <LandingHero
           student={student}
+          theme={theme}
+          onToggleTheme={toggleTheme}
           onStartLearning={handleStartLearning}
           onPreviewGuest={handlePreviewGuest}
+          onOpenMcqSprint={() => navigateTo({ page: 'mcq-sprint' })}
+          onOpenPyqs={() => navigateTo({ page: 'pyqs' })}
           onOpenCreator={() => navigateTo({ page: 'creator' })}
           onQuickEnterChapter={handleOpenChapter}
         />
       ) : (
         <>
-          {/* Studio & Atlas Top Bar */}
-          <header className="border-b border-[#E5E3DC] bg-white">
-            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-              <div className="flex items-center gap-3">
+          {/* Unified Field Journal Top Bar (matches Homepage 100%) */}
+          <header
+            ref={headerRef}
+            className="sticky top-0 z-30 border-b-2 border-dashed border-[var(--journal-border)] bg-[var(--journal-header)]/95 backdrop-blur-xs"
+          >
+            <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+              <div className="flex items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => navigateTo({ page: 'landing' })}
-                  title="Back to Welcome Landing Page"
-                  aria-label="Back to Welcome Landing Page"
-                  className="hidden h-11 w-11 shrink-0 overflow-hidden border border-[#E5E3DC] bg-[#FAF9F6] hover:border-[#141413] sm:block"
+                  title="Back to Home"
+                  aria-label="Back to Home"
+                  className="hidden h-10 w-10 shrink-0 overflow-hidden rounded-xl border-2 border-[var(--journal-ink)] bg-[var(--journal-surface)] shadow-[2px_2px_0_var(--journal-shadow)] sm:block"
                 >
                   <img
                     src={`${import.meta.env.BASE_URL}assets/vigyanlab-logo.png`}
                     alt="VigyanLab 10 emblem"
-                    width={44}
-                    height={44}
+                    width={40}
+                    height={40}
                     className="h-full w-full object-contain"
                   />
                 </button>
                 <div>
-                  <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[#575651]">
-                    <span>CBSE Class 10 Science (2026–27)</span>
-                    <span>•</span>
-                    <span>5 Units / 13 Chapters</span>
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--journal-muted)]">
+                    CBSE 2026–27 • 13 Chapters
                   </div>
-                  <h1 className="text-lg font-semibold tracking-tight text-[#141413] sm:text-xl">
-                    VigyanLab 10 — Interactive Science Studio
+                  <h1 className="text-sm font-extrabold tracking-tight text-[var(--journal-ink)] sm:text-base">
+                    VigyanLab 10 — Field Journal
                   </h1>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
                 <Button variant="ghost" size="sm" onClick={() => navigateTo({ page: 'landing' })}>
-                  <Home className="h-3.5 w-3.5" strokeWidth={1.5} />
-                  <span>Home</span>
+                  <DoodleIcon name="home" size={16} strokeWidth={3.2} />
+                  <span className="hidden sm:inline">Home</span>
                 </Button>
+
+                <Button
+                  variant={route.page === 'atlas' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => navigateTo({ page: 'atlas' })}
+                >
+                  <DoodleIcon name="library" size={16} strokeWidth={3.2} />
+                  <span>Chapters</span>
+                </Button>
+
+                <Button
+                  variant={route.page === 'mcq-sprint' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => navigateTo({ page: 'mcq-sprint' })}
+                >
+                  <DoodleIcon name="bolt" size={16} strokeWidth={3.2} className="text-[#B45309]" />
+                  <span>MCQ Sprint</span>
+                </Button>
+
+                <Button
+                  variant={route.page === 'pyqs' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => navigateTo({ page: 'pyqs' })}
+                >
+                  <DoodleIcon name="file-text" size={16} strokeWidth={3.2} className="text-[#1D4ED8]" />
+                  <span>PYQs</span>
+                </Button>
+
+                <ThemeToggle theme={theme} onToggle={toggleTheme} />
 
                 {(!student || student.isGuest) && (
                   <Button variant="ghost" size="sm" onClick={() => navigateTo({ page: 'creator' })}>
-                    <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.5} />
-                    <span>Teacher</span>
+                    <DoodleIcon name="shield-check" size={16} strokeWidth={3.2} className="text-[#047857]" />
+                    <span className="hidden md:inline">Teacher</span>
                   </Button>
                 )}
 
@@ -188,66 +244,49 @@ export function App() {
                   onClick={() => setSignInOpen(true)}
                   title="View student profile or switch account"
                 >
-                  <UserCheck className="h-3.5 w-3.5 text-[#1D4ED8]" strokeWidth={1.5} />
-                  <span>{student ? student.name : 'Sign In'}</span>
+                  <DoodleIcon name="user" size={16} strokeWidth={3.2} className="text-[#1D4ED8]" />
+                  <span className="max-w-[96px] truncate">{student ? student.name : 'Sign In'}</span>
                 </Button>
 
                 {student && (
                   <Button
-                    variant="ghost"
+                    variant="outline"
                     size="sm"
                     onClick={() => {
                       resetProgress();
                       signOut();
                     }}
                     title="Log out of student session"
-                    className="text-[#D9381E] hover:bg-[#D9381E]/10 hover:text-[#D9381E]"
+                    className="border-[#D9381E] text-[#D9381E] hover:bg-[#D9381E]/10"
                   >
-                    <LogOut className="h-3.5 w-3.5" strokeWidth={1.75} />
-                    <span>Log Out</span>
+                    <DoodleIcon name="log-out" size={15} strokeWidth={3.2} />
+                    <span className="hidden sm:inline">Log Out</span>
                   </Button>
                 )}
 
-                <div className="flex items-center gap-2 border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-1.5 text-xs">
-                  <Award className="h-3.5 w-3.5 text-[#047857]" strokeWidth={1.5} />
-                  <span className="font-mono font-semibold tabular-nums">{progress.xp} XP</span>
-                  <span className="text-[#E5E3DC]">|</span>
-                  <span className="font-mono text-[#575651] tabular-nums">
-                    {progress.completedChapters.length}/13
-                  </span>
+                <div className="inline-flex min-h-[36px] items-center gap-2 rounded-full border-2 border-[var(--journal-ink)] bg-[var(--marker-green)] px-3 py-1 font-mono text-xs font-bold text-[var(--journal-ink)]">
+                  <DoodleIcon name="bookmark" size={15} strokeWidth={3.2} className="text-[#047857]" />
+                  <span className="tabular-nums">{progress.xp} XP</span>
+                  <span className="opacity-40">|</span>
+                  <span className="tabular-nums">{progress.completedChapters.length}/13</span>
                 </div>
-
-                {(progress.xp > 0 || student) && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      resetProgress();
-                      signOut();
-                    }}
-                    title="Reset progress and sign out"
-                    aria-label="Reset progress and sign out"
-                    className="inline-flex h-9 w-9 items-center justify-center border border-[#E5E3DC] bg-white text-[#575651] hover:border-[#141413] hover:text-[#141413]"
-                  >
-                    <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
-                  </button>
-                )}
               </div>
             </div>
           </header>
 
-          <main className="mx-auto max-w-6xl min-w-0 px-4 py-6 sm:px-6">
+          <main className="mx-auto w-full max-w-[1440px] min-w-0 flex-1 px-4 py-6 sm:px-6">
             {route.page === 'creator' ? (
               student && !student.isGuest ? (
-                <div className="mx-auto max-w-lg border border-[#141413] bg-white p-6">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#D9381E]">
-                    <ShieldCheck className="h-4 w-4" strokeWidth={1.75} />
+                <div className="journal-card mx-auto max-w-lg p-6">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#D9381E]">
+                    <DoodleIcon name="shield-check" size={18} strokeWidth={3.2} />
                     <span>Teacher Portal Restricted</span>
                   </div>
-                  <h2 className="mt-1.5 text-lg font-semibold text-[#141413]">
+                  <h2 className="mt-1.5 text-lg font-extrabold text-[var(--journal-ink)]">
                     Signed In as Student ({student.name})
                   </h2>
-                  <p className="mt-2 text-xs leading-relaxed text-[#575651]">
-                    While a student session is active, the Teacher Assessment Portal is locked. Return to your chapters or sign out of your student session first if you are a teacher.
+                  <p className="mt-2 text-xs leading-relaxed text-[var(--journal-muted)]">
+                    While a student session is active, the Teacher Assessment Portal is locked. Return to your chapters or sign out first.
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <Button size="sm" onClick={() => navigateTo({ page: 'atlas' })}>
@@ -268,7 +307,7 @@ export function App() {
               ) : (
                 <Suspense
                   fallback={
-                    <div className="border border-[#E5E3DC] bg-white p-8 text-xs text-[#575651]">
+                    <div className="journal-card p-8 text-xs text-[var(--journal-muted)]">
                       Loading Teacher Assessment Portal…
                     </div>
                   }
@@ -280,11 +319,45 @@ export function App() {
                   />
                 </Suspense>
               )
+            ) : route.page === 'mcq-sprint' ? (
+              <Suspense
+                fallback={
+                  <div className="journal-card p-8 text-xs text-[var(--journal-muted)]">
+                    Loading Competitive MCQ Arena…
+                  </div>
+                }
+              >
+                <CompetitiveMcqSprint
+                  accent="#D9381E"
+                  onAwardXp={(chId, score) => handleChapterAward(chId, score, false)}
+                  onLogQuiz={(chId, score, maxScore, isCorrect) =>
+                    logActivityAttempt({
+                      chapterId: chId,
+                      moduleType: 'quiz',
+                      activityKey: `mcq-sprint-global-ch${chId}`,
+                      score,
+                      maxScore,
+                      attemptsCount: 1,
+                      isCorrect,
+                    })
+                  }
+                />
+              </Suspense>
+            ) : route.page === 'pyqs' ? (
+              <Suspense
+                fallback={
+                  <div className="journal-card p-8 text-xs text-[var(--journal-muted)]">
+                    Loading Board &amp; Sample Paper PYQ Bank…
+                  </div>
+                }
+              >
+                <PyqQuestionBank accent="#1D4ED8" />
+              </Suspense>
             ) : route.page === 'chapter' ? (
               activeChapter ? (
                 <Suspense
                   fallback={
-                    <div className="border border-[#E5E3DC] bg-white p-8 text-xs text-[#575651]">
+                    <div className="journal-card p-8 text-xs text-[var(--journal-muted)]">
                       Opening Chapter Studio…
                     </div>
                   }
@@ -300,50 +373,38 @@ export function App() {
                     onLogAttempt={logActivityAttempt}
                   />
                 </Suspense>
+              ) : chapterLoadError ? (
+                <div role="alert" className="journal-card border-[#DC2626] p-6 text-xs font-semibold text-[#DC2626]">
+                  {chapterLoadError}
+                </div>
               ) : (
-                <div className="border border-[#E5E3DC] bg-white p-8 text-xs text-[#575651]">
+                <div className="journal-card p-8 text-xs text-[var(--journal-muted)]">
                   Loading Chapter {route.chapterId} Studio…
                 </div>
               )
             ) : (
-              <div className="flex min-w-0 flex-col gap-5">
-                <div className="flex flex-wrap items-center justify-between gap-3 border border-[#E5E3DC] bg-white px-4 py-3">
-                  <div className="flex items-center gap-2 text-xs text-[#575651]">
-                    <Compass className="h-4 w-4 shrink-0 text-[#D9381E]" strokeWidth={1.5} />
-                    <span>
-                      <strong className="text-[#141413]">Featured Interactive Labs &amp; Games:</strong>{' '}
-                      Launch directly or spin the Circular Chapter Dial below to explore all 13 chapters.
-                    </span>
+              <Suspense
+                fallback={
+                  <div className="journal-card p-8 text-xs text-[var(--journal-muted)]">
+                    Loading Chapter Picker…
                   </div>
-                  <div className="flex flex-nowrap gap-2 overflow-x-auto pb-1.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
-                    {featuredChapters.map((ch) => (
-                      <button
-                        key={ch.id}
-                        type="button"
-                        onClick={() => handleOpenChapter(ch)}
-                        className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 border border-[#141413] bg-[#FAF9F6] px-2.5 py-1 text-xs font-medium text-[#141413] hover:bg-[#141413] hover:text-[#FAF9F6]"
-                      >
-                        <FlaskConical className="h-3 w-3 text-[#D9381E]" strokeWidth={1.5} />
-                        <span>
-                          Ch. {ch.id}: {ch.experienceTitle}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <Suspense
-                  fallback={
-                    <div className="border border-[#E5E3DC] bg-white p-8 text-xs text-[#575651]">
-                      Loading Interactive Chapter Dial…
-                    </div>
-                  }
-                >
-                  <ChapterOrbitalSelector progress={progress} onEnterChapter={handleOpenChapter} />
-                </Suspense>
-              </div>
+                }
+              >
+                <ChapterOrbitalSelector progress={progress} onEnterChapter={handleOpenChapter} />
+              </Suspense>
             )}
           </main>
+
+          {/* Same cohesive Museum-of-Discovery Footer on EVERY route! */}
+          <DiscoveryFooter
+            showTeacherLink={!student || student.isGuest}
+            onStartLearning={handleStartLearning}
+            onOpenAtlas={() => navigateTo({ page: 'atlas' })}
+            onOpenMcqSprint={() => navigateTo({ page: 'mcq-sprint' })}
+            onOpenPyqs={() => navigateTo({ page: 'pyqs' })}
+            onOpenCreator={() => navigateTo({ page: 'creator' })}
+            onQuickEnterChapter={handleOpenChapter}
+          />
         </>
       )}
 
