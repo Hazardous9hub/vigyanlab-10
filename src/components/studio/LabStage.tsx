@@ -1,6 +1,6 @@
 import { Suspense, lazy, useState } from 'react';
 import type { ComponentType, LazyExoticComponent } from 'react';
-import { FlaskConical, RotateCcw } from 'lucide-react';
+import { DoodleIcon } from '@oreo-design/doodle-icons';
 import type { ChapterMeta } from '../../types/vigyan';
 
 export interface LabComponentProps {
@@ -45,28 +45,27 @@ export function LabStage({
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      {/* Uniform Instrument Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border border-[#E5E3DC] bg-[#FAF9F6] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-dashed border-[var(--journal-border)] bg-[var(--journal-header)] px-4 py-3">
         <div className="min-w-0">
-          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest" style={{ color: accent }}>
-            <FlaskConical className="h-3.5 w-3.5" strokeWidth={1.5} />
-            <span>{hasAnyLab ? 'Live 2D Animated Experiment' : 'Experiment Blueprint'}</span>
+          <div className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest" style={{ color: accent }}>
+            <DoodleIcon name="flask" size={16} strokeWidth={3.2} />
+            <span>{hasAnyLab ? 'Live 2D Animated Lab' : 'Experiment Blueprint'}</span>
           </div>
-          <div className="mt-0.5 text-sm font-semibold text-[#141413]">{chapter.experienceTitle}</div>
-          <p className="text-xs text-[#575651]">{chapter.experienceSummary}</p>
+          <div className="mt-0.5 text-sm font-extrabold text-[var(--journal-ink)]">{chapter.experienceTitle}</div>
+          <p className="text-xs text-[var(--journal-muted)]">{chapter.experienceSummary}</p>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="border border-[#E5E3DC] bg-white px-2.5 py-1 font-mono text-[11px] tabular-nums text-[#141413]">
+          <span className="rounded-full border-2 border-[var(--journal-border)] bg-[var(--journal-surface)] px-3 py-1 font-mono text-[11px] font-bold tabular-nums text-[var(--journal-ink)]">
             Best: {bestScore} XP
           </span>
           {hasAnyLab && (
             <button
               type="button"
               onClick={() => setResetKey((k) => k + 1)}
-              className="inline-flex items-center gap-1 border border-[#E5E3DC] bg-white px-2.5 py-1 text-xs font-medium text-[#141413] hover:border-[#141413]"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border-2 border-[var(--journal-ink)] bg-[var(--journal-surface)] px-3 py-1 text-xs font-bold text-[var(--journal-ink)] shadow-[2px_2px_0_var(--journal-shadow)] hover:bg-[var(--journal-wash)]"
             >
-              <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <DoodleIcon name="refresh-cw" size={15} strokeWidth={3.2} />
               <span>Reset Lab</span>
             </button>
           )}
@@ -74,46 +73,45 @@ export function LabStage({
       </div>
 
       {hasAnyLab ? (
-        <Suspense
-          fallback={
-            <div className="border border-[#E5E3DC] bg-[#FAF9F6] p-8 text-xs text-[#575651]">
-              Loading interactive experiment…
-            </div>
-          }
-        >
-          {LabComponent ? (
-            <LabComponent key={`${chapter.id}-${resetKey}`} onComplete={onComplete} />
-          ) : (
-            <LazyParametricLab
-              key={`${chapter.id}-${resetKey}`}
-              chapterId={chapter.id}
-              onComplete={onComplete}
-            />
-          )}
-        </Suspense>
+        <div className="min-w-0 overflow-x-auto rounded-2xl border-2 border-[var(--journal-border)] bg-[var(--journal-surface)] p-2 sm:p-3">
+          <Suspense
+            fallback={
+              <div className="p-8 text-xs font-medium text-[var(--journal-muted)]">
+                Loading interactive experiment…
+              </div>
+            }
+          >
+            {LabComponent ? (
+              <LabComponent key={`${chapter.id}-${resetKey}`} onComplete={onComplete} />
+            ) : (
+              <LazyParametricLab
+                key={`${chapter.id}-${resetKey}`}
+                chapterId={chapter.id}
+                onComplete={onComplete}
+              />
+            )}
+          </Suspense>
+        </div>
       ) : (
-        <div className="border border-[#E5E3DC] bg-[#FAF9F6] p-6">
-          <h3 className="text-base font-semibold text-[#141413]">
-            {chapter.experienceTitle} — Interactive Blueprint
+        <div className="journal-card p-6">
+          <h3 className="text-base font-extrabold text-[var(--journal-ink)]">
+            {chapter.experienceTitle}
           </h3>
-          <p className="mt-1.5 max-w-2xl text-sm text-[#575651]">{chapter.experienceSummary}</p>
-          <p className="mt-3 text-xs text-[#575651]">
-            Live interactive native experiments are currently active for Chapters 1, 2, 4, 8, 9, 11, and 13. Data-driven interactive labs for Chapters 3, 5, 6, 7, 10, and 12 expand in Phase 4—meanwhile use the Concept Slides, Activity Stepper, and Video Checkpoints above to earn XP.
-          </p>
+          <p className="mt-1.5 max-w-2xl text-sm text-[var(--journal-muted)]">{chapter.experienceSummary}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <button
               type="button"
               onClick={onOpenSlides}
-              className="border border-[#141413] bg-[#141413] px-3.5 py-2 text-xs font-medium text-[#FAF9F6]"
+              className="rounded-full border-2 border-[var(--journal-ink)] bg-[var(--journal-ink)] px-4 py-2 text-xs font-bold text-[var(--journal-paper)]"
             >
-              Study Concept Slides
+              Study Notes &amp; Activities
             </button>
             <button
               type="button"
               onClick={onOpenGame}
-              className="border border-[#E5E3DC] bg-white px-3.5 py-2 text-xs font-medium text-[#141413] hover:border-[#141413]"
+              className="rounded-full border-2 border-[var(--journal-ink)] bg-[var(--journal-surface)] px-4 py-2 text-xs font-bold text-[var(--journal-ink)]"
             >
-              Launch Chapter Puzzle
+              Launch Chapter Games
             </button>
           </div>
         </div>

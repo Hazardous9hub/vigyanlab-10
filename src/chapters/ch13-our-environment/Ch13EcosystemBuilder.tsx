@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, createScope } from 'animejs';
-import { AlertTriangle, CheckCircle2, Leaf, RotateCcw, Shield, Sparkles } from 'lucide-react';
+import { DoodleIcon } from '@oreo-design/doodle-icons';
+import { AlertTriangle, CheckCircle2, Leaf, RotateCcw, Shield } from 'lucide-react';
 import { KatexFormula } from '../../components/KatexFormula';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
@@ -546,7 +547,7 @@ export default function Ch13EcosystemBuilder({ onComplete }: Ch13EcosystemBuilde
               </div>
             ) : (
               <div className="flex items-start gap-2 border border-[#15803D]/40 bg-[#ECFDF5] p-3 text-xs text-[#065F46]">
-                <Sparkles className="mt-0.5 h-4 w-4 shrink-0" />
+                <DoodleIcon name="globe" size={16} strokeWidth={3.2} className="mt-0.5 shrink-0" />
                 <span>
                   Ozone shield stabilized! UV-B radiation is safely blocked in the stratosphere (+35 XP earned).
                 </span>

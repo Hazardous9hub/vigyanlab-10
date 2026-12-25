@@ -1,15 +1,7 @@
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import {
-  ArrowLeft,
-  BookOpen,
-  CheckCircle2,
-  FileCheck2,
-  FlaskConical,
-  Gamepad2,
-  PlayCircle,
-  Users,
-} from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { motion } from 'motion/react';
+import { DoodleIcon } from '@oreo-design/doodle-icons';
+import { ArrowLeft } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -23,16 +15,24 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getChapterCssVars, getChapterTheme } from '@/data/chapterThemes';
 import { ISLAND_BY_ID } from '@/data/chaptersIndex';
+import { loadExtractedNotes } from '@/data/extracted';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import type { ActivityAttemptInput, ChapterMeta, StudioMode, VigyanProgress } from '@/types/vigyan';
+import type {
+  ActivityAttemptInput,
+  ChapterMeta,
+  ExtractedChapterPayload,
+  StudioMode,
+  VigyanProgress,
+} from '@/types/vigyan';
 import { BoardTrapsCarousel } from './studio/BoardTrapsCarousel';
-import { DiagramAtlas } from './studio/DiagramAtlas';
+import { ChapterFeedbackBar } from './studio/ChapterFeedbackBar';
+import { CompetitiveMcqSprint } from './studio/CompetitiveMcqSprint';
+import { ExperimentsDesk } from './studio/ExperimentsDesk';
 import { GameStage } from './studio/GameStage';
+import { InteractiveNotesPane } from './studio/InteractiveNotesPane';
 import { LabStage } from './studio/LabStage';
-import { PyqPracticeBoard } from './studio/PyqPracticeBoard';
+import { PyqQuestionBank } from './studio/PyqQuestionBank';
 import { ScientistDossier } from './studio/ScientistDossier';
-import { SlideDeck } from './studio/SlideDeck';
-import { VideoLessonPlayer } from './studio/VideoLessonPlayer';
 
 interface PortalHostProps {
   chapter: ChapterMeta;
@@ -47,13 +47,13 @@ interface PortalHostProps {
 const STUDIO_MODES: Array<{
   id: StudioMode;
   label: string;
-  subtitle: string;
-  icon: typeof BookOpen;
+  doodle: 'notebook' | 'bolt' | 'file-text' | 'flask' | 'gamepad';
 }> = [
-  { id: 'learn', label: 'Notes & Activities', subtitle: 'Concepts, reactions & walkthroughs', icon: BookOpen },
-  { id: 'lab', label: 'Interactive Lab', subtitle: 'Hands-on simulation & builder', icon: FlaskConical },
-  { id: 'pyqs', label: 'Board PYQs', subtitle: 'Board Q&A & equations', icon: FileCheck2 },
-  { id: 'games', label: 'Games & Quiz', subtitle: 'Puzzles, match-ups & sprints', icon: Gamepad2 },
+  { id: 'learn', label: 'Notes & Experiments', doodle: 'notebook' },
+  { id: 'mcq', label: 'MCQ Sprint', doodle: 'bolt' },
+  { id: 'pyqs', label: 'PYQs (1M–5M)', doodle: 'file-text' },
+  { id: 'lab', label: 'Interactive Lab', doodle: 'flask' },
+  { id: 'games', label: 'Games', doodle: 'gamepad' },
 ];
 
 export function PortalHost({
@@ -61,7 +61,6 @@ export function PortalHost({
   progress,
   onBack,
   onMarkSlideRead,
-  onAwardCheckpointXp,
   onAwardChapterXp,
   onLogAttempt,
 }: PortalHostProps) {
@@ -71,34 +70,68 @@ export function PortalHost({
   const reducedMotion = useReducedMotion();
 
   const [mode, setMode] = useState<StudioMode>('learn');
-  const [learnView, setLearnView] = useState<'slides' | 'activities'>('slides');
+  const [mobilePane, setMobilePane] = useState<'notes' | 'experiments'>('notes');
+  const [experimentsExpanded, setExperimentsExpanded] = useState(false);
+  const [extracted, setExtracted] = useState<ExtractedChapterPayload | null>(null);
+  const [notesError, setNotesError] = useState<string | null>(null);
+  const expRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void loadExtractedNotes(chapter.id)
+      .then((payload) => {
+        if (!cancelled) {
+          setNotesError(null);
+          setExtracted(payload);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setNotesError(`Could not load extracted notes for Chapter ${chapter.id}. Please refresh to try again.`);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [chapter.id]);
+
+  const activeExtracted = extracted?.chapterId === chapter.id ? extracted : null;
 
   const earnedScore = progress.chapterBestScores[chapter.id] ?? 0;
   const isCompleted = progress.completedChapters.includes(chapter.id);
 
+  const handleJumpToExperiments = () => {
+    setMobilePane('experiments');
+    expRef.current?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+  };
+
   return (
     <section
       style={themeVars}
-      className="flex min-w-0 max-w-full flex-col gap-5 border border-[#E5E3DC] bg-[var(--ch-paper)] p-4 transition-colors duration-300 sm:p-6"
+      className="flex min-w-0 max-w-full flex-col gap-5 rounded-2xl border-2 border-[var(--journal-ink)] bg-[var(--journal-paper)] p-4 shadow-[4px_4px_0_var(--journal-shadow)] transition-colors duration-300 sm:p-6"
     >
-      {/* Chapter-Themed Studio Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border border-[#E5E3DC] bg-[var(--ch-surface)] p-4 sm:p-5">
+      {/* Chapter Field Journal Header */}
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-dashed border-[var(--journal-border)] bg-[var(--journal-header)] p-4">
         <div className="flex items-start gap-3">
-          <Button variant="outline" size="sm" onClick={onBack}>
-            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
+          <Button variant="outline" size="sm" onClick={onBack} className="rounded-full">
+            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
             <span>All Chapters</span>
           </Button>
           <div>
-            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#575651]">
-              <span style={{ color: theme.accent }} className="font-semibold">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--journal-muted)]">
+              <span
+                className="rounded-full px-2.5 py-0.5 text-[11px] font-bold text-white"
+                style={{ backgroundColor: theme.accent }}
+              >
+                Chapter {chapter.id}
+              </span>
+              <span>
                 Unit {island.roman} ({island.marksWeight} Marks)
               </span>
-              <span>/</span>
-              <span>Chapter {chapter.id}</span>
-              <span>/</span>
+              <span>•</span>
               <span>{theme.motifLabel}</span>
             </div>
-            <h2 className="mt-0.5 text-xl font-semibold tracking-tight text-[#141413]">
+            <h2 className="mt-1 text-xl font-bold tracking-tight text-[var(--journal-ink)]">
               {chapter.title}
             </h2>
           </div>
@@ -108,7 +141,7 @@ export function PortalHost({
           <Dialog>
             <DialogTrigger asChild>
               <Button variant="outline" size="sm">
-                <Users className="h-3.5 w-3.5" strokeWidth={1.5} />
+                <DoodleIcon name="users" size={16} strokeWidth={3.2} />
                 <span>Pioneers ({chapter.scientists.length})</span>
               </Button>
             </DialogTrigger>
@@ -126,145 +159,148 @@ export function PortalHost({
           </Dialog>
 
           <Badge variant={isCompleted ? 'success' : 'default'}>
-            {isCompleted && <CheckCircle2 className="h-3 w-3" strokeWidth={1.75} />}
+            {isCompleted && <DoodleIcon name="check" size={13} strokeWidth={3.5} />}
             <span>Best: {earnedScore} XP</span>
           </Badge>
         </div>
       </div>
 
-      {/* Clear "What do you want to learn?" 4-Mode Switcher */}
+      {/* 5-Tab Studio Switcher (4 Core Pillars + Existing Labs & Games) */}
       <Tabs value={mode} onValueChange={(v) => setMode(v as StudioMode)} className="flex flex-col gap-4">
-        <div className="flex flex-col gap-2">
-          <div className="text-xs font-semibold text-[#575651]">
-            Choose what you want to learn in Chapter {chapter.id}:
+        <TabsList aria-label="Chapter learning modes" className="no-print flex-nowrap gap-2 overflow-x-auto pb-1">
+          {STUDIO_MODES.map((item) => {
+            const active = mode === item.id;
+            return (
+              <TabsTrigger
+                key={item.id}
+                value={item.id}
+                className="relative overflow-hidden rounded-full border-2 border-[var(--journal-ink)] px-4"
+                style={
+                  active && reducedMotion
+                    ? { backgroundColor: theme.accent, borderColor: theme.accent, color: '#FFFFFF' }
+                    : active
+                      ? { backgroundColor: 'transparent', borderColor: theme.accent, color: '#FFFFFF' }
+                      : { backgroundColor: 'var(--journal-surface)', color: 'var(--journal-ink)' }
+                }
+              >
+                {active && !reducedMotion && (
+                  <motion.span
+                    layoutId={`chapter-tab-${chapter.id}`}
+                    transition={{ type: 'spring', stiffness: 140, damping: 20 }}
+                    className="pointer-events-none absolute inset-0 z-0 rounded-full"
+                    style={{ backgroundColor: theme.accent }}
+                  />
+                )}
+                <DoodleIcon name={item.doodle} size={17} strokeWidth={3.2} className="relative z-10 shrink-0" />
+                <span className="relative z-10">{item.label}</span>
+              </TabsTrigger>
+            );
+          })}
+        </TabsList>
+
+        {/* Pillar 1 & 2: Side-by-Side Notes & Experiments Split Desk */}
+        <TabsContent value="learn" className="flex flex-col gap-4">
+          {/* Mobile Notes <-> Experiments Segmented Toggle */}
+          <div className="flex gap-2 lg:hidden">
+            <button
+              type="button"
+              onClick={() => setMobilePane('notes')}
+              className={`min-h-[42px] flex-1 rounded-full border-2 border-[var(--journal-ink)] text-xs font-bold ${
+                mobilePane === 'notes' ? 'text-white' : 'bg-[var(--journal-surface)] text-[var(--journal-ink)]'
+              }`}
+              style={mobilePane === 'notes' ? { backgroundColor: theme.accent } : undefined}
+            >
+              Notes ({activeExtracted?.notes.length ?? 0})
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobilePane('experiments')}
+              className={`min-h-[42px] flex-1 rounded-full border-2 border-[var(--journal-ink)] text-xs font-bold ${
+                mobilePane === 'experiments' ? 'text-white' : 'bg-[var(--journal-surface)] text-[var(--journal-ink)]'
+              }`}
+              style={mobilePane === 'experiments' ? { backgroundColor: theme.accent } : undefined}
+            >
+              Experiments ({(activeExtracted?.pdfExperiments.length ?? 0) + (chapter.activities?.length ?? 0)})
+            </button>
           </div>
 
-          <TabsList aria-label="Chapter learning modes">
-            {STUDIO_MODES.map((item) => {
-              const Icon = item.icon;
-              const active = mode === item.id;
-              return (
-                <TabsTrigger
-                  key={item.id}
-                  value={item.id}
-                  className="relative overflow-hidden"
-                  style={
-                    active && reducedMotion
-                      ? { backgroundColor: theme.accent, borderColor: theme.accent, color: '#FFFFFF' }
-                      : active
-                        ? { backgroundColor: 'transparent', borderColor: theme.accent, color: '#FFFFFF' }
-                        : undefined
-                  }
-                >
-                  {active && !reducedMotion && (
-                    <motion.span
-                      layoutId={`chapter-tab-${chapter.id}`}
-                      transition={{ type: 'spring', stiffness: 140, damping: 20 }}
-                      className="pointer-events-none absolute inset-0 z-0"
-                      style={{ backgroundColor: theme.accent }}
-                    />
-                  )}
-                  <Icon className="relative z-10 h-4 w-4 shrink-0" strokeWidth={1.75} />
-                  <span className="relative z-10">{item.label}</span>
-                </TabsTrigger>
-              );
-            })}
-          </TabsList>
-        </div>
-
-        {/* Panel 1: Notes & Animated Activities */}
-        <TabsContent value="learn" className="border border-[#E5E3DC] bg-[var(--ch-surface)] p-4 sm:p-6">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E3DC] pb-4">
-            <div className="flex flex-wrap gap-2">
-              <Button
-                variant={learnView === 'slides' ? 'default' : 'outline'}
-                size="sm"
-                onClick={() => setLearnView('slides')}
-              >
-                <BookOpen className="h-3.5 w-3.5" strokeWidth={1.5} />
-                <span>Board Notes &amp; Equations</span>
-              </Button>
-              <Button
-                variant={learnView === 'activities' ? 'default' : 'outline'}
-                size="sm"
-                onClick={() => setLearnView('activities')}
-              >
-                <PlayCircle className="h-3.5 w-3.5" strokeWidth={1.5} />
-                <span>Activities &amp; Video Walkthrough</span>
-              </Button>
+          <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+            {/* Sequential Field Journal Notes */}
+            <div
+              className={`min-w-0 ${
+                mobilePane === 'experiments' ? 'hidden lg:block' : 'block'
+              } ${experimentsExpanded ? 'lg:hidden' : 'lg:col-span-7'}`}
+            >
+              {activeExtracted ? (
+                <InteractiveNotesPane
+                  chapter={chapter}
+                  notes={activeExtracted.notes}
+                  accent={theme.accent}
+                  progress={progress}
+                  onMarkNoteRead={onMarkSlideRead}
+                  onJumpToExperiments={handleJumpToExperiments}
+                />
+              ) : notesError ? (
+                <div role="alert" className="journal-card border-[#DC2626] p-6 text-xs font-semibold text-[#DC2626]">
+                  {notesError}
+                </div>
+              ) : (
+                <div className="journal-card p-6 text-xs text-[var(--journal-muted)]">
+                  Opening Chapter {chapter.id} field notes…
+                </div>
+              )}
             </div>
 
-            <span className="text-xs text-[#575651]">
-              {chapter.equations.length} Key Equations • {chapter.slides.length} Concept Frames
-            </span>
+            {/* Experiments & Activities right beside Notes */}
+            <div
+              ref={expRef}
+              className={`min-w-0 max-w-full lg:sticky lg:top-[calc(var(--nav-h,72px)+12px)] ${
+                mobilePane === 'notes' ? 'hidden lg:block' : 'block'
+              } ${experimentsExpanded ? 'lg:col-span-12' : 'lg:col-span-5'}`}
+            >
+              <ExperimentsDesk
+                chapter={chapter}
+                pdfExperiments={activeExtracted?.pdfExperiments ?? []}
+                accent={theme.accent}
+                expanded={experimentsExpanded}
+                onToggleExpand={() => setExperimentsExpanded((p) => !p)}
+              />
+            </div>
           </div>
-
-          <AnimatePresence mode="wait">
-            {learnView === 'slides' ? (
-              <motion.div
-                key={`slides-${chapter.id}`}
-                initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-col gap-6"
-              >
-                <SlideDeck
-                  key={chapter.id}
-                  chapter={chapter}
-                  accent={theme.accent}
-                  progress={progress}
-                  onMarkSlideRead={onMarkSlideRead}
-                  onAwardCheckpointXp={(id, xp) => {
-                    onAwardCheckpointXp(id, xp);
-                    onLogAttempt?.({
-                      chapterId: chapter.id,
-                      moduleType: 'notes',
-                      activityKey: id,
-                      score: xp,
-                      maxScore: xp,
-                      attemptsCount: 1,
-                      isCorrect: true,
-                    });
-                  }}
-                />
-                <DiagramAtlas key={`diag-${chapter.id}`} chapterId={chapter.id} accent={theme.accent} />
-              </motion.div>
-            ) : (
-              <motion.div
-                key={`activities-${chapter.id}`}
-                initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <VideoLessonPlayer
-                  key={chapter.id}
-                  chapterId={chapter.id}
-                  lesson={chapter.videoLesson}
-                  activities={chapter.activities}
-                  accent={theme.accent}
-                  progress={progress}
-                  onAwardCheckpointXp={(id, xp) => {
-                    onAwardCheckpointXp(id, xp);
-                    onLogAttempt?.({
-                      chapterId: chapter.id,
-                      moduleType: 'activity',
-                      activityKey: id,
-                      score: xp,
-                      maxScore: xp,
-                      attemptsCount: 1,
-                      isCorrect: true,
-                    });
-                  }}
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
         </TabsContent>
 
-        {/* Panel 2: Interactive Lab */}
-        <TabsContent value="lab" className="border border-[#E5E3DC] bg-[var(--ch-surface)] p-4 sm:p-6">
+        {/* Pillar 3: 1-Minute Competitive MCQ Sprint */}
+        <TabsContent value="mcq">
+          <CompetitiveMcqSprint
+            chapterId={chapter.id}
+            accent={theme.accent}
+            onAwardXp={(chId, score) => onAwardChapterXp(chId, score, true)}
+            onLogQuiz={(chId, score, maxScore, isCorrect) =>
+              onLogAttempt?.({
+                chapterId: chId,
+                moduleType: 'quiz',
+                activityKey: `mcq-sprint-ch${chId}`,
+                score,
+                maxScore,
+                attemptsCount: 1,
+                isCorrect,
+              })
+            }
+          />
+        </TabsContent>
+
+        {/* Pillar 4: Questions-Only PYQs (1M-5M) + Hidden Optional Hint */}
+        <TabsContent value="pyqs" className="flex flex-col gap-5">
+          <PyqQuestionBank chapterId={chapter.id} accent={theme.accent} />
+          {chapter.boardTraps && chapter.boardTraps.length > 0 && (
+            <div className="no-print">
+              <BoardTrapsCarousel traps={chapter.boardTraps} accent={theme.accent} />
+            </div>
+          )}
+        </TabsContent>
+
+        {/* Preserved Existing Interactive Lab */}
+        <TabsContent value="lab" className="legacy-journal-scope journal-card p-4 sm:p-6">
           <LabStage
             chapter={chapter}
             accent={theme.accent}
@@ -286,35 +322,8 @@ export function PortalHost({
           />
         </TabsContent>
 
-        {/* Panel 3: Interactive Board PYQs & Formula Reference */}
-        <TabsContent value="pyqs" className="border border-[#E5E3DC] bg-[var(--ch-surface)] p-4 sm:p-6">
-          <div className="flex flex-col gap-5">
-            {chapter.boardTraps && chapter.boardTraps.length > 0 && (
-              <BoardTrapsCarousel traps={chapter.boardTraps} accent={theme.accent} />
-            )}
-            <PyqPracticeBoard
-              chapter={chapter}
-              accent={theme.accent}
-              onAttempt={(pyqId, score, isCorrect, attemptsCount) => {
-                if (score > 0) {
-                  onAwardCheckpointXp(`pyq:${pyqId}`, score);
-                }
-                onLogAttempt?.({
-                  chapterId: chapter.id,
-                  moduleType: 'pyq',
-                  activityKey: pyqId,
-                  score,
-                  maxScore: 45,
-                  attemptsCount,
-                  isCorrect,
-                });
-              }}
-            />
-          </div>
-        </TabsContent>
-
-        {/* Panel 4: Games & Competitive Quiz */}
-        <TabsContent value="games" className="border border-[#E5E3DC] bg-[var(--ch-surface)] p-4 sm:p-6">
+        {/* Preserved Existing Games */}
+        <TabsContent value="games" className="legacy-journal-scope journal-card p-4 sm:p-6">
           <GameStage
             chapter={chapter}
             accent={theme.accent}
@@ -333,6 +342,14 @@ export function PortalHost({
           />
         </TabsContent>
       </Tabs>
+
+      {/* Relocated from homepage: Chapter Clarity Star Rating & Sakuga XP Feedback */}
+      <ChapterFeedbackBar
+        chapterId={chapter.id}
+        accent={theme.accent}
+        currentBestScore={earnedScore}
+        onBonusXp={(xp) => onAwardChapterXp(chapter.id, Math.max(earnedScore, xp), false)}
+      />
     </section>
   );
 }

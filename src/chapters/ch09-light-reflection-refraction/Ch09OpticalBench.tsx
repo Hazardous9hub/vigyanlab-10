@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
-import { CheckCircle2, Flame, RotateCcw, Sparkles } from 'lucide-react';
+import { DoodleIcon } from '@oreo-design/doodle-icons';
+import { CheckCircle2, Flame, RotateCcw } from 'lucide-react';
 import { KatexFormula } from '../../components/KatexFormula';
 
 interface Ch09OpticalBenchProps {
@@ -605,7 +606,7 @@ export default function Ch09OpticalBench({ onComplete }: Ch09OpticalBenchProps) 
       <div className="border border-[#E5E3DC] bg-[#FAF9F6] p-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-semibold text-[#141413]">
-            <Sparkles className="h-4 w-4 text-[#D9381E]" />
+            <DoodleIcon name="eye" size={16} strokeWidth={3.2} className="text-[#D9381E]" />
             <span>Mirrors &amp; Lenses Discovery Checklist ({completedCount}/4)</span>
           </div>
           <span className="font-mono text-xs text-[#047857]">+{completedCount * 30} XP Earned</span>

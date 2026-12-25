@@ -121,7 +121,7 @@ export const chapter: ChapterMeta = {
       id: 'ch07-act-budding',
       ncertRef: 'NCERT Activities 7.1 & 7.2',
       title: 'Budding in Sugar-Fed Yeast vs. Spore Growth in Rhizopus Bread Mould',
-      sceneKey: 'stomata',
+      sceneKey: 'reproduction',
       beforeLabel: 'Dormant Sugar Solution + Dry Bread Slice',
       beforeHex: '#FEF3C7',
       afterLabel: 'Outgrowth Yeast Buds & Hyphae Black Sporangia Spores',

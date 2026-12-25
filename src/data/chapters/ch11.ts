@@ -132,7 +132,7 @@ export const chapter: ChapterMeta = {
       id: 'ch11-act-ohm',
       ncertRef: 'NCERT Activity 11.1',
       title: 'Verifying Ohm’s Constant $V / I$ Ratio With Nichrome Wire',
-      sceneKey: 'optics',
+      sceneKey: 'ohmCircuit',
       beforeLabel: '1 Cell Applied ($V = 1.5\\text{ V}$)',
       beforeHex: '#FEF3C7',
       afterLabel: 'Linear $V$ vs. $I$ Slope Equals Resistance $R$',

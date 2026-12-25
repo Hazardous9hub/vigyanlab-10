@@ -127,7 +127,7 @@ export const chapter: ChapterMeta = {
       id: 'ch10-act-prism',
       ncertRef: 'NCERT Activity 10.2',
       title: 'Triangular Glass Prism Dispersion & Recombination',
-      sceneKey: 'optics',
+      sceneKey: 'prismDispersion',
       beforeLabel: 'Narrow White Light Beam Entering Prism',
       beforeHex: '#FFFFFF',
       afterLabel: 'VIBGYOR Spectrum (Red Top, Violet Bottom)',

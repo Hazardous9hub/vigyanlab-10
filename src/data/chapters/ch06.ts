@@ -126,7 +126,7 @@ export const chapter: ChapterMeta = {
       id: 'ch06-act-phototropism',
       ncertRef: 'NCERT Activity 6.2',
       title: 'Conical Flask Seedling Bending Toward Unilateral Sunlight',
-      sceneKey: 'stomata',
+      sceneKey: 'phototropism',
       beforeLabel: 'Upright Germinating Shoot Inside Dark Box',
       beforeHex: '#4ADE80',
       afterLabel: 'Shoot Curved Toward Open Window Light; Roots Away',

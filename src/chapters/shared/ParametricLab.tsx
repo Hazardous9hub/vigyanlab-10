@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { CheckCircle2, Flame, RotateCcw, Sparkles, Zap } from 'lucide-react';
+import { DoodleIcon } from '@oreo-design/doodle-icons';
+import { CheckCircle2, Flame, RotateCcw, Zap } from 'lucide-react';
 import { KatexFormula, RichTextWithMath } from '../../components/KatexFormula';
 
 interface ParametricLabProps {
@@ -612,7 +613,7 @@ export default function ParametricLab({ chapterId, onComplete }: ParametricLabPr
     <div key={`${chapterId}-${nonce}`} className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E3DC] pb-2">
         <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#141413]">
-          <Sparkles className="h-3.5 w-3.5 text-[#1D4ED8]" />
+          <DoodleIcon name="bulb" size={15} strokeWidth={3.2} className="text-[#1D4ED8]" />
           <span>Interactive Concept Simulation — Chapter {chapterId}</span>
         </span>
         <button

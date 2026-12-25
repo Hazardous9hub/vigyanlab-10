@@ -137,7 +137,7 @@ export const chapter: ChapterMeta = {
       id: 'ch12-act-force',
       ncertRef: 'NCERT Activity 12.7',
       title: 'Kicking Rod Experiment — Magnetic Force on Current Conductor',
-      sceneKey: 'optics',
+      sceneKey: 'kickingRod',
       beforeLabel: 'Aluminium Rod Resting Inside Horseshoe Magnet',
       beforeHex: '#CBD5E1',
       afterLabel: 'Rod Displaces Forcefully Perpendicular to Field & Current',

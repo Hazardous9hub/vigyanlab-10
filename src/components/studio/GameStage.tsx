@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { DoodleIcon } from '@oreo-design/doodle-icons';
 import {
   ArrowDown,
   ArrowUp,
@@ -13,7 +14,6 @@ import {
   Minimize2,
   Puzzle,
   RotateCcw,
-  Sparkles,
   SpellCheck2,
   Tags,
   Timer,
@@ -668,19 +668,19 @@ function CrosswordGame({
         </span>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        {/* Interactive 2D Grid */}
-        <div className="flex flex-col items-start gap-3 overflow-x-auto border border-[#E5E3DC] bg-white p-4 lg:col-span-6">
+      <div className="flex flex-col gap-5">
+        {/* Interactive Full-Width 2D Grid — ALL columns fit simultaneously, zero horizontal scroll */}
+        <div className="flex min-w-0 flex-col items-center gap-3 rounded-2xl border-2 border-[var(--journal-border)] bg-[var(--journal-surface)] p-3 sm:p-5">
           <div
-            className="grid gap-1"
-            style={{ gridTemplateColumns: `repeat(${gridModel.cols}, minmax(28px, 34px))` }}
+            className="grid w-full max-w-[1040px] gap-[2px] sm:gap-[3px]"
+            style={{ gridTemplateColumns: `repeat(${gridModel.cols}, minmax(0, 1fr))` }}
           >
             {Array.from({ length: gridModel.rows }).map((_, r) =>
               Array.from({ length: gridModel.cols }).map((__, c) => {
                 const key = `${r}-${c}`;
                 const cell = gridModel.cells.get(key);
                 if (!cell) {
-                  return <div key={key} className="h-8 w-8 bg-[#141413]/10 sm:h-9 sm:w-9" />;
+                  return <div key={key} className="aspect-square w-full rounded-[2px] bg-[var(--journal-ink)]/10" />;
                 }
 
                 const val = entries[key] ?? '';
@@ -689,9 +689,9 @@ function CrosswordGame({
                 const isWrong = checked && val !== '' && val !== cell.expected;
 
                 return (
-                  <div key={key} className="relative h-8 w-8 sm:h-9 sm:w-9">
+                  <div key={key} className="relative aspect-square w-full min-w-0">
                     {cell.number !== undefined && (
-                      <span className="pointer-events-none absolute top-0.5 left-1 z-10 font-mono text-[8px] font-bold text-[#575651]">
+                      <span className="pointer-events-none absolute top-[1px] left-[2px] z-10 font-mono text-[clamp(6px,0.65vw,9px)] font-bold leading-none text-[var(--journal-muted)]">
                         {cell.number}
                       </span>
                     )}
@@ -714,14 +714,14 @@ function CrosswordGame({
                       onChange={(e) => handleCellChange(r, c, e.target.value)}
                       onKeyDown={(e) => handleKeyDown(r, c, e)}
                       style={isSelected ? { borderColor: accent } : undefined}
-                      className={`h-full w-full border text-center font-mono text-xs font-bold uppercase focus:outline-none ${
+                      className={`h-full w-full min-w-0 rounded-[2px] border p-0 text-center font-mono text-[clamp(9px,1.05vw,14px)] font-bold uppercase focus:outline-none ${
                         isRight
                           ? 'border-[#047857] bg-[#ECFDF5] text-[#047857]'
                           : isWrong
                             ? 'border-[#D9381E] bg-[#FEF2F2] text-[#D9381E]'
                             : isSelected
-                              ? 'border-2 bg-[#FAF9F6] text-[#141413]'
-                              : 'border-[#141413] bg-white text-[#141413]'
+                              ? 'border-2 bg-[var(--journal-wash)] text-[var(--journal-ink)]'
+                              : 'border-[var(--journal-ink)] bg-[var(--journal-surface)] text-[var(--journal-ink)]'
                       }`}
                     />
                   </div>
@@ -730,20 +730,20 @@ function CrosswordGame({
             )}
           </div>
 
-          <div className="flex flex-wrap gap-2 pt-1">
+          <div className="flex flex-wrap justify-center gap-2 pt-1">
             <button
               type="button"
               onClick={checkAll}
-              className="border border-[#141413] bg-[#141413] px-3 py-1.5 text-xs font-medium text-white"
+              className="rounded-full border-2 border-[var(--journal-ink)] bg-[var(--journal-ink)] px-4 py-1.5 text-xs font-bold text-[var(--journal-paper)]"
             >
               Check Crossword
             </button>
             <button
               type="button"
               onClick={revealHintLetter}
-              className="inline-flex items-center gap-1 border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-1.5 text-xs font-medium text-[#141413] hover:border-[#141413]"
+              className="inline-flex items-center gap-1.5 rounded-full border-2 border-[var(--journal-border)] bg-[var(--journal-wash)] px-3.5 py-1.5 text-xs font-bold text-[var(--journal-ink)] hover:border-[var(--journal-ink)]"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#B45309]" />
+              <DoodleIcon name="bulb" size={14} strokeWidth={3.2} className="text-[#B45309]" />
               <span>Hint (1 Letter)</span>
             </button>
             <button
@@ -753,15 +753,15 @@ function CrosswordGame({
                 setChecked(false);
                 setSolved(false);
               }}
-              className="border border-[#E5E3DC] bg-white px-2.5 py-1.5 text-xs text-[#575651] hover:border-[#141413]"
+              className="rounded-full border-2 border-[var(--journal-border)] bg-[var(--journal-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--journal-muted)] hover:border-[var(--journal-ink)]"
             >
               Clear
             </button>
           </div>
         </div>
 
-        {/* Across & Down Clues */}
-        <div className="grid grid-cols-1 gap-4 border border-[#E5E3DC] bg-white p-4 sm:grid-cols-2 lg:col-span-6">
+        {/* Across & Down Clues (clean 2-column layout beneath full-width grid) */}
+        <div className="grid grid-cols-1 gap-4 rounded-2xl border-2 border-[var(--journal-border)] bg-[var(--journal-surface)] p-4 md:grid-cols-2">
           {(['across', 'down'] as const).map((dir) => (
             <div key={dir}>
               <div className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-wider" style={{ color: accent }}>

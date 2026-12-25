@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Award, CheckCircle2, HelpCircle, ListOrdered, RotateCcw } from 'lucide-react';
+import { DoodleIcon } from '@oreo-design/doodle-icons';
+import { CheckCircle2, HelpCircle, ListOrdered, RotateCcw } from 'lucide-react';
 import type { BoardPyqItem, ChapterMeta } from '../../types/vigyan';
 import { KatexFormula, RichTextWithMath } from '../KatexFormula';
 
@@ -78,7 +79,7 @@ export function PyqPracticeBoard({ chapter, accent, onAttempt }: PyqPracticeBoar
 
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1 border border-[#047857]/40 bg-[#ECFDF5] px-2.5 py-1 font-mono text-xs text-[#047857]">
-            <Award className="h-3.5 w-3.5" />
+            <DoodleIcon name="clipboard-check" size={15} strokeWidth={3.2} />
             <span>Mastered: {masteredCount}/{pyqs.length}</span>
           </span>
 

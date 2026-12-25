@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { animate, createScope } from 'animejs';
-import { CheckCircle2, Eye, FlaskConical, HelpCircle, RotateCcw, Sparkles } from 'lucide-react';
+import { DoodleIcon } from '@oreo-design/doodle-icons';
+import { CheckCircle2, Eye, FlaskConical, HelpCircle, RotateCcw } from 'lucide-react';
 import { KatexFormula } from '../../components/KatexFormula';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
@@ -725,7 +726,7 @@ export default function Ch04CarbonBuilder({ onComplete }: Ch04CarbonBuilderProps
             <div className="border border-[#E5E3DC] bg-[#FAF9F6] p-4">
               <div className="flex items-center justify-between gap-2 pb-2">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-[#141413]">
-                  <Sparkles className="h-4 w-4 text-[#4338CA]" />
+                  <DoodleIcon name="flask" size={16} strokeWidth={3.2} className="text-[#4338CA]" />
                   <span>Structure Build Challenges ({solvedCount} tasks solved)</span>
                 </div>
                 <span className="font-mono text-xs text-[#047857]">+20 XP each</span>

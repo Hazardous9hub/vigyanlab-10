@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, createScope, spring } from 'animejs';
-import { CheckCircle2, Dna, RefreshCw, Sparkles } from 'lucide-react';
+import { DoodleIcon } from '@oreo-design/doodle-icons';
+import { CheckCircle2, Dna, RefreshCw } from 'lucide-react';
 import { KatexFormula } from '../../components/KatexFormula';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
@@ -359,7 +360,7 @@ export default function Ch08MendelPunnettLab({ onComplete }: Ch08MendelPunnettLa
 
           {cellFeedback && (
             <div className="flex items-start gap-2 border border-[#E5E3DC] bg-white px-3 py-2 text-[11px] text-[#575651]">
-              <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#047857]" />
+              <DoodleIcon name="leaf" size={15} strokeWidth={3.2} className="mt-0.5 shrink-0 text-[#047857]" />
               <span>{cellFeedback}</span>
             </div>
           )}
