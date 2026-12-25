@@ -63,7 +63,7 @@ const JOURNEY_LAYERS = [
   },
   {
     step: '03 • MCQ Sprint & PYQs',
-    title: '1-Minute Competitive Sprints & 337 Mark-Wise Board PYQs',
+    title: '1-Minute Competitive Sprints & 335 Mark-Wise Board PYQs',
     body: 'Race the 60-second timer across real CBSE Board Sets (31/1–31/6) and Sample Question Papers (2023–27), then practice 1M–5M questions privately with hidden optional hints, rough-work pads, and printable exam sheets.',
     accent: '#D9381E',
     marker: 'marker-amber',
@@ -72,7 +72,7 @@ const JOURNEY_LAYERS = [
     illustrationAlt: 'Science mentor reviewing laboratory notes and equations',
     highlights: [
       '137 deduplicated Board & SQP MCQs + Graded NCERT Sprint mode',
-      '337 PYQs grouped by 1M, 2M, 3M, 4M Case-Based & 5M (questions + hints)',
+      '335 PYQs grouped by 1M, 2M, 3M, 4M Case-Based & 5M (questions + hints)',
       'Crosswords, matching games & Teacher Assessment Portal',
     ],
   },
@@ -275,7 +275,7 @@ export function LandingHero({
             </MaskHeadline>
 
             <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[var(--journal-muted)]">
-              Clean chapter-wise PDF notes with doodles and bold reactions, side-by-side experiments and labelled Biology diagrams, a 1-minute competitive MCQ sprint, and 337 mark-wise board PYQs with hidden hints.
+              Clean chapter-wise PDF notes with doodles and bold reactions, side-by-side experiments and labelled Biology diagrams, a 1-minute competitive MCQ sprint, and 335 mark-wise board PYQs with hidden hints.
             </p>
 
             {/* Quick Doodle Subject Chips */}
@@ -374,7 +374,7 @@ export function LandingHero({
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t-2 border-dashed border-[var(--journal-border)] pt-2.5 text-[11px] font-semibold text-[var(--journal-muted)]">
               <span className="inline-flex items-center gap-1">
                 <DoodleIcon name="check" size={14} strokeWidth={3.5} className="text-[#047857]" />
-                137 MCQs • 337 PYQs
+                137 MCQs • 335 PYQs
               </span>
               <span className="font-mono font-bold text-[var(--journal-ink)]">Light + Dark Ready</span>
             </div>
@@ -398,8 +398,8 @@ export function LandingHero({
             <div
               key={layer.step}
               data-journey-card
-              style={{ top: `${82 + index * 12}px` }}
-              className="md:sticky"
+              style={{ top: `${72 + index * 10}px`, zIndex: 10 + index }}
+              className="sticky will-change-transform"
             >
               <div className="journal-card grid grid-cols-1 items-center gap-5 p-5 sm:p-7 lg:grid-cols-12">
                 <div className="min-w-0 lg:col-span-5">
@@ -547,7 +547,7 @@ export function LandingHero({
                 </div>
                 <h3 className="text-lg font-extrabold">Ready to test yourself under exam time?</h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#E5E3DC]">
-                  Launch the 1-minute Competitive MCQ Sprint or solve 337 real CBSE board questions grouped from 1 to 5 marks.
+                  Launch the 1-minute Competitive MCQ Sprint or solve 335 real CBSE board questions grouped from 1 to 5 marks.
                 </p>
               </div>
               <div className="mt-5 flex flex-col gap-2">

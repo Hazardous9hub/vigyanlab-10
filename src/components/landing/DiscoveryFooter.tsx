@@ -32,7 +32,7 @@ const SCIENCE_ORBS: ReadonlyArray<{ label: string; color: string; r: number; cha
   { label: 'Chem', color: '#1D4ED8', r: 24, chapterId: 1 },
   { label: 'pH', color: '#7C3AED', r: 20, chapterId: 2 },
   { label: 'Metal', color: '#0369A1', r: 22, chapterId: 3 },
-  { label: 'C₄', color: '#4338CA', r: 19, chapterId: 4 },
+  { label: 'Carbon', color: '#4338CA', r: 19, chapterId: 4 },
   { label: 'Bio', color: '#047857', r: 25, chapterId: 5 },
   { label: 'Brain', color: '#0F766E', r: 21, chapterId: 6 },
   { label: 'Flora', color: '#BE123C', r: 20, chapterId: 7 },
@@ -347,7 +347,7 @@ export function DiscoveryFooter({
               <DoodleIcon name="file-text" size={24} strokeWidth={3.2} boilId={boilRef} className="text-white" />
             </span>
             <div>
-              <div className="text-sm font-extrabold">337 Board PYQs</div>
+              <div className="text-sm font-extrabold">335 Board PYQs</div>
               <div className="text-xs text-white/85">1M–5M questions + hints</div>
             </div>
           </button>

@@ -21,6 +21,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
+import { formatChemicalText } from '../../lib/formatChemicalMath';
 import { soundFX } from '../../lib/sound';
 import type { CategorySortData, ChapterMeta, PlaygroundXpMessage } from '../../types/vigyan';
 import { RichTextWithMath } from '../KatexFormula';
@@ -781,7 +782,7 @@ function CrosswordGame({
                       className="border border-[#E5E3DC] bg-[#FAF9F6] px-2.5 py-2 text-left text-xs leading-snug text-[#141413] hover:border-[#141413]"
                     >
                       <strong className="font-mono">{cl.number}. </strong>
-                      {cl.clue} <span className="font-mono text-[10px] text-[#575651]">({cl.answer.length})</span>
+                      <RichTextWithMath text={formatChemicalText(cl.clue)} /> <span className="font-mono text-[10px] text-[#575651]">({cl.answer.length})</span>
                     </button>
                   ))}
               </div>
@@ -998,7 +999,7 @@ function SciWordleGame({
             SciWordle ({target.length}-Letter NCERT Term • Word {(wordIdx % words.length) + 1}/{words.length})
           </h4>
           <p className="text-xs text-[#575651]">
-            <strong style={{ color: accent }}>Clue:</strong> {active.hint}
+            <strong style={{ color: accent }}>Clue:</strong> <RichTextWithMath text={formatChemicalText(active.hint)} />
           </p>
         </div>
         {words.length > 1 && (
@@ -1149,7 +1150,7 @@ function CategorySortGame({
                     : 'border-[#E5E3DC] bg-white text-[#141413]'
               }`}
             >
-              {it.label}
+              <RichTextWithMath text={formatChemicalText(it.label)} />
             </button>
           );
         })}
@@ -1189,7 +1190,7 @@ function CategorySortGame({
                           : 'border-[#E5E3DC] bg-[#FAF9F6] text-[#141413]'
                       }`}
                     >
-                      {bi.label}
+                      <RichTextWithMath text={formatChemicalText(bi.label)} />
                     </span>
                   );
                 })}

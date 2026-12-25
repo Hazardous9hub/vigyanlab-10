@@ -272,6 +272,20 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Dynamic, crisp KaTeX sizing inside quizzes, notes, experiments, and mobile viewports */
+.katex {
+  font-size: 1.03em;
+  line-height: 1.45;
+  text-rendering: auto;
+}
+.katex-display {
+  margin: 0.35em 0 !important;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.15rem 0;
+}
+
 /* Fix SVG scale/rotate origin so animated dots & pulses stay centered on coordinates */
 svg .current-dot,
 svg .anim-pulse,

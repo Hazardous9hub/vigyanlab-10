@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { DoodleIcon } from '@oreo-design/doodle-icons';
+import { formatChemicalText } from '@/lib/formatChemicalMath';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { RichTextWithMath } from '../KatexFormula';
 
 interface BioHotspot {
   id: string;
@@ -34,7 +36,7 @@ const BIO_DIAGRAMS_BY_CHAPTER: Record<number, BioDiagramDef[]> = {
         { id: 'rv', label: 'Right Ventricle', x: 118, y: 146, role: 'Pumps deoxygenated blood to lungs via Pulmonary Artery.', examNote: 'Thinner wall than left ventricle.' },
         { id: 'la', label: 'Left Atrium', x: 242, y: 78, role: 'Receives oxygen-rich blood from lungs via Pulmonary Vein.', examNote: 'Only vein carrying oxygenated blood.' },
         { id: 'lv', label: 'Left Ventricle', x: 242, y: 146, role: 'Pumps oxygenated blood to whole body via Aorta.', examNote: 'Thickest muscular wall to push blood far.' },
-        { id: 'sep', label: 'Septum', x: 180, y: 120, role: 'Dividing wall separating left and right chambers.', examNote: 'Blocks mixing of O₂-rich and CO₂-rich blood.' },
+        { id: 'sep', label: 'Septum', x: 180, y: 120, role: 'Dividing wall separating left and right chambers.', examNote: 'Blocks mixing of O2-rich and CO2-rich blood.' },
       ],
     },
     {
@@ -54,12 +56,12 @@ const BIO_DIAGRAMS_BY_CHAPTER: Record<number, BioDiagramDef[]> = {
       id: 'stomata',
       title: 'Leaf Stomata & Guard Cells',
       ref: 'NCERT Fig. 5.3',
-      summary: 'Tiny epidermal pores controlled by bean-shaped guard cells for CO₂/O₂ exchange and transpiration.',
+      summary: 'Tiny epidermal pores controlled by bean-shaped guard cells for CO2/O2 exchange and transpiration.',
       result: 'Water enters guard cells → swell/curve outward → stomatal pore opens for photosynthesis.',
       hotspots: [
         { id: 'gc1', label: 'Guard Cell', x: 122, y: 105, role: 'Contains chloroplasts; regulates pore opening.', examNote: 'Turgid = open; flaccid = closed.' },
-        { id: 'pore', label: 'Stomatal Pore', x: 180, y: 105, role: 'Opening for CO₂ uptake, O₂ release & water vapour.', examNote: 'Closes in dry heat to prevent wilting.' },
-        { id: 'ch', label: 'Chloroplast', x: 238, y: 92, role: 'Green organelle trapping sunlight energy.', examNote: '6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O.' },
+        { id: 'pore', label: 'Stomatal Pore', x: 180, y: 105, role: 'Opening for CO2 uptake, O2 release & water vapour.', examNote: 'Closes in dry heat to prevent wilting.' },
+        { id: 'ch', label: 'Chloroplast', x: 238, y: 92, role: 'Green organelle trapping sunlight energy.', examNote: '6CO2 + 12H2O → C6H12O6 + 6O2 + 6H2O.' },
       ],
     },
   ],
@@ -302,8 +304,12 @@ export function BioDiagramInspector({ chapterId, accent }: BioDiagramInspectorPr
         className="mt-2.5 rounded-xl border border-[var(--journal-border)] bg-[var(--journal-wash)] p-3 text-xs"
       >
         <div className="font-bold text-[var(--journal-ink)]">{activeSpot.label}</div>
-        <p className="mt-0.5 leading-relaxed text-[var(--journal-ink)]">{activeSpot.role}</p>
-        <p className="mt-1 font-medium text-[var(--journal-muted)]">Exam note: {activeSpot.examNote}</p>
+        <p className="mt-0.5 leading-relaxed text-[var(--journal-ink)]">
+          <RichTextWithMath text={formatChemicalText(activeSpot.role)} />
+        </p>
+        <p className="mt-1 font-medium text-[var(--journal-muted)]">
+          Exam note: <RichTextWithMath text={formatChemicalText(activeSpot.examNote)} />
+        </p>
       </motion.div>
 
       <div className="mt-2.5 flex items-start gap-1.5 rounded-xl bg-[var(--marker-green)] px-3 py-2 text-xs text-[var(--journal-ink)]">
