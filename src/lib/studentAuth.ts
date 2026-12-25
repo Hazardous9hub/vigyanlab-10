@@ -45,6 +45,20 @@ export function normalizeEmail(raw: string): string | null {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed) ? trimmed : null;
 }
 
+/** Mask a 10-digit phone number for safe display on shared devices (e.g. 98******10). */
+export function maskPhone(raw: string): string {
+  const digits = raw.replace(/\D/g, '');
+  if (digits.length < 4) return '••••';
+  return `${digits.slice(0, 2)}${'*'.repeat(Math.max(2, digits.length - 4))}${digits.slice(-2)}`;
+}
+
+/** Mask an email address for safe display on shared devices (e.g. a***@gmail.com). */
+export function maskEmail(raw: string): string {
+  const at = raw.indexOf('@');
+  if (at <= 0) return '•••';
+  return `${raw.slice(0, 1)}***${raw.slice(at)}`;
+}
+
 function sanitizeNumberArray(value: unknown): number[] {
   if (!Array.isArray(value)) return [];
   return Array.from(

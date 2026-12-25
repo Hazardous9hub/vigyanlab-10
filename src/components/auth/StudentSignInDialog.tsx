@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import type { SignInResult } from '@/hooks/useStudentSession';
-import { formatStudentCode } from '@/lib/studentAuth';
+import { formatStudentCode, maskEmail, maskPhone } from '@/lib/studentAuth';
 import type { StudentProfile, VigyanProgress } from '@/types/vigyan';
 
 interface StudentSignInDialogProps {
@@ -23,6 +23,7 @@ interface StudentSignInDialogProps {
   onSignOut?: () => void;
   onMergeProgress: (remote: VigyanProgress) => void;
   onReplaceProgress?: (remote: VigyanProgress) => void;
+  onOpenPrivacy?: () => void;
   onComplete: () => void;
 }
 
@@ -36,21 +37,30 @@ export function StudentSignInDialog({
   onSignOut,
   onMergeProgress,
   onReplaceProgress,
+  onOpenPrivacy,
   onComplete,
 }: StudentSignInDialogProps) {
-  const [name, setName] = useState(student && !student.isGuest ? student.name : '');
-  const [phone, setPhone] = useState(student && !student.isGuest ? student.phone : '');
-  const [email, setEmail] = useState(student && !student.isGuest ? student.email : '');
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [consentAccepted, setConsentAccepted] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState(false);
 
   const nameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
+  const consentRef = useRef<HTMLInputElement>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+
+    if (!consentAccepted) {
+      setError('Please confirm permission and agree to the Privacy Policy, or choose Preview as Guest.');
+      consentRef.current?.focus();
+      return;
+    }
 
     const res = await onSignIn(name, phone, email);
     if (!res.ok) {
@@ -87,9 +97,10 @@ export function StudentSignInDialog({
       onOpenChange={(nextOpen) => {
         if (nextOpen) {
           setError(null);
-          setName(student && !student.isGuest ? student.name : '');
-          setPhone(student && !student.isGuest ? student.phone : '');
-          setEmail(student && !student.isGuest ? student.email : '');
+          setConsentAccepted(false);
+          setName('');
+          setPhone('');
+          setEmail('');
         }
         onOpenChange(nextOpen);
       }}
@@ -124,7 +135,7 @@ export function StudentSignInDialog({
               </div>
               {!student.isGuest && (
                 <div className="font-mono text-[11px] text-[var(--journal-muted)]">
-                  {student.phone} • {student.email}
+                  {maskPhone(student.phone)} • {maskEmail(student.email)}
                 </div>
               )}
             </div>
@@ -199,6 +210,38 @@ export function StudentSignInDialog({
               placeholder="student@example.com…"
             />
           </div>
+
+          <label
+            htmlFor="student-privacy-consent"
+            className="flex items-start gap-2.5 rounded-xl border border-dashed border-[var(--journal-border)] bg-[var(--journal-wash)] px-3 py-2.5 text-xs leading-relaxed text-[var(--journal-muted)]"
+          >
+            <input
+              ref={consentRef}
+              id="student-privacy-consent"
+              type="checkbox"
+              checked={consentAccepted}
+              onChange={(e) => {
+                setConsentAccepted(e.target.checked);
+                if (e.target.checked) setError(null);
+              }}
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#1D4ED8]"
+            />
+            <span>
+              I am sharing these details with a parent/guardian&apos;s permission (if under 18) and
+              agree to the{' '}
+              <button
+                type="button"
+                onClick={() => {
+                  onOpenChange(false);
+                  onOpenPrivacy?.();
+                }}
+                className="font-bold text-[#1D4ED8] underline underline-offset-2"
+              >
+                Privacy Policy
+              </button>
+              . Used only to track study progress — no ads, spam, or WhatsApp messages.
+            </span>
+          </label>
 
           {error && (
             <div

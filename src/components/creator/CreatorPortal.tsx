@@ -100,8 +100,10 @@ function isActiveWithinHours(iso: string | undefined, hours: number): boolean {
 }
 
 function escapeCsvCell(val: string | number): string {
-  const s = String(val);
-  return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+  const raw = String(val);
+  // Neutralize Excel/Sheets formula injection (=, +, -, @, tab, CR) before RFC 4180 quoting.
+  const s = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  return /[",\r\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
 }
 
 function exportRosterCsv(students: EnrichedStudent[]): void {
@@ -307,6 +309,15 @@ export default function CreatorPortal({
     window.addEventListener('focus', onFocus);
 
     let realtimeSubscribed = false;
+    let realtimeDebounceId: number | null = null;
+    const scheduleRealtimeReload = () => {
+      if (realtimeDebounceId !== null) return;
+      realtimeDebounceId = window.setTimeout(() => {
+        realtimeDebounceId = null;
+        void loadRoster({ silent: true });
+      }, 3000);
+    };
+
     const pollId = window.setInterval(() => {
       if (!realtimeSubscribed) {
         void loadRoster({ silent: true });
@@ -315,15 +326,9 @@ export default function CreatorPortal({
 
     const channel = client
       .channel('creator-live-roster')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'students' }, () => {
-        void loadRoster({ silent: true });
-      })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'student_progress' }, () => {
-        void loadRoster({ silent: true });
-      })
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'activity_attempts' }, () => {
-        void loadRoster({ silent: true });
-      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'students' }, scheduleRealtimeReload)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'student_progress' }, scheduleRealtimeReload)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'activity_attempts' }, scheduleRealtimeReload)
       .subscribe((status) => {
         realtimeSubscribed = status === 'SUBSCRIBED';
         setLiveStatus(status === 'SUBSCRIBED' ? 'realtime' : 'polling');
@@ -332,6 +337,7 @@ export default function CreatorPortal({
     return () => {
       window.removeEventListener('focus', onFocus);
       window.clearInterval(pollId);
+      if (realtimeDebounceId !== null) window.clearTimeout(realtimeDebounceId);
       void client.removeChannel(channel);
     };
   }, [authEmail, loadRoster]);
@@ -666,6 +672,14 @@ export default function CreatorPortal({
               </div>
             </div>
           )}
+
+          {/* Student Privacy Notice for Teachers */}
+          <div className="rounded-2xl border border-dashed border-[var(--journal-border)] bg-[var(--journal-wash)] px-4 py-3 text-xs leading-relaxed text-[var(--journal-muted)]">
+            <strong className="text-[var(--journal-ink)]">Student Data Notice:</strong> This roster
+            and exported CSV files contain students&apos; personal contact details (including
+            minors). Use them strictly for tracking learning progress — never share or forward
+            them publicly or on group chats, and delete downloaded copies when no longer needed.
+          </div>
 
           {/* Search Bar */}
           <div className="journal-card flex items-center gap-2 px-3.5 py-2.5">

@@ -13,6 +13,7 @@ interface DiscoveryFooterProps {
   onOpenMcqSprint?: () => void;
   onOpenPyqs?: () => void;
   onOpenCreator: () => void;
+  onOpenPrivacy?: () => void;
   onQuickEnterChapter: (chapter: ChapterSummary) => void;
 }
 
@@ -58,6 +59,7 @@ export function DiscoveryFooter({
   onOpenMcqSprint,
   onOpenPyqs,
   onOpenCreator,
+  onOpenPrivacy,
   onQuickEnterChapter,
 }: DiscoveryFooterProps) {
   const reducedMotion = useReducedMotion();
@@ -398,18 +400,29 @@ export function DiscoveryFooter({
           <div className="space-y-2 text-xs">
             <div className="font-extrabold text-[var(--journal-ink)]">Educator &amp; Syllabus</div>
             <p className="text-[var(--journal-muted)] leading-relaxed">
-              Excludes Ch. 8 Evolution, Ch. 10 sunrise/sunset colour, and Ch. 12 motor/EMI per CBSE 2026–27 guidelines.
+              Independent study tool aligned to CBSE 2026–27 (excludes Ch. 8 Evolution, Ch. 10 sunrise/sunset colour, and Ch. 12 motor/EMI). Not affiliated with NCERT or CBSE.
             </p>
-            {showTeacherLink && (
-              <button
-                type="button"
-                onClick={onOpenCreator}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border-2 border-[var(--journal-ink)] bg-[var(--journal-surface)] px-3 py-1 text-xs font-bold text-[var(--journal-ink)] shadow-[2px_2px_0_var(--journal-shadow)]"
-              >
-                <DoodleIcon name="shield-check" size={16} strokeWidth={3.2} className="text-[#1D4ED8]" />
-                <span>Teacher Portal</span>
-              </button>
-            )}
+            <div className="flex flex-wrap items-center gap-2">
+              {showTeacherLink && (
+                <button
+                  type="button"
+                  onClick={onOpenCreator}
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border-2 border-[var(--journal-ink)] bg-[var(--journal-surface)] px-3 py-1 text-xs font-bold text-[var(--journal-ink)] shadow-[2px_2px_0_var(--journal-shadow)]"
+                >
+                  <DoodleIcon name="shield-check" size={16} strokeWidth={3.2} className="text-[#1D4ED8]" />
+                  <span>Teacher Portal</span>
+                </button>
+              )}
+              {onOpenPrivacy && (
+                <button
+                  type="button"
+                  onClick={onOpenPrivacy}
+                  className="inline-flex min-h-[38px] items-center rounded-full border border-[var(--journal-border)] bg-[var(--journal-surface)] px-3 py-1 text-xs font-semibold text-[var(--journal-muted)] hover:border-[var(--journal-ink)] hover:text-[var(--journal-ink)]"
+                >
+                  Privacy Policy
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>

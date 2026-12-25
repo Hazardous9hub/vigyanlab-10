@@ -65,7 +65,7 @@ export function useProgress(student?: StudentProfile | null) {
         .then(({ error }) => {
           if (error) console.error('Supabase progress sync failed:', error.message);
         });
-    }, 250);
+    }, 2500);
     return () => {
       if (syncTimerRef.current !== null) {
         window.clearTimeout(syncTimerRef.current);

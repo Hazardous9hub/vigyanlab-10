@@ -26,6 +26,7 @@ const CompetitiveMcqSprint = lazy(() =>
 const PyqQuestionBank = lazy(() =>
   import('./components/studio/PyqQuestionBank').then((m) => ({ default: m.PyqQuestionBank })),
 );
+const PrivacyPolicyPage = lazy(() => import('./components/PrivacyPolicyPage'));
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
@@ -162,6 +163,7 @@ export function App() {
           onOpenMcqSprint={() => navigateTo({ page: 'mcq-sprint' })}
           onOpenPyqs={() => navigateTo({ page: 'pyqs' })}
           onOpenCreator={() => navigateTo({ page: 'creator' })}
+          onOpenPrivacy={() => navigateTo({ page: 'privacy' })}
           onQuickEnterChapter={handleOpenChapter}
         />
       ) : (
@@ -321,6 +323,16 @@ export function App() {
                   />
                 </Suspense>
               )
+            ) : route.page === 'privacy' ? (
+              <Suspense
+                fallback={
+                  <div className="journal-card p-8 text-xs text-[var(--journal-muted)]">
+                    Loading Privacy Policy…
+                  </div>
+                }
+              >
+                <PrivacyPolicyPage onBack={() => navigateTo({ page: student ? 'atlas' : 'landing' })} />
+              </Suspense>
             ) : route.page === 'mcq-sprint' ? (
               <Suspense
                 fallback={
@@ -422,6 +434,7 @@ export function App() {
             onOpenMcqSprint={() => navigateTo({ page: 'mcq-sprint' })}
             onOpenPyqs={() => navigateTo({ page: 'pyqs' })}
             onOpenCreator={() => navigateTo({ page: 'creator' })}
+            onOpenPrivacy={() => navigateTo({ page: 'privacy' })}
             onQuickEnterChapter={handleOpenChapter}
           />
         </>
@@ -440,6 +453,7 @@ export function App() {
         }}
         onMergeProgress={mergeRemoteProgress}
         onReplaceProgress={replaceProgress}
+        onOpenPrivacy={() => navigateTo({ page: 'privacy' })}
         onComplete={handleAuthComplete}
       />
 

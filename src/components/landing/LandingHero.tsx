@@ -25,6 +25,7 @@ interface LandingHeroProps {
   onOpenMcqSprint: () => void;
   onOpenPyqs: () => void;
   onOpenCreator: () => void;
+  onOpenPrivacy?: () => void;
   onQuickEnterChapter: (chapter: ChapterSummary) => void;
 }
 
@@ -123,6 +124,7 @@ export function LandingHero({
   onOpenMcqSprint,
   onOpenPyqs,
   onOpenCreator,
+  onOpenPrivacy,
   onQuickEnterChapter,
 }: LandingHeroProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -580,6 +582,7 @@ export function LandingHero({
         onOpenMcqSprint={onOpenMcqSprint}
         onOpenPyqs={onOpenPyqs}
         onOpenCreator={onOpenCreator}
+        onOpenPrivacy={onOpenPrivacy}
         onQuickEnterChapter={onQuickEnterChapter}
       />
     </div>
