@@ -234,6 +234,12 @@ export default function CreatorPortal({
   const handleSignOut = async () => {
     if (!supabase) return;
     await supabase.auth.signOut();
+    setAuthEmail(null);
+    setRoster([]);
+    setSelectedId(null);
+    setLastSyncedTime(null);
+    setAuthError(null);
+    setTeacherPassword('');
   };
 
   // Fallback local view when Supabase env vars are not yet configured
@@ -311,7 +317,7 @@ export default function CreatorPortal({
 
         {authEmail && (
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="success">{authEmail}</Badge>
+            <Badge variant="success" className="max-w-full truncate">{authEmail}</Badge>
             {lastSyncedTime && (
               <span className="border border-[#E5E3DC] bg-[#FAF9F6] px-2.5 py-1 font-mono text-[11px] text-[#047857]">
                 Live • {lastSyncedTime}

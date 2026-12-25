@@ -112,7 +112,11 @@ export function ChapterOrbitalSelector({ progress, onEnterChapter }: ChapterOrbi
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter chapters by science unit">
+        <div
+          className="flex max-w-full flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+          role="tablist"
+          aria-label="Filter chapters by science unit"
+        >
           {SECTION_FILTERS.map((f) => {
             const active = sectionFilter === f.id;
             return (
@@ -129,7 +133,7 @@ export function ChapterOrbitalSelector({ progress, onEnterChapter }: ChapterOrbi
                       : CHAPTER_SUMMARIES.find((c) => ISLAND_BY_ID[c.unitId]?.boardSection === f.id);
                   if (first) setActiveChapterId(first.id);
                 }}
-                className={`relative border px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`relative shrink-0 border px-3 py-1.5 text-xs font-medium transition-colors ${
                   active
                     ? 'border-[#141413] bg-[#141413] text-white'
                     : 'border-[#E5E3DC] bg-[#FAF9F6] text-[#575651] hover:border-[#141413] hover:text-[#141413]'
@@ -178,7 +182,7 @@ export function ChapterOrbitalSelector({ progress, onEnterChapter }: ChapterOrbi
                 type="button"
                 onClick={() => stepChapter(-1)}
                 aria-label="Previous chapter"
-                className="inline-flex h-8 w-8 items-center justify-center border border-[#141413] bg-white text-[#141413] hover:bg-[#141413] hover:text-white"
+                className="inline-flex h-10 w-10 items-center justify-center border border-[#141413] bg-white text-[#141413] hover:bg-[#141413] hover:text-white"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -186,7 +190,7 @@ export function ChapterOrbitalSelector({ progress, onEnterChapter }: ChapterOrbi
                 type="button"
                 onClick={() => stepChapter(1)}
                 aria-label="Next chapter"
-                className="inline-flex h-8 w-8 items-center justify-center border border-[#141413] bg-white text-[#141413] hover:bg-[#141413] hover:text-white"
+                className="inline-flex h-10 w-10 items-center justify-center border border-[#141413] bg-white text-[#141413] hover:bg-[#141413] hover:text-white"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -197,6 +201,7 @@ export function ChapterOrbitalSelector({ progress, onEnterChapter }: ChapterOrbi
           <div
             ref={dialRingRef}
             onPointerDown={(e) => {
+              e.currentTarget.setPointerCapture?.(e.pointerId);
               const angle = getPointerAngle(e.clientX, e.clientY);
               dragStateRef.current = { active: true, lastAngle: angle, moved: false };
             }}
@@ -209,10 +214,11 @@ export function ChapterOrbitalSelector({ progress, onEnterChapter }: ChapterOrbi
               if (diff < -180) diff += 360;
               const threshold = Math.max(16, stepDeg * 0.65);
               if (Math.abs(diff) >= threshold) {
+                const steps = Math.trunc(diff / threshold);
                 dragStateRef.current.moved = true;
                 dragStateRef.current.lastAngle = angle;
                 // Dragging clockwise (positive angle) brings previous chapter to 12 o'clock
-                stepChapter(diff > 0 ? -1 : 1);
+                stepChapter(-steps);
               }
             }}
             onPointerUp={() => {
@@ -261,20 +267,33 @@ export function ChapterOrbitalSelector({ progress, onEnterChapter }: ChapterOrbi
                 const chAccent = ISLAND_BY_ID[ch.unitId]?.accent ?? '#1D4ED8';
 
                 return (
-                  <button
+                  <motion.button
                     key={ch.id}
                     type="button"
-                    onClick={() => setActiveChapterId(ch.id)}
+                    onClick={() => {
+                      if (dragStateRef.current.moved) {
+                        dragStateRef.current.moved = false;
+                        return;
+                      }
+                      setActiveChapterId(ch.id);
+                    }}
                     aria-label={`Select Chapter ${ch.id}: ${ch.title}`}
+                    animate={{ rotate: -dialRotation }}
+                    transition={
+                      reducedMotion
+                        ? { duration: 0.01 }
+                        : { type: 'spring', stiffness: 110, damping: 18 }
+                    }
                     style={{
                       left: `${leftPct}%`,
                       top: `${topPct}%`,
-                      transform: `translate(-50%, -50%) rotate(${-dialRotation}deg)`,
+                      x: '-50%',
+                      y: '-50%',
                       borderColor: isSelected ? '#141413' : chAccent,
                       backgroundColor: isSelected ? chAccent : '#FFFFFF',
                       color: isSelected ? '#FFFFFF' : '#141413',
                     }}
-                    className={`pointer-events-auto absolute flex h-9 w-9 flex-col items-center justify-center rounded-full border-2 font-mono text-[11px] font-bold transition-shadow sm:h-11 sm:w-11 sm:text-xs ${
+                    className={`pointer-events-auto absolute flex h-10 w-10 flex-col items-center justify-center rounded-full border-2 font-mono text-[11px] font-bold transition-shadow sm:h-11 sm:w-11 sm:text-xs ${
                       isSelected ? 'z-20 scale-115 shadow-md' : 'z-10 hover:scale-105'
                     }`}
                   >
@@ -287,15 +306,15 @@ export function ChapterOrbitalSelector({ progress, onEnterChapter }: ChapterOrbi
                         ✓
                       </span>
                     )}
-                  </button>
+                  </motion.button>
                 );
               })}
             </motion.div>
 
             {/* Center Hub Readout */}
             {activeChapter && (
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <div className="pointer-events-auto flex w-[136px] flex-col items-center text-center">
+              <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+                <div className="pointer-events-auto flex w-[118px] flex-col items-center text-center sm:w-[136px]">
                   <span
                     className="font-mono text-[10px] font-semibold uppercase tracking-widest"
                     style={{ color: activeAccent }}
@@ -309,7 +328,7 @@ export function ChapterOrbitalSelector({ progress, onEnterChapter }: ChapterOrbi
                     type="button"
                     onClick={() => onEnterChapter(activeChapter)}
                     style={{ backgroundColor: activeAccent }}
-                    className="mt-2 inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-white hover:opacity-90"
+                    className="mt-2 inline-flex min-h-[36px] items-center gap-1 px-3 py-1.5 text-[11px] font-semibold text-white hover:opacity-90"
                   >
                     <span>Open</span>
                     <ArrowRight className="h-3 w-3" />

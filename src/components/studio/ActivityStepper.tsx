@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, createScope } from 'animejs';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -95,16 +96,17 @@ export function ActivityStepper({ activities, accent }: ActivityStepperProps) {
         </div>
 
         {activities.length > 1 && (
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex max-w-full flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {activities.map((item, idx) => (
               <button
                 key={item.id}
                 type="button"
+                aria-pressed={idx === actIdx}
                 onClick={() => {
                   setActIdx(idx);
                   setStepIdx(0);
                 }}
-                className={`border px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`shrink-0 border px-2.5 py-1.5 text-xs font-medium transition-colors ${
                   idx === actIdx
                     ? 'border-[#141413] bg-[#141413] text-[#FAF9F6]'
                     : 'border-[#E5E3DC] bg-white text-[#141413] hover:border-[#141413]'
@@ -403,14 +405,23 @@ export function ActivityStepper({ activities, accent }: ActivityStepperProps) {
             </div>
 
             {/* Active Step Explanation */}
-            <div className="border border-[#E5E3DC] bg-[#FAF9F6] p-3.5 text-sm leading-relaxed text-[#141413]">
-              <div className="font-mono text-[10px] uppercase tracking-wider text-[#575651]">
-                Step {stepIdx + 1} of {activity.steps.length}
-              </div>
-              <p className="mt-1">
-                <RichTextWithMath text={activity.steps[stepIdx] ?? ''} />
-              </p>
-            </div>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`${actIdx}-${stepIdx}`}
+                initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="border border-[#E5E3DC] bg-[#FAF9F6] p-3.5 text-sm leading-relaxed text-[#141413]"
+              >
+                <div className="font-mono text-[10px] uppercase tracking-wider text-[#575651]">
+                  Step {stepIdx + 1} of {activity.steps.length}
+                </div>
+                <p className="mt-1">
+                  <RichTextWithMath text={activity.steps[stepIdx] ?? ''} />
+                </p>
+              </motion.div>
+            </AnimatePresence>
 
             {activity.equationLatex && (
               <div className="overflow-x-auto border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2">

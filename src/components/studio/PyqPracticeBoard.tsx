@@ -82,7 +82,7 @@ export function PyqPracticeBoard({ chapter, accent, onAttempt }: PyqPracticeBoar
             <span>Mastered: {masteredCount}/{pyqs.length}</span>
           </span>
 
-          <div className="flex border border-[#E5E3DC] bg-[#FAF9F6] p-0.5 text-xs">
+          <div className="flex max-w-full flex-nowrap overflow-x-auto border border-[#E5E3DC] bg-[#FAF9F6] p-0.5 text-xs">
             {(
               [
                 { id: 'all', label: 'All' },
@@ -94,8 +94,9 @@ export function PyqPracticeBoard({ chapter, accent, onAttempt }: PyqPracticeBoar
               <button
                 key={f.id}
                 type="button"
+                aria-pressed={markFilter === f.id}
                 onClick={() => setMarkFilter(f.id)}
-                className={`px-2.5 py-1 font-medium transition-colors ${
+                className={`shrink-0 px-2.5 py-1.5 font-medium transition-colors ${
                   markFilter === f.id ? 'bg-[#141413] text-white' : 'text-[#575651] hover:text-[#141413]'
                 }`}
               >
@@ -119,7 +120,7 @@ export function PyqPracticeBoard({ chapter, accent, onAttempt }: PyqPracticeBoar
             const mastered = Boolean(masteredIds[item.id]);
 
             return (
-              <article key={item.id} className="border border-[#E5E3DC] bg-[#FAF9F6] p-4 sm:p-5">
+              <article key={item.id} className="min-w-0 border border-[#E5E3DC] bg-[#FAF9F6] p-4 sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span className="border border-[#141413] bg-white px-2 py-0.5 font-mono text-[10px] font-semibold">
@@ -339,7 +340,7 @@ export function PyqPracticeBoard({ chapter, accent, onAttempt }: PyqPracticeBoar
         </div>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {chapter.equations.map((eq, idx) => (
-            <div key={idx} className="border border-[#E5E3DC] bg-[#FAF9F6] p-3.5">
+            <div key={idx} className="min-w-0 border border-[#E5E3DC] bg-[#FAF9F6] p-3.5">
               <div className="text-xs font-semibold text-[#141413]">
                 <RichTextWithMath text={eq.label} />
               </div>

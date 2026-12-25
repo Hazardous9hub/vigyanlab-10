@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowLeft,
   BookOpen,
@@ -149,21 +149,23 @@ export function PortalHost({
                   value={item.id}
                   className="relative overflow-hidden"
                   style={
-                    active
+                    active && reducedMotion
                       ? { backgroundColor: theme.accent, borderColor: theme.accent, color: '#FFFFFF' }
-                      : undefined
+                      : active
+                        ? { backgroundColor: 'transparent', borderColor: theme.accent, color: '#FFFFFF' }
+                        : undefined
                   }
                 >
                   {active && !reducedMotion && (
                     <motion.span
                       layoutId={`chapter-tab-${chapter.id}`}
                       transition={{ type: 'spring', stiffness: 140, damping: 20 }}
-                      className="pointer-events-none absolute inset-0 -z-10"
+                      className="pointer-events-none absolute inset-0 z-0"
                       style={{ backgroundColor: theme.accent }}
                     />
                   )}
-                  <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                  <span>{item.label}</span>
+                  <Icon className="relative z-10 h-4 w-4 shrink-0" strokeWidth={1.75} />
+                  <span className="relative z-10">{item.label}</span>
                 </TabsTrigger>
               );
             })}
@@ -197,49 +199,68 @@ export function PortalHost({
             </span>
           </div>
 
-          {learnView === 'slides' ? (
-            <div className="flex flex-col gap-6">
-              <SlideDeck
-                chapter={chapter}
-                accent={theme.accent}
-                progress={progress}
-                onMarkSlideRead={onMarkSlideRead}
-                onAwardCheckpointXp={(id, xp) => {
-                  onAwardCheckpointXp(id, xp);
-                  onLogAttempt?.({
-                    chapterId: chapter.id,
-                    moduleType: 'notes',
-                    activityKey: id,
-                    score: xp,
-                    maxScore: xp,
-                    attemptsCount: 1,
-                    isCorrect: true,
-                  });
-                }}
-              />
-              <DiagramAtlas chapterId={chapter.id} accent={theme.accent} />
-            </div>
-          ) : (
-            <VideoLessonPlayer
-              chapterId={chapter.id}
-              lesson={chapter.videoLesson}
-              activities={chapter.activities}
-              accent={theme.accent}
-              progress={progress}
-              onAwardCheckpointXp={(id, xp) => {
-                onAwardCheckpointXp(id, xp);
-                onLogAttempt?.({
-                  chapterId: chapter.id,
-                  moduleType: 'activity',
-                  activityKey: id,
-                  score: xp,
-                  maxScore: xp,
-                  attemptsCount: 1,
-                  isCorrect: true,
-                });
-              }}
-            />
-          )}
+          <AnimatePresence mode="wait">
+            {learnView === 'slides' ? (
+              <motion.div
+                key={`slides-${chapter.id}`}
+                initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                className="flex flex-col gap-6"
+              >
+                <SlideDeck
+                  key={chapter.id}
+                  chapter={chapter}
+                  accent={theme.accent}
+                  progress={progress}
+                  onMarkSlideRead={onMarkSlideRead}
+                  onAwardCheckpointXp={(id, xp) => {
+                    onAwardCheckpointXp(id, xp);
+                    onLogAttempt?.({
+                      chapterId: chapter.id,
+                      moduleType: 'notes',
+                      activityKey: id,
+                      score: xp,
+                      maxScore: xp,
+                      attemptsCount: 1,
+                      isCorrect: true,
+                    });
+                  }}
+                />
+                <DiagramAtlas key={`diag-${chapter.id}`} chapterId={chapter.id} accent={theme.accent} />
+              </motion.div>
+            ) : (
+              <motion.div
+                key={`activities-${chapter.id}`}
+                initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <VideoLessonPlayer
+                  key={chapter.id}
+                  chapterId={chapter.id}
+                  lesson={chapter.videoLesson}
+                  activities={chapter.activities}
+                  accent={theme.accent}
+                  progress={progress}
+                  onAwardCheckpointXp={(id, xp) => {
+                    onAwardCheckpointXp(id, xp);
+                    onLogAttempt?.({
+                      chapterId: chapter.id,
+                      moduleType: 'activity',
+                      activityKey: id,
+                      score: xp,
+                      maxScore: xp,
+                      attemptsCount: 1,
+                      isCorrect: true,
+                    });
+                  }}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </TabsContent>
 
         {/* Panel 2: Interactive Lab */}

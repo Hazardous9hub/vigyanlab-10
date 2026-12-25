@@ -159,11 +159,11 @@ export function SlideDeck({
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex max-w-full flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           <button
             type="button"
             onClick={() => setViewMode('slides')}
-            className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors ${
+            className={`inline-flex shrink-0 items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors ${
               viewMode === 'slides'
                 ? 'border-[#141413] bg-[#141413] text-[#FAF9F6]'
                 : 'border-[#E5E3DC] bg-[#FAF9F6] text-[#141413] hover:border-[#141413]'
@@ -177,7 +177,7 @@ export function SlideDeck({
             <button
               type="button"
               onClick={() => setViewMode('reactions')}
-              className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`inline-flex shrink-0 items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors ${
                 viewMode === 'reactions'
                   ? 'border-[#141413] bg-[#141413] text-[#FAF9F6]'
                   : 'border-[#E5E3DC] bg-[#FAF9F6] text-[#141413] hover:border-[#141413]'
@@ -191,7 +191,7 @@ export function SlideDeck({
           <button
             type="button"
             onClick={() => setViewMode('scroll')}
-            className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors ${
+            className={`inline-flex shrink-0 items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors ${
               viewMode === 'scroll'
                 ? 'border-[#141413] bg-[#141413] text-[#FAF9F6]'
                 : 'border-[#E5E3DC] bg-[#FAF9F6] text-[#141413] hover:border-[#141413]'
@@ -215,13 +215,13 @@ export function SlideDeck({
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex max-w-full flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
               {reactionCategories.map((cat) => (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setReactionTypeFilter(cat)}
-                  className={`border px-2.5 py-1 text-xs font-medium transition-colors ${
+                  className={`shrink-0 border px-2.5 py-1.5 text-xs font-medium transition-colors ${
                     reactionTypeFilter === cat
                       ? 'border-[#141413] bg-[#141413] text-[#FAF9F6]'
                       : 'border-[#E5E3DC] bg-[#FAF9F6] text-[#141413] hover:border-[#141413]'
@@ -369,6 +369,7 @@ export function SlideDeck({
               <div className="mt-4 border border-[#E5E3DC] bg-white">
                 <button
                   type="button"
+                  aria-expanded={whyOpen}
                   onClick={() => setWhyOpen((prev) => !prev)}
                   className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-xs font-semibold text-[#141413]"
                 >

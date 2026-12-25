@@ -20,7 +20,7 @@ import {
   LeafDuotone,
   MagnetDuotone,
 } from '@/components/icons/ScienceDuotoneIcons';
-import { MaskHeadline, SpotlightCard } from '@/components/motion/EditorialPrimitives';
+import { MaskHeadline, MotionSection, SpotlightCard } from '@/components/motion/EditorialPrimitives';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { CHAPTER_SUMMARIES, ISLANDS } from '@/data/chaptersIndex';
@@ -408,36 +408,38 @@ export function LandingHero({
 
       {/* Band 2: Direct Interactive Window Into the Website */}
       <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 lg:pt-16">
-        <LiveStudioPreview
-          onTryChapter={(id) => {
-            const summary = CHAPTER_SUMMARIES.find((c) => c.id === id);
-            if (summary) onQuickEnterChapter(summary);
-          }}
-        />
+        <MotionSection>
+          <LiveStudioPreview
+            onTryChapter={(id) => {
+              const summary = CHAPTER_SUMMARIES.find((c) => c.id === id);
+              if (summary) onQuickEnterChapter(summary);
+            }}
+          />
+        </MotionSection>
       </section>
 
       {/* Band 3: Illustrated Layered Learning Journey (Zajno Dimension Stacked Cards) */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
-        <div className="max-w-2xl">
+        <MotionSection className="max-w-2xl">
           <h2 className="text-2xl font-semibold tracking-[-0.02em] text-[#141413] sm:text-3xl">
             How Every Chapter Moves You From Concept to Board Readiness
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[#575651]">
             Pick any chapter and choose your mode—learn reactions and diagrams, watch animated activities, run labs, solve past board papers, or play topic games.
           </p>
-        </div>
+        </MotionSection>
 
         <div className="mt-8 flex flex-col gap-6">
           {JOURNEY_LAYERS.map((layer, index) => (
             <div
               key={layer.step}
               data-journey-card
-              style={{ top: `${76 + index * 18}px` }}
-              className="md:sticky"
+              style={{ top: `${68 + index * 14}px` }}
+              className="sticky"
             >
               <SpotlightCard
                 accentColor={layer.accent}
-                className="grid grid-cols-1 items-center gap-6 p-6 sm:p-8 lg:grid-cols-12"
+                className="grid grid-cols-1 items-center gap-5 p-5 sm:p-8 lg:grid-cols-12"
               >
                 <div className="min-w-0 lg:col-span-5">
                   <div className="text-xs font-semibold" style={{ color: layer.accent }}>
@@ -462,7 +464,7 @@ export function LandingHero({
                   </ul>
                 </div>
 
-                <div className="flex aspect-[4/3] items-center justify-center overflow-hidden border border-[#E5E3DC] bg-[#FAF9F6] p-4 lg:col-span-7">
+                <div className="flex aspect-[16/9] items-center justify-center overflow-hidden border border-[#E5E3DC] bg-[#FAF9F6] p-3 sm:p-4 lg:col-span-7 lg:aspect-[4/3]">
                   <img
                     src={layer.illustration}
                     alt={layer.illustrationAlt}

@@ -1,4 +1,5 @@
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { BoilFilter, DoodleIcon } from '@oreo-design/doodle-icons';
 import { Branches, Plot, Relay, Sieve } from '@lucasmarkes/hairline/react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
@@ -191,8 +192,8 @@ export function InteractiveShowcaseBand({ onStartLearning }: InteractiveShowcase
             <span className="text-xs text-[#575651]">{hairlineNote}</span>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="flex flex-col justify-between border border-[#E5E3DC] bg-white p-4">
+          <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+            <div className="flex w-[264px] shrink-0 snap-start flex-col justify-between border border-[#E5E3DC] bg-white p-4 sm:w-auto">
               <div className="flex h-32 items-center justify-center">
                 <Plot
                   theme="light"
@@ -210,7 +211,7 @@ export function InteractiveShowcaseBand({ onStartLearning }: InteractiveShowcase
               </div>
             </div>
 
-            <div className="flex flex-col justify-between border border-[#E5E3DC] bg-white p-4">
+            <div className="flex w-[264px] shrink-0 snap-start flex-col justify-between border border-[#E5E3DC] bg-white p-4 sm:w-auto">
               <div className="flex h-32 items-center justify-center">
                 <Sieve
                   theme="light"
@@ -228,7 +229,7 @@ export function InteractiveShowcaseBand({ onStartLearning }: InteractiveShowcase
               </div>
             </div>
 
-            <div className="flex flex-col justify-between border border-[#E5E3DC] bg-white p-4">
+            <div className="flex w-[264px] shrink-0 snap-start flex-col justify-between border border-[#E5E3DC] bg-white p-4 sm:w-auto">
               <div className="flex h-32 items-center justify-center">
                 <Relay
                   theme="light"
@@ -246,7 +247,7 @@ export function InteractiveShowcaseBand({ onStartLearning }: InteractiveShowcase
               </div>
             </div>
 
-            <div className="flex flex-col justify-between border border-[#E5E3DC] bg-white p-4">
+            <div className="flex w-[264px] shrink-0 snap-start flex-col justify-between border border-[#E5E3DC] bg-white p-4 sm:w-auto">
               <div className="flex h-32 items-center justify-center">
                 <Branches
                   theme="light"
@@ -285,7 +286,7 @@ export function InteractiveShowcaseBand({ onStartLearning }: InteractiveShowcase
                 Switch Modes, Rate Topic Clarity &amp; Celebrate Right Answers
               </h3>
 
-              <div className="mt-4 flex flex-wrap items-center gap-4">
+              <div className="mt-4 flex max-w-full flex-wrap items-center gap-4 overflow-x-auto pb-1">
                 <sakuga-segmented
                   ref={segRef}
                   options="Content,Labs,PYQs,Games"
@@ -293,10 +294,19 @@ export function InteractiveShowcaseBand({ onStartLearning }: InteractiveShowcase
                 />
               </div>
 
-              <p className="mt-3 text-xs leading-relaxed text-[#575651]">
-                <strong className="font-semibold text-[#141413]">{selectedMode}:</strong>{' '}
-                {MODE_NOTES[selectedMode]}
-              </p>
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={selectedMode}
+                  initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
+                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                  className="mt-3 text-xs leading-relaxed text-[#575651]"
+                >
+                  <strong className="font-semibold text-[#141413]">{selectedMode}:</strong>{' '}
+                  {MODE_NOTES[selectedMode]}
+                </motion.p>
+              </AnimatePresence>
 
               <div className="mt-5 flex flex-wrap items-center gap-4">
                 <sakuga-button ref={buttonRef} type="button">

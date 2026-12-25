@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowDown,
   ArrowUp,
@@ -1011,13 +1012,13 @@ function SciWordleGame({
         )}
       </div>
 
-      <div className="mx-auto flex flex-col gap-1.5">
+      <div className="mx-auto flex max-w-full flex-col gap-1.5 overflow-x-auto">
         {Array.from({ length: maxRows }).map((_, rIdx) => {
           const submitted = guesses[rIdx];
           const isCurrent = rIdx === guesses.length && status === 'playing';
           const rowStr = submitted ?? (isCurrent ? currentGuess.padEnd(target.length, ' ') : ''.padEnd(target.length, ' '));
           return (
-            <div key={rIdx} className="flex gap-1.5">
+            <div key={rIdx} className="flex justify-center gap-1 sm:gap-1.5">
               {Array.from({ length: target.length }).map((__, cIdx) => {
                 const ch = rowStr[cIdx]?.trim() ?? '';
                 let bg = 'bg-white text-[#141413] border-[#E5E3DC]';
@@ -1031,7 +1032,7 @@ function SciWordleGame({
                 return (
                   <div
                     key={cIdx}
-                    className={`flex h-10 w-10 items-center justify-center border-2 font-mono text-sm font-bold uppercase ${bg}`}
+                    className={`flex h-8 w-8 items-center justify-center border-2 font-mono text-xs font-bold uppercase sm:h-10 sm:w-10 sm:text-sm ${bg}`}
                   >
                     {ch}
                   </div>
@@ -1050,7 +1051,7 @@ function SciWordleGame({
                 key={k}
                 type="button"
                 onClick={() => handleKey(k)}
-                className="min-w-[28px] flex-1 border border-[#E5E3DC] bg-white py-2 font-mono text-[11px] font-semibold text-[#141413] hover:border-[#141413]"
+                className="min-h-[38px] min-w-0 flex-1 border border-[#E5E3DC] bg-white py-2 font-mono text-[10px] font-semibold text-[#141413] hover:border-[#141413] sm:text-[11px]"
               >
                 {k}
               </button>
@@ -1345,6 +1346,7 @@ export function GameStage({ chapter, accent, onAwardXp }: GameStageProps) {
               <button
                 key={g.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setActiveGame(g.id)}
                 className={`inline-flex shrink-0 items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors ${
                   active
@@ -1386,14 +1388,24 @@ export function GameStage({ chapter, accent, onAwardXp }: GameStageProps) {
         </div>
       </div>
 
-      {activeGame === 'match' && <MatchGame chapter={chapter} accent={accent} onWin={awardAndNotify} />}
-      {activeGame === 'crossword' && <CrosswordGame chapter={chapter} accent={accent} onWin={awardAndNotify} />}
-      {activeGame === 'wordle' && <SciWordleGame chapter={chapter} accent={accent} onWin={awardAndNotify} />}
-      {activeGame === 'sort' && <CategorySortGame chapter={chapter} accent={accent} onWin={awardAndNotify} />}
-      {activeGame === 'sequence' && <SequencePuzzleGame chapter={chapter} onWin={awardAndNotify} />}
-      {activeGame === 'fill' && <FillBlocksGame chapter={chapter} onWin={awardAndNotify} />}
-      {activeGame === 'treasure' && <TreasureHuntGame chapter={chapter} onWin={awardAndNotify} />}
-      {activeGame === 'sprint' && <CompetitiveSprint chapter={chapter} onWin={awardAndNotify} />}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={`${chapter.id}-${activeGame}`}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -4 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {activeGame === 'match' && <MatchGame chapter={chapter} accent={accent} onWin={awardAndNotify} />}
+          {activeGame === 'crossword' && <CrosswordGame chapter={chapter} accent={accent} onWin={awardAndNotify} />}
+          {activeGame === 'wordle' && <SciWordleGame chapter={chapter} accent={accent} onWin={awardAndNotify} />}
+          {activeGame === 'sort' && <CategorySortGame chapter={chapter} accent={accent} onWin={awardAndNotify} />}
+          {activeGame === 'sequence' && <SequencePuzzleGame chapter={chapter} onWin={awardAndNotify} />}
+          {activeGame === 'fill' && <FillBlocksGame chapter={chapter} onWin={awardAndNotify} />}
+          {activeGame === 'treasure' && <TreasureHuntGame chapter={chapter} onWin={awardAndNotify} />}
+          {activeGame === 'sprint' && <CompetitiveSprint chapter={chapter} onWin={awardAndNotify} />}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

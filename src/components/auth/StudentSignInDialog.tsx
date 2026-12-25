@@ -72,7 +72,18 @@ export function StudentSignInDialog({
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog
+      open={open}
+      onOpenChange={(nextOpen) => {
+        if (nextOpen) {
+          setError(null);
+          setName(student && !student.isGuest ? student.name : '');
+          setPhone(student && !student.isGuest ? student.phone : '');
+          setEmail(student && !student.isGuest ? student.email : '');
+        }
+        onOpenChange(nextOpen);
+      }}
+    >
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{student ? 'Student Profile & Session' : 'Enter Your Student Details'}</DialogTitle>
@@ -83,7 +94,7 @@ export function StudentSignInDialog({
 
         {student && onSignOut && (
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2.5 text-xs">
-            <div>
+            <div className="min-w-0">
               <div className="font-semibold text-[#141413]">
                 Signed in as {student.name} {student.isGuest ? '(Guest)' : ''}
               </div>
@@ -119,7 +130,7 @@ export function StudentSignInDialog({
               id="student-name"
               name="name"
               autoComplete="name"
-              autoFocus
+              aria-invalid={Boolean(error)}
               required
               value={name}
               onChange={(e) => setName(e.target.value)}

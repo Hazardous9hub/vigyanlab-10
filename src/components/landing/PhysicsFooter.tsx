@@ -347,10 +347,15 @@ export function PhysicsFooter({
               pointerRef.current.active = false;
               dragRef.current = null;
             }}
-            onPointerUp={() => {
+            onPointerUp={(e) => {
               dragRef.current = null;
+              if (e.pointerType !== 'mouse') pointerRef.current.active = false;
             }}
-            className="drafting-grid relative h-48 w-full overflow-hidden border border-[#E5E3DC] select-none sm:h-44"
+            onPointerCancel={() => {
+              dragRef.current = null;
+              pointerRef.current.active = false;
+            }}
+            className="drafting-grid relative h-64 w-full overflow-hidden border border-[#E5E3DC] select-none sm:h-44"
           >
             <div className="pointer-events-none absolute top-2.5 right-3 font-mono text-[11px] text-[#575651]">
               Elastic Collision Arena • 60 FPS
@@ -388,7 +393,7 @@ export function PhysicsFooter({
                   }
                   openChapterById(spec.chapterId);
                 }}
-                className="absolute top-0 left-0 inline-flex min-h-[38px] cursor-grab items-center gap-2 border border-[#141413] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#141413] shadow-[3px_3px_0px_#E5E3DC] active:cursor-grabbing"
+                className="absolute top-0 left-0 inline-flex min-h-[38px] touch-none cursor-grab items-center gap-1.5 border border-[#141413] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#141413] shadow-[3px_3px_0px_#E5E3DC] active:cursor-grabbing sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-xs"
               >
                 <span
                   className="h-2.5 w-2.5 shrink-0 rounded-full"

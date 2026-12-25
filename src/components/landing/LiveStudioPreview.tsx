@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, createScope } from 'animejs';
+import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { KatexFormula, RichTextWithMath } from '@/components/KatexFormula';
 import { DnaDuotone, EyeDuotone, FlaskDuotone } from '@/components/icons/ScienceDuotoneIcons';
@@ -110,8 +111,17 @@ export function LiveStudioPreview({ onTryChapter }: LiveStudioPreviewProps) {
         </div>
       </div>
 
-      {tab === 'chemistry' && (
-        <div ref={chemBoxRef} className="mt-5 grid grid-cols-1 items-center gap-6 md:grid-cols-12">
+      <AnimatePresence mode="wait">
+        {tab === 'chemistry' && (
+          <motion.div
+            key="chemistry"
+            ref={chemBoxRef}
+            initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-5 grid grid-cols-1 items-center gap-6 md:grid-cols-12"
+          >
           <div className="flex flex-col items-center justify-center border border-[#E5E3DC] bg-[#F4F7FF] p-5 md:col-span-5">
             <div className="relative flex h-40 w-32 flex-col justify-end overflow-hidden border-2 border-t-0 border-[#141413] bg-white">
               <div
@@ -140,14 +150,14 @@ export function LiveStudioPreview({ onTryChapter }: LiveStudioPreviewProps) {
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 md:col-span-7">
+          <div className="flex min-w-0 flex-col gap-3 md:col-span-7">
             <h3 className="text-base font-semibold text-[#141413]">
               Displacement Reaction — Why Colour Changes
             </h3>
             <p className="text-xs leading-relaxed text-[#575651]">
               Iron is more reactive than copper in the reactivity series, so it displaces copper from aqueous copper(II) sulphate—turning the blue solution pale green and depositing reddish-brown copper on the nail.
             </p>
-            <div className="border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2">
+            <div className="max-w-full overflow-x-auto border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2">
               <KatexFormula
                 latex={String.raw`\text{Fe}(s) + \text{CuSO}_4(aq) \rightarrow \text{FeSO}_4(aq) + \text{Cu}(s)`}
                 displayMode
@@ -163,11 +173,18 @@ export function LiveStudioPreview({ onTryChapter }: LiveStudioPreviewProps) {
               </Button>
             </div>
           </div>
-        </div>
-      )}
+          </motion.div>
+        )}
 
-      {tab === 'optics' && (
-        <div className="mt-5 grid grid-cols-1 items-center gap-6 md:grid-cols-12">
+        {tab === 'optics' && (
+          <motion.div
+            key="optics"
+            initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-5 grid grid-cols-1 items-center gap-6 md:grid-cols-12"
+          >
           <div className="border border-[#E5E3DC] bg-[#FFF7F4] p-4 md:col-span-6">
             <svg viewBox="0 0 360 150" className="h-36 w-full" aria-label="Mini concave mirror preview">
               <line x1="15" y1="85" x2="340" y2="85" stroke="#575651" strokeWidth="1" strokeDasharray="4 3" />
@@ -198,7 +215,7 @@ export function LiveStudioPreview({ onTryChapter }: LiveStudioPreviewProps) {
                 />
               )}
             </svg>
-            <div className="mt-2 flex items-center justify-between gap-2 text-xs">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
               <label htmlFor="preview-u" className="font-medium text-[#141413]">
                 Object Distance |u| = {objectDist} cm (f = -15 cm)
               </label>
@@ -209,12 +226,12 @@ export function LiveStudioPreview({ onTryChapter }: LiveStudioPreviewProps) {
                 max={52}
                 value={objectDist}
                 onChange={(e) => setObjectDist(Number(e.target.value))}
-                className="w-32 accent-[#D9381E]"
+                className="min-h-[36px] w-32 touch-pan-y accent-[#D9381E]"
               />
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 md:col-span-6">
+          <div className="flex min-w-0 flex-col gap-3 md:col-span-6">
             <h3 className="text-base font-semibold text-[#141413]">
               Live Concave Mirror Image Telemetry
             </h3>
@@ -231,11 +248,18 @@ export function LiveStudioPreview({ onTryChapter }: LiveStudioPreviewProps) {
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Button>
           </div>
-        </div>
-      )}
+          </motion.div>
+        )}
 
-      {tab === 'biology' && (
-        <div className="mt-5 grid grid-cols-1 items-center gap-6 md:grid-cols-12">
+        {tab === 'biology' && (
+          <motion.div
+            key="biology"
+            initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-5 grid grid-cols-1 items-center gap-6 md:grid-cols-12"
+          >
           <div className="grid grid-cols-2 gap-2 border border-[#E5E3DC] bg-[#F6FAEE] p-4 text-center text-xs md:col-span-5">
             {[
               { g: 'TT', label: 'Tall' },
@@ -258,14 +282,14 @@ export function LiveStudioPreview({ onTryChapter }: LiveStudioPreviewProps) {
             ))}
           </div>
 
-          <div className="flex flex-col gap-3 md:col-span-7">
+          <div className="flex min-w-0 flex-col gap-3 md:col-span-7">
             <h3 className="text-base font-semibold text-[#141413]">
               Mendel’s Monohybrid Cross (Tt × Tt)
             </h3>
             <p className="text-xs leading-relaxed text-[#575651]">
               <RichTextWithMath text="Reveal the $F_2$ Punnett square to inspect why three-quarters of pea plants grow tall while one-quarter remain dwarf." />
             </p>
-            <div className="border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2">
+            <div className="max-w-full overflow-x-auto border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2">
               <KatexFormula latex={String.raw`\text{Phenotypic Ratio } = 3:1 \qquad (1\,TT : 2\,Tt : 1\,tt)`} displayMode />
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -279,8 +303,9 @@ export function LiveStudioPreview({ onTryChapter }: LiveStudioPreviewProps) {
               </Button>
             </div>
           </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
