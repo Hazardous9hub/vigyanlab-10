@@ -175,12 +175,34 @@ export interface SequencePuzzleData {
   hint: string;
 }
 
+export interface BoardTrapItem {
+  id: string;
+  trap: string;
+  reality: string;
+  cbseTip: string;
+}
+
+export interface SciWordleItem {
+  word: string;
+  hint: string;
+  boardFact: string;
+}
+
+export interface CategorySortData {
+  title: string;
+  buckets: Array<{ id: string; label: string }>;
+  items: Array<{ id: string; label: string; bucketId: string; note: string }>;
+}
+
 export interface ChapterGamesData {
   matchPairs: Array<{ id: string; prompt: string; match: string }>;
   fillBlocks: Array<{ id: string; prompt: string; answer: string; options: string[]; hint: string }>;
   treasureClues: Array<{ id: string; clue: string; answer: string; options: string[] }>;
   crossword?: CrosswordPuzzleData;
   sequencePuzzle?: SequencePuzzleData;
+  wordleWords?: SciWordleItem[];
+  categorySort?: CategorySortData;
+  sprintQuestions?: Array<{ id: string; prompt: string; options: string[]; correctIndex: number }>;
 }
 
 export interface ChapterMeta {
@@ -203,6 +225,7 @@ export interface ChapterMeta {
   reactions?: ReactionEntry[];
   activities?: ActivityWalkthrough[];
   pyqs?: BoardPyqItem[];
+  boardTraps?: BoardTrapItem[];
   games?: ChapterGamesData;
 }
 

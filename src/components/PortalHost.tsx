@@ -25,6 +25,8 @@ import { getChapterCssVars, getChapterTheme } from '@/data/chapterThemes';
 import { ISLAND_BY_ID } from '@/data/chaptersIndex';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import type { ActivityAttemptInput, ChapterMeta, StudioMode, VigyanProgress } from '@/types/vigyan';
+import { BoardTrapsCarousel } from './studio/BoardTrapsCarousel';
+import { DiagramAtlas } from './studio/DiagramAtlas';
 import { GameStage } from './studio/GameStage';
 import { LabStage } from './studio/LabStage';
 import { PyqPracticeBoard } from './studio/PyqPracticeBoard';
@@ -196,24 +198,27 @@ export function PortalHost({
           </div>
 
           {learnView === 'slides' ? (
-            <SlideDeck
-              chapter={chapter}
-              accent={theme.accent}
-              progress={progress}
-              onMarkSlideRead={onMarkSlideRead}
-              onAwardCheckpointXp={(id, xp) => {
-                onAwardCheckpointXp(id, xp);
-                onLogAttempt?.({
-                  chapterId: chapter.id,
-                  moduleType: 'notes',
-                  activityKey: id,
-                  score: xp,
-                  maxScore: xp,
-                  attemptsCount: 1,
-                  isCorrect: true,
-                });
-              }}
-            />
+            <div className="flex flex-col gap-6">
+              <SlideDeck
+                chapter={chapter}
+                accent={theme.accent}
+                progress={progress}
+                onMarkSlideRead={onMarkSlideRead}
+                onAwardCheckpointXp={(id, xp) => {
+                  onAwardCheckpointXp(id, xp);
+                  onLogAttempt?.({
+                    chapterId: chapter.id,
+                    moduleType: 'notes',
+                    activityKey: id,
+                    score: xp,
+                    maxScore: xp,
+                    attemptsCount: 1,
+                    isCorrect: true,
+                  });
+                }}
+              />
+              <DiagramAtlas chapterId={chapter.id} accent={theme.accent} />
+            </div>
           ) : (
             <VideoLessonPlayer
               chapterId={chapter.id}
@@ -262,24 +267,29 @@ export function PortalHost({
 
         {/* Panel 3: Interactive Board PYQs & Formula Reference */}
         <TabsContent value="pyqs" className="border border-[#E5E3DC] bg-[var(--ch-surface)] p-4 sm:p-6">
-          <PyqPracticeBoard
-            chapter={chapter}
-            accent={theme.accent}
-            onAttempt={(pyqId, score, isCorrect, attemptsCount) => {
-              if (score > 0) {
-                onAwardCheckpointXp(`pyq:${pyqId}`, score);
-              }
-              onLogAttempt?.({
-                chapterId: chapter.id,
-                moduleType: 'pyq',
-                activityKey: pyqId,
-                score,
-                maxScore: 45,
-                attemptsCount,
-                isCorrect,
-              });
-            }}
-          />
+          <div className="flex flex-col gap-5">
+            {chapter.boardTraps && chapter.boardTraps.length > 0 && (
+              <BoardTrapsCarousel traps={chapter.boardTraps} accent={theme.accent} />
+            )}
+            <PyqPracticeBoard
+              chapter={chapter}
+              accent={theme.accent}
+              onAttempt={(pyqId, score, isCorrect, attemptsCount) => {
+                if (score > 0) {
+                  onAwardCheckpointXp(`pyq:${pyqId}`, score);
+                }
+                onLogAttempt?.({
+                  chapterId: chapter.id,
+                  moduleType: 'pyq',
+                  activityKey: pyqId,
+                  score,
+                  maxScore: 45,
+                  attemptsCount,
+                  isCorrect,
+                });
+              }}
+            />
+          </div>
         </TabsContent>
 
         {/* Panel 4: Games & Competitive Quiz */}

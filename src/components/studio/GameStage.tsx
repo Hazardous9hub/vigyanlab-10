@@ -13,10 +13,15 @@ import {
   Puzzle,
   RotateCcw,
   Sparkles,
+  SpellCheck2,
+  Tags,
   Timer,
   Trophy,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
-import type { ChapterMeta, PlaygroundXpMessage } from '../../types/vigyan';
+import { soundFX } from '../../lib/sound';
+import type { CategorySortData, ChapterMeta, PlaygroundXpMessage } from '../../types/vigyan';
 import { RichTextWithMath } from '../KatexFormula';
 
 interface GameStageProps {
@@ -25,7 +30,7 @@ interface GameStageProps {
   onAwardXp: (score: number) => void;
 }
 
-type ArcadeGame = 'match' | 'crossword' | 'sequence' | 'fill' | 'treasure' | 'sprint';
+type ArcadeGame = 'match' | 'crossword' | 'wordle' | 'sort' | 'sequence' | 'fill' | 'treasure' | 'sprint';
 
 function isValidPlaygroundMessage(data: unknown): data is PlaygroundXpMessage {
   if (typeof data !== 'object' || data === null) return false;
@@ -360,6 +365,13 @@ function CompetitiveSprint({
   onWin: (xp: number) => void;
 }) {
   const sprintItems = useMemo(() => {
+    if (chapter.games?.sprintQuestions && chapter.games.sprintQuestions.length > 0) {
+      return chapter.games.sprintQuestions.map((s) => ({
+        q: s.prompt,
+        options: s.options,
+        answerIdx: s.correctIndex,
+      }));
+    }
     const pyqMcqs = (chapter.pyqs ?? [])
       .filter((p) => p.options && p.correctIndex !== undefined)
       .map((p) => ({
@@ -903,6 +915,321 @@ function SequencePuzzleGame({
   );
 }
 
+/* ───────────────────────── 7. SCIWORDLE (GUESS THE NCERT TERM) ───────────────────────── */
+const KEYBOARD_ROWS = [
+  ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
+  ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
+  ['ENTER', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', 'DEL'],
+];
+
+function SciWordleGame({
+  chapter,
+  accent,
+  onWin,
+}: {
+  chapter: ChapterMeta;
+  accent: string;
+  onWin: (score: number) => void;
+}) {
+  const words = useMemo(() => {
+    if (chapter.games?.wordleWords && chapter.games.wordleWords.length > 0) {
+      return chapter.games.wordleWords;
+    }
+    return [
+      {
+        word: 'REACT',
+        hint: `Core Chapter ${chapter.id} scientific action.`,
+        boardFact: 'Every NCERT equation must obey conservation of mass and state symbols.',
+      },
+    ];
+  }, [chapter]);
+
+  const [wordIdx, setWordIdx] = useState(0);
+  const active = words[wordIdx % words.length]!;
+  const target = active.word.toUpperCase();
+  const maxRows = 6;
+
+  const [guesses, setGuesses] = useState<string[]>([]);
+  const [currentGuess, setCurrentGuess] = useState('');
+  const [status, setStatus] = useState<'playing' | 'won' | 'lost'>('playing');
+
+  const submitGuess = () => {
+    if (status !== 'playing' || currentGuess.length !== target.length) return;
+    const next = [...guesses, currentGuess];
+    setGuesses(next);
+    setCurrentGuess('');
+    if (currentGuess === target) {
+      setStatus('won');
+      soundFX.victory();
+      onWin(45);
+    } else if (next.length >= maxRows) {
+      setStatus('lost');
+      soundFX.wrong();
+    } else {
+      soundFX.click();
+    }
+  };
+
+  const handleKey = (key: string) => {
+    if (status !== 'playing') return;
+    if (key === 'ENTER') {
+      submitGuess();
+    } else if (key === 'DEL' || key === 'BACKSPACE') {
+      setCurrentGuess((g) => g.slice(0, -1));
+    } else if (/^[A-Z]$/.test(key) && currentGuess.length < target.length) {
+      soundFX.click();
+      setCurrentGuess((g) => g + key);
+    }
+  };
+
+  const resetPuzzle = (nextIdx = wordIdx) => {
+    setWordIdx(nextIdx);
+    setGuesses([]);
+    setCurrentGuess('');
+    setStatus('playing');
+  };
+
+  return (
+    <div className="flex flex-col gap-4 border border-[#E5E3DC] bg-[#FAF9F6] p-4 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h4 className="text-sm font-semibold text-[#141413]">
+            SciWordle ({target.length}-Letter NCERT Term • Word {(wordIdx % words.length) + 1}/{words.length})
+          </h4>
+          <p className="text-xs text-[#575651]">
+            <strong style={{ color: accent }}>Clue:</strong> {active.hint}
+          </p>
+        </div>
+        {words.length > 1 && (
+          <button
+            type="button"
+            onClick={() => resetPuzzle((wordIdx + 1) % words.length)}
+            className="border border-[#141413] bg-white px-2.5 py-1 text-xs font-medium text-[#141413] hover:bg-[#141413] hover:text-white"
+          >
+            Next Word
+          </button>
+        )}
+      </div>
+
+      <div className="mx-auto flex flex-col gap-1.5">
+        {Array.from({ length: maxRows }).map((_, rIdx) => {
+          const submitted = guesses[rIdx];
+          const isCurrent = rIdx === guesses.length && status === 'playing';
+          const rowStr = submitted ?? (isCurrent ? currentGuess.padEnd(target.length, ' ') : ''.padEnd(target.length, ' '));
+          return (
+            <div key={rIdx} className="flex gap-1.5">
+              {Array.from({ length: target.length }).map((__, cIdx) => {
+                const ch = rowStr[cIdx]?.trim() ?? '';
+                let bg = 'bg-white text-[#141413] border-[#E5E3DC]';
+                if (submitted) {
+                  if (ch === target[cIdx]) bg = 'bg-[#047857] text-white border-[#047857]';
+                  else if (target.includes(ch)) bg = 'bg-[#D97706] text-white border-[#D97706]';
+                  else bg = 'bg-[#575651] text-white border-[#575651]';
+                } else if (ch) {
+                  bg = 'bg-white text-[#141413] border-[#141413]';
+                }
+                return (
+                  <div
+                    key={cIdx}
+                    className={`flex h-10 w-10 items-center justify-center border-2 font-mono text-sm font-bold uppercase ${bg}`}
+                  >
+                    {ch}
+                  </div>
+                );
+              })}
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="mx-auto flex w-full max-w-md flex-col gap-1.5">
+        {KEYBOARD_ROWS.map((row, rI) => (
+          <div key={rI} className="flex justify-center gap-1">
+            {row.map((k) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => handleKey(k)}
+                className="min-w-[28px] flex-1 border border-[#E5E3DC] bg-white py-2 font-mono text-[11px] font-semibold text-[#141413] hover:border-[#141413]"
+              >
+                {k}
+              </button>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      {status !== 'playing' && (
+        <div
+          className={`border p-3 text-xs ${
+            status === 'won'
+              ? 'border-[#047857] bg-[#ECFDF5] text-[#047857]'
+              : 'border-[#D9381E] bg-[#FEF2F2] text-[#D9381E]'
+          }`}
+        >
+          <strong>{status === 'won' ? `Solved! (+45 XP)` : `Answer: ${target}`}</strong> — {active.boardFact}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ───────────────────────── 8. CATEGORY SORTER ARENA ───────────────────────── */
+function CategorySortGame({
+  chapter,
+  accent,
+  onWin,
+}: {
+  chapter: ChapterMeta;
+  accent: string;
+  onWin: (score: number) => void;
+}) {
+  const data = useMemo<CategorySortData>(() => {
+    if (chapter.games?.categorySort) return chapter.games.categorySort;
+    return {
+      title: `Chapter ${chapter.id} Concept Classification`,
+      buckets: [
+        { id: 'a', label: 'Core Principle' },
+        { id: 'b', label: 'Key Equation / Condition' },
+      ],
+      items: (chapter.games?.matchPairs ?? []).slice(0, 4).map((m, idx) => ({
+        id: m.id,
+        label: m.prompt,
+        bucketId: idx % 2 === 0 ? 'a' : 'b',
+        note: m.match,
+      })),
+    };
+  }, [chapter]);
+
+  const [selectedItemId, setSelectedItemId] = useState<string | null>(data.items[0]?.id ?? null);
+  const [placed, setPlaced] = useState<Record<string, string>>({});
+  const [checked, setChecked] = useState(false);
+
+  const allPlaced = data.items.every((it) => Boolean(placed[it.id]));
+  const allCorrect = data.items.every((it) => placed[it.id] === it.bucketId);
+
+  return (
+    <div className="flex flex-col gap-4 border border-[#E5E3DC] bg-[#FAF9F6] p-4 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h4 className="text-sm font-semibold text-[#141413]">{data.title}</h4>
+          <p className="text-xs text-[#575651]">
+            Tap an item below, then tap its matching NCERT category bucket.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            setPlaced({});
+            setChecked(false);
+            setSelectedItemId(data.items[0]?.id ?? null);
+          }}
+          className="inline-flex items-center gap-1 border border-[#E5E3DC] bg-white px-2.5 py-1 text-xs text-[#141413]"
+        >
+          <RotateCcw className="h-3.5 w-3.5" /> Reset
+        </button>
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        {data.items.map((it) => {
+          const isPlaced = Boolean(placed[it.id]);
+          const isSel = selectedItemId === it.id;
+          return (
+            <button
+              key={it.id}
+              type="button"
+              onClick={() => setSelectedItemId(it.id)}
+              style={isSel ? { borderColor: accent, backgroundColor: '#FFFFFF' } : undefined}
+              className={`border px-3 py-1.5 text-xs font-medium ${
+                isSel
+                  ? 'border-2 font-semibold text-[#141413]'
+                  : isPlaced
+                    ? 'border-[#047857]/40 bg-[#ECFDF5] text-[#047857]'
+                    : 'border-[#E5E3DC] bg-white text-[#141413]'
+              }`}
+            >
+              {it.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {data.buckets.map((b) => {
+          const bucketItems = data.items.filter((it) => placed[it.id] === b.id);
+          return (
+            <button
+              key={b.id}
+              type="button"
+              onClick={() => {
+                if (!selectedItemId) return;
+                soundFX.click();
+                setChecked(false);
+                setPlaced((prev) => ({ ...prev, [selectedItemId]: b.id }));
+                const nextUnplaced = data.items.find((it) => it.id !== selectedItemId && !placed[it.id]);
+                setSelectedItemId(nextUnplaced?.id ?? null);
+              }}
+              className="flex min-h-[110px] flex-col items-start gap-2 border border-[#141413] bg-white p-3 text-left hover:bg-[#FAF9F6]"
+            >
+              <div className="font-mono text-[11px] font-bold uppercase" style={{ color: accent }}>
+                {b.label}
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {bucketItems.map((bi) => {
+                  const ok = !checked || bi.bucketId === b.id;
+                  return (
+                    <span
+                      key={bi.id}
+                      className={`border px-2 py-0.5 text-[11px] ${
+                        checked
+                          ? ok
+                            ? 'border-[#047857] bg-[#ECFDF5] text-[#047857]'
+                            : 'border-[#D9381E] bg-[#FEF2F2] text-[#D9381E]'
+                          : 'border-[#E5E3DC] bg-[#FAF9F6] text-[#141413]'
+                      }`}
+                    >
+                      {bi.label}
+                    </span>
+                  );
+                })}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <button
+          type="button"
+          disabled={!allPlaced}
+          onClick={() => {
+            setChecked(true);
+            if (allCorrect) {
+              soundFX.victory();
+              onWin(40);
+            } else {
+              soundFX.wrong();
+            }
+          }}
+          className="border border-[#141413] bg-[#141413] px-3.5 py-2 text-xs font-medium text-white disabled:opacity-40"
+        >
+          Verify Categories
+        </button>
+
+        {checked && (
+          <span className="text-xs font-medium">
+            {allCorrect ? (
+              <span className="text-[#047857]">All {data.items.length} items sorted accurately (+40 XP)!</span>
+            ) : (
+              <span className="text-[#D9381E]">Red items belong in another bucket — tap them to move.</span>
+            )}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /* ───────────────────────── UNIFIED GAME STAGE SHELL ───────────────────────── */
 export function GameStage({ chapter, accent, onAwardXp }: GameStageProps) {
   const [reloadNonce, setReloadNonce] = useState(0);
@@ -910,6 +1237,7 @@ export function GameStage({ chapter, accent, onAwardXp }: GameStageProps) {
   const [xpNotice, setXpNotice] = useState<string | null>(null);
   const [activeGame, setActiveGame] = useState<ArcadeGame>('match');
   const [showIframeArcade, setShowIframeArcade] = useState(false);
+  const [muted, setMuted] = useState(() => soundFX.isMuted());
 
   useEffect(() => {
     if (chapter.gameConfig.mode !== 'iframe') return;
@@ -996,13 +1324,15 @@ export function GameStage({ chapter, accent, onAwardXp }: GameStageProps) {
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      {/* 4-Game Switcher */}
+      {/* 8-Game Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E3DC] pb-3">
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           {(
             [
               { id: 'match', label: 'Match the Following', icon: Layers },
               { id: 'crossword', label: 'Crossword', icon: Grid3X3 },
+              { id: 'wordle', label: 'SciWordle', icon: SpellCheck2 },
+              { id: 'sort', label: 'Category Sorter', icon: Tags },
               { id: 'sequence', label: 'Sequence Order', icon: ListOrdered },
               { id: 'fill', label: 'Fill the Blocks', icon: Puzzle },
               { id: 'treasure', label: 'Clue Treasure Hunt', icon: Compass },
@@ -1016,7 +1346,7 @@ export function GameStage({ chapter, accent, onAwardXp }: GameStageProps) {
                 key={g.id}
                 type="button"
                 onClick={() => setActiveGame(g.id)}
-                className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`inline-flex shrink-0 items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors ${
                   active
                     ? 'border-[#141413] bg-[#141413] text-[#FAF9F6]'
                     : 'border-[#E5E3DC] bg-[#FAF9F6] text-[#141413] hover:border-[#141413]'
@@ -1030,6 +1360,15 @@ export function GameStage({ chapter, accent, onAwardXp }: GameStageProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setMuted(soundFX.toggleMute())}
+            aria-label={muted ? 'Unmute game sound effects' : 'Mute game sound effects'}
+            className="inline-flex items-center gap-1 border border-[#E5E3DC] bg-white px-2.5 py-1 text-xs text-[#575651] hover:border-[#141413]"
+          >
+            {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+            <span>{muted ? 'Muted' : 'Sound'}</span>
+          </button>
           {xpNotice && (
             <span className="inline-flex items-center gap-1 border border-[#047857] bg-[#ECFDF5] px-2.5 py-1 font-mono text-[11px] text-[#047857]">
               <CheckCircle2 className="h-3 w-3" /> {xpNotice}
@@ -1049,6 +1388,8 @@ export function GameStage({ chapter, accent, onAwardXp }: GameStageProps) {
 
       {activeGame === 'match' && <MatchGame chapter={chapter} accent={accent} onWin={awardAndNotify} />}
       {activeGame === 'crossword' && <CrosswordGame chapter={chapter} accent={accent} onWin={awardAndNotify} />}
+      {activeGame === 'wordle' && <SciWordleGame chapter={chapter} accent={accent} onWin={awardAndNotify} />}
+      {activeGame === 'sort' && <CategorySortGame chapter={chapter} accent={accent} onWin={awardAndNotify} />}
       {activeGame === 'sequence' && <SequencePuzzleGame chapter={chapter} onWin={awardAndNotify} />}
       {activeGame === 'fill' && <FillBlocksGame chapter={chapter} onWin={awardAndNotify} />}
       {activeGame === 'treasure' && <TreasureHuntGame chapter={chapter} onWin={awardAndNotify} />}

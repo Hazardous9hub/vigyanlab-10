@@ -8,11 +8,12 @@ export interface LabComponentProps {
 }
 
 const LazyParametricLab = lazy(() => import('../../chapters/shared/ParametricLab'));
-const PARAMETRIC_CHAPTER_IDS = new Set([3, 5, 6, 7, 10, 12]);
+const PARAMETRIC_CHAPTER_IDS = new Set([5, 6, 7, 10, 12]);
 
 const LAB_REGISTRY: Partial<Record<number, LazyExoticComponent<ComponentType<LabComponentProps>>>> = {
   1: lazy(() => import('../../chapters/ch01-chemical-reactions/Ch01ConservationScale')),
   2: lazy(() => import('../../chapters/ch02-acids-bases-salts/Ch02PhTitrationLab')),
+  3: lazy(() => import('../../chapters/ch03-metals-nonmetals/Ch03MetalsArenaLab')),
   4: lazy(() => import('../../chapters/ch04-carbon-compounds/Ch04CarbonBuilder')),
   8: lazy(() => import('../../chapters/ch08-heredity/Ch08MendelPunnettLab')),
   9: lazy(() => import('../../chapters/ch09-light-reflection-refraction/Ch09OpticalBench')),

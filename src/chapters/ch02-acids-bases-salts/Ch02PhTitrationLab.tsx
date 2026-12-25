@@ -380,6 +380,34 @@ export default function Ch02PhTitrationLab({ onComplete }: Ch02PhTitrationLabPro
           </div>
         </div>
       </div>
+
+      {/* Chlor-Alkali & Industrial Salts Reference Bench */}
+      <div className="border border-[#141413] bg-[#FAF9F6] p-4">
+        <div className="font-mono text-[10px] uppercase tracking-wider text-[#1D4ED8]">
+          Chlor-Alkali Electrolysis &amp; 4 Industrial Salts (NCERT Sec. 2.4.4)
+        </div>
+        <div className="mt-2 overflow-x-auto border border-[#E5E3DC] bg-white p-2.5">
+          <KatexFormula
+            latex={String.raw`2\text{NaCl}(aq) + 2\text{H}_2\text{O}(l) \xrightarrow{\text{Electricity}} 2\text{NaOH}(aq) + \text{Cl}_2(g)\uparrow\text{(Anode)} + \text{H}_2(g)\uparrow\text{(Cathode)}`}
+            displayMode
+          />
+        </div>
+        <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { name: 'Bleaching Powder', formula: String.raw`\text{CaOCl}_2`, prep: 'Dry slaked lime + Cl2 gas', use: 'Disinfecting drinking water & bleaching cotton' },
+            { name: 'Baking Soda', formula: String.raw`\text{NaHCO}_3`, prep: 'Brine + NH3 + CO2 (Solvay)', use: 'Antacid, fire extinguisher, fluffy cakes' },
+            { name: 'Washing Soda', formula: String.raw`\text{Na}_2\text{CO}_3 \cdot 10\text{H}_2\text{O}`, prep: 'Recrystallisation of Na2CO3', use: 'Removing permanent hardness of water' },
+            { name: 'Plaster of Paris', formula: String.raw`\text{CaSO}_4 \cdot \frac{1}{2}\text{H}_2\text{O}`, prep: 'Heating Gypsum at 373 K', use: 'Setting fractured bones & smooth casts' },
+          ].map((salt) => (
+            <div key={salt.name} className="border border-[#E5E3DC] bg-white p-3 text-xs">
+              <div className="font-semibold text-[#141413]">{salt.name}</div>
+              <div className="my-1"><KatexFormula latex={salt.formula} /></div>
+              <div className="text-[11px] text-[#575651]"><strong>Prep:</strong> {salt.prep}</div>
+              <div className="mt-0.5 text-[11px] text-[#047857]"><strong>Use:</strong> {salt.use}</div>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
