@@ -1,4 +1,5 @@
 const FORMULA_MAP: Array<[RegExp, string]> = [
+  [/\bFe2O3·xH2O\b/g, '$\\text{Fe}_2\\text{O}_3 \\cdot x\\text{H}_2\\text{O}$'],
   [/\bPb\(NO3\)2\b/g, '$\\text{Pb(NO}_3)_2$'],
   [/\bCa\(OH\)2\b/g, '$\\text{Ca(OH)}_2$'],
   [/\bMg\(OH\)2\b/g, '$\\text{Mg(OH)}_2$'],
@@ -6,6 +7,8 @@ const FORMULA_MAP: Array<[RegExp, string]> = [
   [/\bFe\(OH\)3\b/g, '$\\text{Fe(OH)}_3$'],
   [/\bAl2\(SO4\)3\b/g, '$\\text{Al}_2(\\text{SO}_4)_3$'],
   [/\bCa\(HCO3\)2\b/g, '$\\text{Ca(HCO}_3)_2$'],
+  [/\bK2Cr2O7\b/g, '$\\text{K}_2\\text{Cr}_2\\text{O}_7$'],
+  [/\bKMnO4\b/g, '$\\text{KMnO}_4$'],
   [/\bFe2O3\b/g, '$\\text{Fe}_2\\text{O}_3$'],
   [/\bAl2O3\b/g, '$\\text{Al}_2\\text{O}_3$'],
   [/\bAl3O4\b/g, '$\\text{Al}_3\\text{O}_4$'],
@@ -15,8 +18,16 @@ const FORMULA_MAP: Array<[RegExp, string]> = [
   [/\bH2CO3\b/g, '$\\text{H}_2\\text{CO}_3$'],
   [/\bCH3COOH\b/g, '$\\text{CH}_3\\text{COOH}$'],
   [/\bCH3COONa\b/g, '$\\text{CH}_3\\text{COONa}$'],
+  [/\bCH3OH\b/g, '$\\text{CH}_3\\text{OH}$'],
+  [/\bCH3Cl\b/g, '$\\text{CH}_3\\text{Cl}$'],
   [/\bC2H5OH\b/g, '$\\text{C}_2\\text{H}_5\\text{OH}$'],
   [/\bC6H12O6\b/g, '$\\text{C}_6\\text{H}_{12}\\text{O}_6$'],
+  [/\bC4H10\b/g, '$\\text{C}_4\\text{H}_{10}$'],
+  [/\bC4H8\b/g, '$\\text{C}_4\\text{H}_8$'],
+  [/\bC3H8\b/g, '$\\text{C}_3\\text{H}_8$'],
+  [/\bC3H6\b/g, '$\\text{C}_3\\text{H}_6$'],
+  [/\bC2H6\b/g, '$\\text{C}_2\\text{H}_6$'],
+  [/\bC2H4\b/g, '$\\text{C}_2\\text{H}_4$'],
   [/\bNa2CO3\b/g, '$\\text{Na}_2\\text{CO}_3$'],
   [/\bNaHCO3\b/g, '$\\text{NaHCO}_3$'],
   [/\bNa2SO4\b/g, '$\\text{Na}_2\\text{SO}_4$'],
@@ -27,6 +38,7 @@ const FORMULA_MAP: Array<[RegExp, string]> = [
   [/\bFeSO4\b/g, '$\\text{FeSO}_4$'],
   [/\bZnSO4\b/g, '$\\text{ZnSO}_4$'],
   [/\bBaSO4\b/g, '$\\text{BaSO}_4$'],
+  [/\bBaCl2\b/g, '$\\text{BaCl}_2$'],
   [/\bAgNO3\b/g, '$\\text{AgNO}_3$'],
   [/\bKNO3\b/g, '$\\text{KNO}_3$'],
   [/\bPbI2\b/g, '$\\text{PbI}_2$'],
@@ -35,7 +47,10 @@ const FORMULA_MAP: Array<[RegExp, string]> = [
   [/\bZnCl2\b/g, '$\\text{ZnCl}_2$'],
   [/\bCaCl2\b/g, '$\\text{CaCl}_2$'],
   [/\bMgO2\b/g, '$\\text{MgO}_2$'],
+  [/\bMnO2\b/g, '$\\text{MnO}_2$'],
   [/\bNH4OH\b/g, '$\\text{NH}_4\\text{OH}$'],
+  [/\bNH4Cl\b/g, '$\\text{NH}_4\\text{Cl}$'],
+  [/\bNaAlO2\b/g, '$\\text{NaAlO}_2$'],
   [/\bNH3\b/g, '$\\text{NH}_3$'],
   [/\bNO2\b/g, '$\\text{NO}_2$'],
   [/\bSO2\b/g, '$\\text{SO}_2$'],
@@ -48,12 +63,39 @@ const FORMULA_MAP: Array<[RegExp, string]> = [
   [/\bN2\b/g, '$\\text{N}_2$'],
   [/\bCl2\b/g, '$\\text{Cl}_2$'],
   [/\bCH4\b/g, '$\\text{CH}_4$'],
+  [/\bH3O\+/g, '$\\text{H}_3\\text{O}^+$'],
 ];
+
+const PUA_FALLBACK_MAP: Record<string, string> = {
+  '\uf057': 'Ω',
+  '\uf0b4': '×',
+  '\uf0d7': '.',
+  '\uf070': 'π',
+  '\uf0b7': '•',
+  '\uf0e0': '→',
+  '\uf0ae': '→',
+  '\uf06d': 'μ',
+  '\uf064': 'δ',
+  '\uf0b5': '∝',
+  '\uf046': '▸',
+  '\uf0ec': '•',
+};
+
+/** Single root-cause sanitizer: strips stray PDF PUA/tofu glyphs and normalizes math-italics. */
+export function sanitizeSciText(input: string): string {
+  if (!input) return input;
+  let out = input.normalize('NFKC');
+  for (const [k, v] of Object.entries(PUA_FALLBACK_MAP)) {
+    if (out.includes(k)) out = out.replaceAll(k, v);
+  }
+  return out.replace(/[\uE000-\uF8FF\uFFFD]/g, '').replace(/[\u{F0000}-\u{10FFFF}]/gu, '');
+}
 
 /** Converts plain extracted PDF chemical formulas into inline KaTeX tokens for RichTextWithMath. */
 export function formatChemicalText(input: string): string {
-  if (!input || input.includes('$')) return input;
-  let out = input;
+  if (!input) return input;
+  let out = sanitizeSciText(input);
+  if (out.includes('$')) return out;
   for (const [pattern, replacement] of FORMULA_MAP) {
     out = out.replace(pattern, replacement);
   }

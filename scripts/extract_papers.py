@@ -102,7 +102,12 @@ def extract_english_text(pdf_path: Path) -> str:
         cleaned_lines: list[str] = []
         skip_vi = False
         for ln in raw.splitlines():
-            s = re.sub(r"\s+", " ", ln).strip()
+            import unicodedata
+            s = "".join(unicodedata.normalize("NFKC", c) if 0x1D400 <= ord(c) <= 0x1D7FF else c for c in ln)
+            for pua, rep in (("\uf057", "Ω"), ("\uf0b4", "×"), ("\uf0d7", "."), ("\uf070", "π"), ("\uf0b7", "•"), ("\uf0e0", "→"), ("\uf0ae", "→"), ("\uf06d", "μ"), ("\uf064", "δ"), ("\uf0b5", "∝")):
+                s = s.replace(pua, rep)
+            s = re.sub(r"[\uE000-\uF8FF\uFFFD\U000F0000-\U0010FFFF]", "", s)
+            s = re.sub(r"\s+", " ", s).strip()
             if not s:
                 continue
             if any(p.search(s) for p in NOISE_LINE_RE):

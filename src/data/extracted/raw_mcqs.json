@@ -61,7 +61,7 @@
       "It has high melting point",
       "It is highly soluble in water",
       "It has weak electrostatic forces of attraction between its oppositely charged ions",
-      "It conducts electricity in its molten state or aqueous solution.   D  C B A "
+      "It conducts electricity in its molten state or aqueous solution."
     ]
   },
   {
@@ -279,10 +279,10 @@
     "questionType": "standard",
     "question": "The body of human beings works within the pH range of",
     "options": [
-      "61 to 68",
-      "65 to 73",
-      "70 to 78",
-      "75 to 81"
+      "6.1 to 6.8",
+      "6.5 to 7.3",
+      "7.0 to 7.8",
+      "7.5 to 8.1"
     ]
   },
   {
@@ -420,12 +420,12 @@
     "chapterId": 11,
     "paperCode": "Board 31/2/1",
     "questionType": "standard",
-    "question": "Four identical resistors of 12  each are connected in series to form a square ABCD as shown in the figure. The resistance of the network between the two points 1 and 2 is",
+    "question": "Four identical resistors of 12 Ω each are connected in series to form a square ABCD as shown in the figure. The resistance of the network between the two points 1 and 2 is",
     "options": [
-      "48 ",
-      "36 ",
-      "9 ",
-      "6 "
+      "48 Ω",
+      "36 Ω",
+      "9 Ω",
+      "6 Ω"
     ]
   },
   {
@@ -589,13 +589,15 @@
     "chapterId": 4,
     "paperCode": "Board 31/3/1",
     "questionType": "standard",
-    "question": "Given below are the structures of some hydrocarbons. Select the two structures which are related to each other from the given options : (i) HHH – C – C – C = C – HH H H H     (ii) H H H H – C – C – C – C – HH H H H H         (iii) (iv) H H H – C – C – C = C – HC HHH l  ",
+    "question": "Given below are the structures of four organic compounds. Select the two structures which are related to each other (structural isomers) from the given options: (i) $\\text{CH}_3\\text{-CH}_2\\text{-CH=CH}_2$ (but-1-ene), (ii) $\\text{CH}_3\\text{-CH}_2\\text{-CH}_2\\text{-CH}_3$ (butane), (iii) $\\text{CH}_3\\text{-CH(CH}_3\\text{)-CH}_3$ (2-methylpropane / isobutane), (iv) $\\text{Cl-CH}_2\\text{-CH}_2\\text{-CH=CH}_2$ (4-chlorobut-1-ene).",
     "options": [
       "(i) and (iv)",
       "(ii) and (iv)",
       "(ii) and (iii)",
       "(i) and (iii)"
-    ]
+    ],
+    "correctIndex": 2,
+    "explanation": "Structures (ii) butane and (iii) 2-methylpropane share the same molecular formula C4H10 with different carbon skeletons, so they are structural isomers. Compound (iv) contains chlorine and is not a hydrocarbon."
   },
   {
     "id": "mcq-Board-31-3-1-q5",
@@ -1252,7 +1254,7 @@
     "chapterId": 9,
     "paperCode": "SQP 2025-26",
     "questionType": "standard",
-    "question": "Arnav was making notes and he wrote down the following statements from his understanding of reflection from curved surfaces. I. Concave mirrors can produce both real and virtual images depending on the position of the object. II. Convex mirrors always produce real, inverted images regardless of the object’s position. III. In both concave and convex mirrors, the image location can be determined using the mirror formula 1 𝑓 = 1 𝑣 + 1 𝑢 where f is the focal length, v is the image distance, and u is the object distance. Choose from the following the correct option that lists the correct statements about reflection from curved surfaces",
+    "question": "Arnav was making notes and he wrote down the following statements from his understanding of reflection from curved surfaces. I. Concave mirrors can produce both real and virtual images depending on the position of the object. II. Convex mirrors always produce real, inverted images regardless of the object’s position. III. In both concave and convex mirrors, the image location can be determined using the mirror formula 1 f = 1 v + 1 u where f is the focal length, v is the image distance, and u is the object distance. Choose from the following the correct option that lists the correct statements about reflection from curved surfaces",
     "options": [
       "I and II",
       "I, II and III",

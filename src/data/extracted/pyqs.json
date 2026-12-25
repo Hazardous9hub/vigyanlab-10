@@ -159,7 +159,7 @@
     "year": "CBSE Board",
     "marks": 5,
     "section": "5-Mark",
-    "question": "(a) (i) Draw two isomeric structures of Butene (C4H8). (ii) Name the following compounds : (I) lH HHH – C – C – C – C HHH   (II) H H H – C – C – C – C – HH OH H H      (iii) Write the chemical equations for the following reactions. Mention one essential condition each for these reactions to take place. (I) Ethanol undergoes complete oxidation (II) Propene undergoes hydrogenation (III) Ethanoic acid reacts with ethanol 5 OR (b) (i) A carbon compound X is a good solvent. On reaction with sodium, X forms two products Y and Z. Z is used to convert vegetable oil into vegetable ghee. Identify and name X, Y and Z. Also write the equation of reaction of X with sodium to justify your answer. (ii) Write chemical equation to show what happens when ethanol : (I) burns in oxygen/air. (II) is heated at 443 K in excess conc. H2SO4. (III) reacts with acidified potassium dichromate"
+    "question": "(a) (i) Draw two isomeric structures of Butene ($\\text{C}_4\\text{H}_8$). (ii) Name the following compounds: (I) $\\text{CH}_3\\text{-CH}_2\\text{-CH}_2\\text{-Cl}$, (II) $\\text{CH}_3\\text{-CH}_2\\text{-CO-CH}_3$. (iii) Write the chemical equations for the following reactions. Mention one essential condition each for these reactions to take place: (I) Ethanol undergoes complete oxidation, (II) Propene undergoes hydrogenation, (III) Ethanoic acid reacts with ethanol. OR (b) (i) A carbon compound X is a good solvent. On reaction with sodium, X forms two products Y and Z. Z is used to convert vegetable oil into vegetable ghee. Identify and name X, Y and Z. Also write the equation of reaction of X with sodium to justify your answer. (ii) Write chemical equation to show what happens when ethanol: (I) burns in oxygen/air, (II) is heated at 443 K in excess conc. $\\text{H}_2\\text{SO}_4$, (III) reacts with acidified potassium dichromate."
   },
   {
     "id": "pyq-Board-31-1-1-q35",
@@ -240,7 +240,7 @@
     "year": "CBSE Board",
     "marks": 3,
     "section": "3-Mark",
-    "question": "(a) Define one ampere. (b) The resistance of a wire of 0·01 cm radius is 14 Ω. If the resistivity of the material of the wire is 44  10–8 Ωm, find the length of the wire. (Given  = 22 7 )"
+    "question": "(a) Define one ampere. (b) The resistance of a wire of 0·01 cm radius is 14 Ω. If the resistivity of the material of the wire is 44 × $10^{-8}$ Ωm, find the length of the wire. (Given π = 22 7 )"
   },
   {
     "id": "pyq-Board-31-1-2-q32",
@@ -411,7 +411,7 @@
     "year": "CBSE Board",
     "marks": 2,
     "section": "2-Mark",
-    "question": "(a) Select from the following the members of same homologous series : (1) HHH – C – C – C = O HH H   (2)     HH – C – C – C – H OHH H (3)   OHH – C – C – C – OH HH H (4)   HHHH – C – C – C – C = O HHH H (b) What happens to (i) the melting point, and (ii) the solubility of compounds as the molecular mass of the compounds in a homologous series increases ?"
+    "question": "(a) Select from the following the members of the same homologous series: (1) $\\text{CH}_3\\text{-CH}_2\\text{-CHO}$ (propanal), (2) $\\text{CH}_3\\text{-CO-CH}_3$ (propanone), (3) $\\text{CH}_3\\text{-CH}_2\\text{-COOH}$ (propanoic acid), (4) $\\text{CH}_3\\text{-CH}_2\\text{-CH}_2\\text{-CHO}$ (butanal). (b) What happens to (i) the melting point, and (ii) the solubility of compounds as the molecular mass of the compounds in a homologous series increases?"
   },
   {
     "id": "pyq-Board-31-2-1-q23",
@@ -492,7 +492,7 @@
     "year": "CBSE Board",
     "marks": 3,
     "section": "3-Mark",
-    "question": "A convex lens forms an 80 cm long image of a 20 cm long object which is kept at a distance of 60 cm from the optical centre of the lens. If the object and the image are on the same side of the lens, find (i) the nature of the image, (ii) the position of the image, and (iii) the focal length of the lens"
+    "question": "A convex lens forms an 8.0 cm long image of a 2.0 cm long object which is kept at a distance of 6.0 cm from the optical centre of the lens. If the object and the image are on the same side of the lens, find (i) the nature of the image, (ii) the position of the image, and (iii) the focal length of the lens"
   },
   {
     "id": "pyq-Board-31-2-1-q32",
@@ -681,7 +681,7 @@
     "year": "CBSE Board",
     "marks": 3,
     "section": "3-Mark",
-    "question": "Resistance of a wire of length 1 m is 35 Ω at 20°C. If the diameter of the wire is 02 mm, determine the resistivity of the material of the wire at that temperature. How will the resistivity of the wire change if the length and diameter of the wire both are doubled ? Justify your answer. (Given that  = 22 7 )"
+    "question": "Resistance of a wire of length 1 m is 35 Ω at 20°C. If the diameter of the wire is 0.2 mm, determine the resistivity of the material of the wire at that temperature. How will the resistivity of the wire change if the length and diameter of the wire both are doubled ? Justify your answer. (Given that π = 22 7 )"
   },
   {
     "id": "pyq-Board-31-2-3-q17",
@@ -753,7 +753,7 @@
     "year": "CBSE Board",
     "marks": 3,
     "section": "3-Mark",
-    "question": "A convex mirror used for rear view on an automobile has a focal length of 15 m. If a 3 m high bus is located at 60 m from the mirror, use mirror formula to determine the position and size of the image of the bus as seen in the mirror"
+    "question": "A convex mirror used for rear view on an automobile has a focal length of 1.5 m. If a 3 m high bus is located at 6.0 m from the mirror, use mirror formula to determine the position and size of the image of the bus as seen in the mirror"
   },
   {
     "id": "pyq-Board-31-2-3-q33",
@@ -772,15 +772,6 @@
     "marks": 1,
     "section": "1-Mark",
     "question": "Absolute refractive index of water and glass is"
-  },
-  {
-    "id": "pyq-Board-31-3-1-q2",
-    "chapterId": 1,
-    "paperCode": "Board 31/3/1",
-    "year": "CBSE Board",
-    "marks": 1,
-    "section": "1-Mark",
-    "question": "respectively. If the speed of light in glass is 2  108 m/s, the speed of light in water is : (A) 9"
   },
   {
     "id": "pyq-Board-31-3-1-q17",
@@ -1212,7 +1203,7 @@
     "year": "2026-27",
     "marks": 1,
     "section": "1-Mark",
-    "question": "Manjeet wants to wash clothes, but the water available is hard. He compares the action of soap and detergent in hard water, to decide which one to use for washing his clothes. He observes:  Soap forms scum in hard water.  Detergent produces lather easily in hard water. Which of the following inferences is correct? A. Ca²⁺ and Mg²⁺ ions react with soap, forming insoluble compounds, whereas detergents do not form such insoluble salts. B. Soap is acidic, and detergents are basic"
+    "question": "Manjeet wants to wash clothes, but the water available is hard. He compares the action of soap and detergent in hard water, to decide which one to use for washing his clothes. He observes: • Soap forms scum in hard water. • Detergent produces lather easily in hard water. Which of the following inferences is correct? A. Ca²⁺ and Mg²⁺ ions react with soap, forming insoluble compounds, whereas detergents do not form such insoluble salts. B. Soap is acidic, and detergents are basic"
   },
   {
     "id": "pyq-SQP-2026-27-q1",
@@ -1248,7 +1239,7 @@
     "year": "2026-27",
     "marks": 3,
     "section": "3-Mark",
-    "question": "Attempt either option A or B. A. An organic compound “X” with formula C2H6O is used to blend with petrol in order to reduce the dependence on fossil fuels and lower down the harmful emissions from the cars. It is also used as a solvent in medicines such as tincture iodine, cough syrups and many tonics. (i) Draw the electron dot structure of “X”. (ii) Write the name and formula of the next homologue of “X”. (iii) Write the reaction of “X” with acetic acid to form a sweet smelling substance. OR B. Ramya performs an experiment in the following two steps: Step 1: Heats ethanol with conc. H₂SO₄ at 170°C to get product A. Step 2: Passes hydrogen gas over product A, using Ni as a catalyst and gets product B. (i) Name the products A and B. (ii) Write the reactions involved in both the steps. - - - - - - - - - - - - - - B. Milkiness disappears when excess of carbon dioxide is passed through lime water. C. An iron bridge near the sea rusts much faster than an iron bridge located in a dry hilly region"
+    "question": "Attempt either option A or B. A. An organic compound “X” with formula C2H6O is used to blend with petrol in order to reduce the dependence on fossil fuels and lower down the harmful emissions from the cars. It is also used as a solvent in medicines such as tincture iodine, cough syrups and many tonics. (i) Draw the electron dot structure of “X”. (ii) Write the name and formula of the next homologue of “X”. (iii) Write the reaction of “X” with acetic acid to form a sweet smelling substance. OR B. Ramya performs an experiment in the following two steps: Step 1: Heats ethanol with conc. H2SO4 at 170°C to get product A. Step 2: Passes hydrogen gas over product A, using Ni as a catalyst and gets product B. (i) Name the products A and B. (ii) Write the reactions involved in both the steps. - - - - - - - - - - - - - - B. Milkiness disappears when excess of carbon dioxide is passed through lime water. C. An iron bridge near the sea rusts much faster than an iron bridge located in a dry hilly region"
   },
   {
     "id": "pyq-SQP-2026-27-q28",
@@ -1455,7 +1446,7 @@
     "year": "2025-26",
     "marks": 1,
     "section": "1-Mark",
-    "question": "Assertion (A): A point object is placed at a distance of 26 cm from a convex mirror of focal length 26 cm. The image will not form at infinity. Reason (R): For above given system the equation 1 𝑓 = 1 𝑣 + 1 𝑢 gives v = ∞"
+    "question": "Assertion (A): A point object is placed at a distance of 26 cm from a convex mirror of focal length 26 cm. The image will not form at infinity. Reason (R): For above given system the equation 1 f = 1 v + 1 u gives v = ∞"
   },
   {
     "id": "pyq-SQP-2025-26-q33",
@@ -1492,15 +1483,6 @@
     "marks": 4,
     "section": "Case-Based",
     "question": "The above image is that of a Digital Single Lense Reflector (DSLR) Camera which are used to take high resolution photographs by professional photographers. The second image of the above two is a schematic diagram of how an image is formed on the sensor of the camera. Based on your understanding of the lenses, answer the following questions. A. What type of lens is used in the DSLR camera shown in the image? B. What type of image is formed on the sensor? Attempt either subpart C or D. C. A photographer is using a DSLR camera with a lens of focal length f=50 mm to take a close-up photograph of a small object. The lens projects an image onto the camera sensor that is located 60 mm behind the lens. Calculate the object distance (i.e., the distance between the object and the lens)"
-  },
-  {
-    "id": "pyq-SQP-2025-26-q4",
-    "chapterId": 11,
-    "paperCode": "SQP 2025-26",
-    "year": "2025-26",
-    "marks": 1,
-    "section": "1-Mark",
-    "question": "i.e. 2025-26. OR D. A photographer is using a DSLR camera to take a picture of a flower. The flower is positioned 150 mm away from the camera lens. The actual height of the flower is 80 mm, and the image height formed on the camera’s sensor is measured to be 20 mm. Calculate the focal length of the camera lens. i.e. 2025-26. OR B. An electric heater consists of three similar heating elements A, B and C, connected as shown in the figure above. Each heating element is rated as 1.2 kW, 240 V and has constant resistance. S1, S2 and S3 are respective switches. The circuit is connected to a 240 V supply. (i) Calculate the resistance of one heating element. (ii) Calculate the current in each resistor when only S1 and S3 are closed. (iii) Calculate the power dissipated across A when S1, S2 and S3 are closed"
   },
   {
     "id": "pyq-SQP-2024-25-q1",
@@ -1590,7 +1572,7 @@
     "year": "2024-25",
     "marks": 1,
     "section": "1-Mark",
-    "question": "Analyse the figure and answer the following questions. A. What is the type of lens used? B. What is the nature of the image? C. If the image is formed at a distance of 30 cm from the lens and the image is twice the size of the object, then where is the object placed? - - - - - - - - - - - - - - are connected in parallel to the same battery then the power dissipated is given by P2. Find out the ratio 𝑃1 𝑃2 . - - - - - - - - - - - - - - B. In an activity Aishu was given two substances; Copper Sulphide (Cu2S) and Copper Oxide (Cu2O) to obtain copper from these compounds. She was able to extract Copper successfully. Illustrate with the help of chemical equations how Aishu might have completed the activity"
+    "question": "Analyse the figure and answer the following questions. A. What is the type of lens used? B. What is the nature of the image? C. If the image is formed at a distance of 30 cm from the lens and the image is twice the size of the object, then where is the object placed? - - - - - - - - - - - - - - are connected in parallel to the same battery then the power dissipated is given by P2. Find out the ratio P1 P2 . - - - - - - - - - - - - - - B. In an activity Aishu was given two substances; Copper Sulphide (Cu2S) and Copper Oxide (Cu2O) to obtain copper from these compounds. She was able to extract Copper successfully. Illustrate with the help of chemical equations how Aishu might have completed the activity"
   },
   {
     "id": "pyq-SQP-2024-25-q30",
@@ -1860,7 +1842,7 @@
     "year": "2023-24",
     "marks": 3,
     "section": "3-Mark",
-    "question": "The given reaction shows one of the processes to extract the metals like Iron and Manganese. MnO₂ (s) + Al(s) → Mn(l) + Al₂O₃(s) + Heat a) Give reason why the above reaction is known as a thermite reaction. b) Identify the substance oxidised and reduced in the above reaction. c) Give a reason why Aluminium is preferably used in thermite reactions"
+    "question": "The given reaction shows one of the processes to extract the metals like Iron and Manganese. MnO2 (s) + Al(s) → Mn(l) + Al₂O₃(s) + Heat a) Give reason why the above reaction is known as a thermite reaction. b) Identify the substance oxidised and reduced in the above reaction. c) Give a reason why Aluminium is preferably used in thermite reactions"
   },
   {
     "id": "pyq-SQP-2023-24-q28",
@@ -1954,12 +1936,12 @@
   },
   {
     "id": "pyq-SQP-2023-24-q37",
-    "chapterId": 2,
+    "chapterId": 4,
     "paperCode": "SQP 2023-24",
     "year": "2023-24",
     "marks": 4,
     "section": "Case-Based",
-    "question": "The table given below shows the hints given by the quiz master in a quiz. S.NO HINT (i) Substance ‘C’ is used as a preservative. (ii) ‘C’ has two carbon atoms; ‘C’ is obtained by the reaction of ‘A’ in presence of alkaline Potassium permanganate followed by acidification. (iii) Misuse of ‘A’ in industries is prevented by adding Methanol, Benzene, and pyridine to ‘A’. (iv) ‘F’ is formed on heating ‘A’ in presence of conc Sulphuric acid. (v) ‘F’ reacts with Hydrogen gas in presence of Nickel and Palladium catalyst. Based on the above hints answer the following questions a) Give the IUPAC names of A and F b) Illustrate with the help of chemical equations the changes taking place. (A  C and A F) OR Name the chemical reactions which occur in steps 2 and 5. Identify the compounds formed in these steps if ‘A’ is replaced with its next homologue"
+    "question": "The table given below shows the hints given by the quiz master in a quiz. S.NO HINT (i) Substance ‘C’ is used as a preservative. (ii) ‘C’ has two carbon atoms; ‘C’ is obtained by the reaction of ‘A’ in presence of alkaline Potassium permanganate followed by acidification. (iii) Misuse of ‘A’ in industries is prevented by adding Methanol, Benzene, and pyridine to ‘A’. (iv) ‘F’ is formed on heating ‘A’ in presence of conc Sulphuric acid. (v) ‘F’ reacts with Hydrogen gas in presence of Nickel and Palladium catalyst. Based on the above hints answer the following questions a) Give the IUPAC names of A and F b) Illustrate with the help of chemical equations the changes taking place. (A → C and A→ F) OR Name the chemical reactions which occur in steps 2 and 5. Identify the compounds formed in these steps if ‘A’ is replaced with its next homologue"
   },
   {
     "id": "pyq-SQP-2023-24-q38",

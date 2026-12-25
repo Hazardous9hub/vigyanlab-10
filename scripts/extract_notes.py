@@ -90,7 +90,12 @@ SUBHEADING_RE = re.compile(r"^\s*(?:\((\d{1,2})\)\s+([A-Z][A-Za-z0-9 ,\-()'/&]{2
 
 
 def clean_line(raw: str) -> str:
-    s = raw.replace("\x00", "").replace("\uf020", " ").replace("\uf0b7", "•").replace("\uf0d8", "▸")
+    import unicodedata
+    s = "".join(unicodedata.normalize("NFKC", c) if 0x1D400 <= ord(c) <= 0x1D7FF else c for c in raw)
+    s = s.replace("\x00", "").replace("\uf020", " ").replace("\uf0b7", "•").replace("\uf0d8", "▸")
+    s = s.replace("\uf0ec", "•").replace("\uf046", "▸").replace("\uf0b5", "∝").replace("\uf06d", "μ")
+    s = s.replace("\uf064", "δ").replace("\uf057", "Ω").replace("\uf0b4", "×").replace("\uf070", "π")
+    s = s.replace("\uf0e0", "→").replace("\uf0ae", "→").replace("\uf0d7", ".")
     s = s.replace("⎯→", "→").replace("→", "→").replace("→", " → ")
     s = s.replace("★", "").replace("☞", "").replace("", " ")
     s = re.sub(r"\s+", " ", s).strip()

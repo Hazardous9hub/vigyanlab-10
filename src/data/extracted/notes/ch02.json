@@ -33,7 +33,7 @@
       "heading": "Acids",
       "paragraphs": [
         "The term \"acid\" is derived from the latin word \"acidus\" meaning sour in taste. According to Arrhenius theory, \"An acid is a substance which when dissolved in water, ionizes and releases hydrogen ions [H+(aq)] in solution\".",
-        "Hydrochloric acid Hydrogen ion Chloride ion OR HCl(g) + H2O() ⎯ → H3O+(aq) + Cl–(aq) (ii) H2SO4(aq) ⎯ → 2H+(aq) + SO4 2–(aq) Sulphuric acid Hydrogen ion Sulphate ion"
+        "Hydrochloric acid Hydrogen ion Chloride ion OR HCl(g) + H2O(l) ⎯ → H3O+(aq) + Cl–(aq) (ii) H2SO4(aq) ⎯ → 2H+(aq) + SO4 2–(aq) Sulphuric acid Hydrogen ion Sulphate ion"
       ],
       "bullets": [
         "HCl(aq) ⎯ → H+(aq) + Cl–(aq)"
@@ -78,7 +78,7 @@
         "Why are bubbles formed in the soap solution?",
         "Bubbles are formed in the soap solution indicating that some gas is evolved during the",
         "Place a few pieces of granulated zinc metal in a test tube.",
-        "2Al(s) + 2NaOH(aq) + 2H2O() → 2NaAlO2(aq) + 3H2(g)"
+        "2Al(s) + 2NaOH(aq) + 2H2O(l) → 2NaAlO2(aq) + 3H2(g)"
       ],
       "doodleKey": "flask"
     },
@@ -245,7 +245,7 @@
         "This is the salt which you sprinkle on your salads and use in your kitchens. Common salt is an ionic compound of sodium and chlorine (Na+Cl–)n. The main source of common salt (sodium chloride) is the sea water. Sea water contains about 3.5% of soluble salts, the most common of which is sodium chloride (2.7 to 2.9%). Saline water of inland lakes, such as Sambhar lake in Rajasthan is also a good source of common salt. Sodium chloride is also found as rock salt.",
         "Beds of rock salt were formed when lakes/seas dried up in past. Common salt act as raw material for making various materials of daily use. Let us discuss some of them.",
         "Commercially, sodium hydroxide is also called caustic soda because of its corrosive action on animal and vegetable tissues. Chlor-alkali process for obtaining sodium hydroxide When we pass electricity through a solution of sodium chloride, commonly called brine, it decomposes to form sodium hydroxide according to the following equation:",
-        "2NaCl(aq) + 2H2O() 2NaOH(aq) + Cl2(g) + H2(g) On electrolysis, chlorine gas is formed at anode and hydrogen at cathode, sodium hydroxide solution is formed near the cathode. All these products are commercially important.",
+        "2NaCl(aq) + 2H2O(l) 2NaOH(aq) + Cl2(g) + H2(g) On electrolysis, chlorine gas is formed at anode and hydrogen at cathode, sodium hydroxide solution is formed near the cathode. All these products are commercially important.",
         "at cathode at anode H2 Cl2 Fuels, margarine, ammonia for fertilisers Water treatment, swimming Pools PVC, disinfectants, CFC’s pesticides De-greasing metals, soaps and detergents, paper making, artificial fibres HYDROCHLORIC ACID BLEACH (CaOCl2) For: Cleaning steel, ammonium chloride, Medicines, cosmetics For: Household bleaches, bleaching fabric Products of chlor-alkali process.",
         "(ii) Bleaching powder Chemically, bleaching powder is generally represented by the formula, CaOCl2 (called, calcium oxychloride). We know that chlorine is produced during the electrolysis of aqueous sodium chloride (brine). This chlorine gas is used for the manufacture of bleaching powder. Bleaching powder is produced by the action of chlorine on dry slaked lime [Ca(OH)2]. Bleaching powder is represented as CaOCl2, though the actual composition is quite complex.",
         "Ca(OH)2 + Cl2 → CaOCl2 + H2O Slaked lime Bleaching powder Uses of bleaching powder"
@@ -382,7 +382,7 @@
       "precipitate": null,
       "energyChange": "none",
       "observation": "It is observed that metals like zinc react with strong base like NaOH, KOH, etc. to liberate hydrogen gas and form the corresponding salt. For example, Zn(s) + 2NaOH(aq) → Na2ZnO2(aq)+ H2(g) Zinc Sodium hydroxide Sodium zincate Hydrogen",
-      "conclusion": "Some metals react with bases to liberate hydrogen gas. Some more examples, (i) 2Al(s) + 2NaOH(aq) + 2H2O() → 2NaAlO2(aq) + 3H2(g) Sodium meta aluminate (ii) Sn(s) + 2NaOH(aq) → Na2SnO2(aq) + H2(g) Sodium stannite"
+      "conclusion": "Some metals react with bases to liberate hydrogen gas. Some more examples, (i) 2Al(s) + 2NaOH(aq) + 2H2O(l) → 2NaAlO2(aq) + 3H2(g) Sodium meta aluminate (ii) Sn(s) + 2NaOH(aq) → Na2SnO2(aq) + H2(g) Sodium stannite"
     },
     {
       "id": "ch02-pdf-exp-5",
@@ -410,8 +410,8 @@
       "gasEvolved": "H2 gas (burns with a pop sound)",
       "precipitate": "White precipitate",
       "energyChange": "none",
-      "observation": "It is observed that carbon dioxide gas is evolved in each case which turns lime water milky. Na2CO3(s) + 2HCl(aq) → 2NaCl(aq) + H2O() + CO2(g) NaHCO3(s) + HCl(aq) → NaCl(aq) + H2O() + CO2(g) Ca(OH)2 + CO2(g) → CaCO3(s) + H2O() Lime Carbon Calcium carbonate water dioxide (White ppt.) On passing excess CO2, the solution becomes clear due to conversion of insoluble CaCO3 into soluble calcium hydrogen carbonate. CaCO3",
-      "conclusion": "All metal carbonates and hydrogen carbonates react with acids to give a corresponding salt, carbon dioxide and water. One more example, CaCO3(s) + 2HCl(dil) → CaCl2(aq) + H2O() + CO2(g) (4) Reaction of acid and base with each other Whenever a solution of acid is treated with a solution of base, salt and water are formed as the products. This reaction is known as neutralisation reaction. In general, a neutralisation "
+      "observation": "It is observed that carbon dioxide gas is evolved in each case which turns lime water milky. Na2CO3(s) + 2HCl(aq) → 2NaCl(aq) + H2O(l) + CO2(g) NaHCO3(s) + HCl(aq) → NaCl(aq) + H2O(l) + CO2(g) Ca(OH)2 + CO2(g) → CaCO3(s) + H2O(l) Lime Carbon Calcium carbonate water dioxide (White ppt.) On passing excess CO2, the solution becomes clear due to conversion of insoluble CaCO3 into soluble calcium hydrogen carbonate. CaCO3",
+      "conclusion": "All metal carbonates and hydrogen carbonates react with acids to give a corresponding salt, carbon dioxide and water. One more example, CaCO3(s) + 2HCl(dil) → CaCl2(aq) + H2O(l) + CO2(g) (4) Reaction of acid and base with each other Whenever a solution of acid is treated with a solution of base, salt and water are formed as the products. This reaction is known as neutralisation reaction. In general, a neutralisation"
     },
     {
       "id": "ch02-pdf-exp-6",
@@ -441,7 +441,7 @@
       "precipitate": null,
       "energyChange": "none",
       "observation": "and discussion On adding phenolphthalein to NaOH solution, the colour becomes pink. On adding dilute HCl solution dropwise, finally the pink colour disappears and the solution again become colourless. On adding NaOH, pink colour reappears because the medium becomes basic again.",
-      "conclusion": "Acid and base react together to form salt and water. Acid + Base → Salt + Water The reaction is called neutralization reaction. Some more examples, (i) HNO3(aq) + KOH(aq) → KNO3(aq) + H2O() (ii) HCl(aq) + NH4OH(aq) → NH4Cl(aq) + H2O() (5) Reaction of metallic oxides with acids A metal oxide reacts with dilute acids to form salt and water. Metal oxide + Acid → Salt + Water This can be explained with the help of foll"
+      "conclusion": "Acid and base react together to form salt and water. Acid + Base → Salt + Water The reaction is called neutralization reaction. Some more examples, (i) HNO3(aq) + KOH(aq) → KNO3(aq) + H2O(l) (ii) HCl(aq) + NH4OH(aq) → NH4Cl(aq) + H2O(l) (5) Reaction of metallic oxides with acids A metal oxide reacts with dilute acids to form salt and water. Metal oxide + Acid → Salt + Water This can be explained with the help of foll"
     },
     {
       "id": "ch02-pdf-exp-7",
@@ -464,7 +464,7 @@
       "precipitate": null,
       "energyChange": "none",
       "observation": "and discussion It is observed that the colour of the solution become blue-green and the copper oxide dissolves. The blue green colour of the solution is due to formation of copper (II) chloride in the solution.",
-      "conclusion": "Metal oxides react with the acids to form salt and water. Metal oxide + Acid → Salt + Water CuO + 2HCl → CuCl2 + H2O Copper (II) Hydrochloric Copper (II) chloride Water oxide acid (Blue-green) This shows that metal oxides are basic in nature. Some more examples: (i) CaO(s) + 2HCl(aq) → CaCl2(aq) + H2O() (ii) MgO(s) + H2SO4(aq) → MgSO4(aq) + H2O() (6) Reaction of a Non-Metallic oxide with a base Acids react with met"
+      "conclusion": "Metal oxides react with the acids to form salt and water. Metal oxide + Acid → Salt + Water CuO + 2HCl → CuCl2 + H2O Copper (II) Hydrochloric Copper (II) chloride Water oxide acid (Blue-green) This shows that metal oxides are basic in nature. Some more examples: (i) CaO(s) + 2HCl(aq) → CaCl2(aq) + H2O(l) (ii) MgO(s) + H2SO4(aq) → MgSO4(aq) + H2O(l) (6) Reaction of a Non-Metallic oxide with a base Acids react with met"
     },
     {
       "id": "ch02-pdf-exp-8",
@@ -527,7 +527,7 @@
       "precipitate": null,
       "energyChange": "none",
       "observation": "and discussion Dry blue litmus paper does not change colour but wet blue litmus paper changes its colour to red.",
-      "conclusion": "Dry HCl gas is not acidic but HCl solution is acidic. This is because in the presence of water, HCl dissociates to give H+ ions. HCl(g) + H2O() → H3O+ or H+(aq) + Cl–(aq) Hydronium ion Chloride ion Hydrogen ions cannot exist alone but they exist after combining with water molecules. Thus, hydrogen ions must always be shown as H+ (aq) or hydronium ion (H3O+). H+ + H2O → H3O+ Similarly, when a base is dissolved in wat"
+      "conclusion": "Dry HCl gas is not acidic but HCl solution is acidic. This is because in the presence of water, HCl dissociates to give H+ ions. HCl(g) + H2O(l) → H3O+ or H+(aq) + Cl–(aq) Hydronium ion Chloride ion Hydrogen ions cannot exist alone but they exist after combining with water molecules. Thus, hydrogen ions must always be shown as H+ (aq) or hydronium ion (H3O+). H+ + H2O → H3O+ Similarly, when a base is dissolved in wat"
     },
     {
       "id": "ch02-pdf-exp-10",
@@ -577,7 +577,7 @@
       "gasEvolved": null,
       "precipitate": null,
       "energyChange": "none",
-      "observation": "s S.No Solution Colour of pH paper Approximat pH value Nature of substanc 1 Saliva (before meal) Light green 7.4 Basic 2 Saliva (after meal) Yellow 5.8 Acidic 3 Lemon juice Red 2.3 Acidic 4 Colourless aerated drink Red-orange 3 Acidic 5 Carrot juice Yellow 6 Acidic 6 Coffee Yellowish orange 5 Acidic 7 Tomato juice Orange 4.1 Acidic 8 Tap water Light green 7.4 Basic 9 1M NaOH Dark violet 14 Basic 10 1M HCl Dark red 0 ",
+      "observation": "s S.No Solution Colour of pH paper Approximat pH value Nature of substanc 1 Saliva (before meal) Light green 7.4 Basic 2 Saliva (after meal) Yellow 5.8 Acidic 3 Lemon juice Red 2.3 Acidic 4 Colourless aerated drink Red-orange 3 Acidic 5 Carrot juice Yellow 6 Acidic 6 Coffee Yellowish orange 5 Acidic 7 Tomato juice Orange 4.1 Acidic 8 Tap water Light green 7.4 Basic 9 1M NaOH Dark violet 14 Basic 10 1M HCl Dark red 0",
       "conclusion": "Solutions with pH < 7 but close to 7 are weakly acidic, solutions with pH << 7 are strongly acidic, solution with pH > 7 but close to 7 are weakly basic, solutions with pH>>7 are strongly basic. Some important pH of common substances. Important note The pH of human blood varies between 7.36 to 7.42. It is maintained by the soluble hydrogen carbonates and carbonic acid present in blood."
     },
     {
@@ -604,7 +604,7 @@
       "precipitate": null,
       "energyChange": "none",
       "observation": "and conclusion The ideal soil pH should be close to 7, i.e., neither very acidic nor very alkaline. Treatment of acidic or basic Soil The pH of acidic soil can reach as low as 4 and that of the basic soil can go up to 8.3. Chemicals can be added to soil to adjust its pH and make it suitable for growing plants. If the soil is too acidic, then it is treated with materials like quicklime (calcium oxide) or slaked lime (",
-      "conclusion": "and conclusion The ideal soil pH should be close to 7, i.e., neither very acidic nor very alkaline. Treatment of acidic or basic Soil The pH of acidic soil can reach as low as 4 and that of the basic soil can go up to 8.3. Chemicals can be "
+      "conclusion": "and conclusion The ideal soil pH should be close to 7, i.e., neither very acidic nor very alkaline. Treatment of acidic or basic Soil The pH of acidic soil can reach as low as 4 and that of the basic soil can go up to 8.3. Chemicals can be"
     },
     {
       "id": "ch02-pdf-exp-13",

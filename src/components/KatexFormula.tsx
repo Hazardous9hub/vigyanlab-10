@@ -1,5 +1,6 @@
 import { Fragment, useMemo } from 'react';
 import katex from 'katex';
+import { sanitizeSciText } from '@/lib/formatChemicalMath';
 
 interface KatexFormulaProps {
   latex: string;
@@ -38,9 +39,9 @@ export function KatexFormula({ latex, displayMode = false, className = '' }: Kat
   );
 }
 
-/** Renders plain text containing inline `$...$` KaTeX segments. */
+/** Renders plain text containing inline `$...$` KaTeX segments with root-cause glyph sanitization. */
 export function RichTextWithMath({ text, className = '' }: { text: string; className?: string }) {
-  const parts = useMemo(() => text.split(/(\$[^$]+\$)/g), [text]);
+  const parts = useMemo(() => sanitizeSciText(text).split(/(\$[^$]+\$)/g), [text]);
   return (
     <span className={className}>
       {parts.map((part, idx) => {
