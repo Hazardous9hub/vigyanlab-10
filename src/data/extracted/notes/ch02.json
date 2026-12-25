@@ -1,0 +1,664 @@
+{
+  "chapterId": 2,
+  "sourceFiles": [
+    "chapter 2 acid bases and salts.pdf"
+  ],
+  "notes": [
+    {
+      "id": "ch02-n1",
+      "order": 1,
+      "heading": "Chapter Overview",
+      "paragraphs": [
+        "We have studied matter on the basis of composition, state, solubility, types of mixture, types of compound. Now in this chapter we will categorise some compounds on the basis of their nature as acids, bases and salts."
+      ],
+      "bullets": [],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch02-n2",
+      "order": 2,
+      "heading": "Introduction",
+      "paragraphs": [
+        "The chemicals which we come across are usually categorised as acids, bases and salts. Earlier this classification was based on different taste of chemicals. Acids were first recognized as substances that taste sour. Vinegar tastes sour because it is a dilute solution of acetic acid. Citric acid is responsible for the sour taste of a lemon.",
+        "Bases, sometimes called alkalis, are characterised by their bitter taste and they are soapy to feel. Most hand soaps and commercial preparation for unclogging drains are highly basic.",
+        "Substances having taste similar to that of common salt are called salts. However, some substances have very unpleasant taste and even may be poisonous. Usually salts are prepared by chemical reaction between acids and bases.",
+        "Now, the question arises – how to test that the given substance is an acid or a base without tasting it? In this chapter, we shall discuss the common characteristics of acids and bases and their chemical nature. We shall also discuss how salts are produced and important applications of some of these salts."
+      ],
+      "bullets": [],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch02-n3",
+      "order": 3,
+      "heading": "Acids",
+      "paragraphs": [
+        "The term \"acid\" is derived from the latin word \"acidus\" meaning sour in taste. According to Arrhenius theory, \"An acid is a substance which when dissolved in water, ionizes and releases hydrogen ions [H+(aq)] in solution\".",
+        "Hydrochloric acid Hydrogen ion Chloride ion OR HCl(g) + H2O() ⎯ → H3O+(aq) + Cl–(aq) (ii) H2SO4(aq) ⎯ → 2H+(aq) + SO4 2–(aq) Sulphuric acid Hydrogen ion Sulphate ion"
+      ],
+      "bullets": [
+        "HCl(aq) ⎯ → H+(aq) + Cl–(aq)"
+      ],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch02-n4",
+      "order": 4,
+      "heading": "Bases",
+      "paragraphs": [
+        "According to Arrhenius theory \"Those substances which give hydroxide or hydroxyl ion (OH–) in their aqueous solution are called bases\". For example,",
+        "Sodium hydroxide Sodium ion Hydroxyl ion (ii) KOH(aq) → K+(aq) + OH–(aq) Potassium hydroxide Potassium ion Hydroxyl ion In earlier classes, we have studied about some common indicators like – litmus paper.",
+        "As we know, acid turn blue litmus paper red and base turns red litmus paper blue."
+      ],
+      "bullets": [
+        "NaOH(aq) → Na+(aq) + OH–(aq)"
+      ],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch02-n5",
+      "order": 5,
+      "heading": "Action of indicators",
+      "paragraphs": [
+        "Indicators: It is a chemical which indicates the nature of solution by changing its colour/odour. Natural indicators: Some plants are natural indicators. For example, onion extract. Litmus is obtained from a plant called lichens.",
+        "Litmus paper is made by soaking paper in litmus solution. It turns red in acid and blue in alkali. Turmeric (haldi) is commonly used as a spice in kitchen. It is yellow in colour and stains a white cloth yellow. If the yellow stain is rubbed with soap solution, the colour of the stain changes to brownish red. Why does this happen?",
+        "The soap solution always contains a small amount of chemical called sodium hydroxide. It is the sodium hydroxide which changes the colour of turmeric stain from yellow to brownish red. Now, if we rub stain with lemon, it again changes to yellow colour. The lemon contains another substance called citric acid, which neutralises the effect of sodium hydroxide.",
+        "Olfactory indicators: Indicators giving different odour in acidic and basic medium are called olfactory indicators. Examples: Onion extract, vanilla and clove oil. What causes indicators to show different colours in acids and bases?",
+        "Explanation Indicators undergo some structural changes in the presence of acids or bases which causes them to show different colours. Note: Litmus is the most commonly used indicator in the lab.",
+        "To test acids and bases in the laboratory using acid-base indicators that changes colour.",
+        "Watch glass, test tube, hydrochloric acid, sulphuric acid, nitric acid, acetic acid, sodium hydroxide, calcium hydroxide, potassium hydroxide, magnesium hydroxide, ammonium hydroxide, red and blue litmus solution, phenolphthalein solution, methyl orange solution.",
+        "sulphuric acid (H2SO4), nitric acid (HNO3), acetic acid (CH3COOH), sodium hydroxide (NaOH), calcium hydroxide [Ca(OH)2], potassium hydroxide (KOH), magnesium hydroxide [Mg(OH)2], and ammonium hydroxide (NH4OH)."
+      ],
+      "bullets": [
+        "Collect the following samples from the science laboratory-hydrochloric acid (HCl),",
+        "Take some finely chopped onion in a plastic bag",
+        "Note your observations.",
+        "Reaction of metals with acids and bases",
+        "Dilute acids like dilute HCl and dilute H2SO4 react with certain active metals to evolve",
+        "Take about 5 mL of dil. H2SO4 in a test tube and add a",
+        "Why are bubbles formed in the soap solution?",
+        "Bubbles are formed in the soap solution indicating that some gas is evolved during the",
+        "Place a few pieces of granulated zinc metal in a test tube.",
+        "2Al(s) + 2NaOH(aq) + 2H2O() → 2NaAlO2(aq) + 3H2(g)"
+      ],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch02-n6",
+      "order": 6,
+      "heading": "What do all acids and all bases have in common?",
+      "paragraphs": [
+        "In general, all acids have similar chemical properties. We have seen that all acids generate hydrogen gas on reacting with metals, so hydrogen seems to be common in all acids. All acids produce hydrogen ions [H+(aq)] when dissolved in water.",
+        "For example, HCl, H2SO4, HNO3, CH3COOH, etc. Similarly all bases produce hydroxide ions (OH–) when dissolved in water. For example, NaOH, Mg(OH)2, Ca(OH)2, NH4OH, etc. Since the ions are the carriers of charge, therefore tendency to conduct electric current is the common characteristic of all acids and bases when dissolved in water.",
+        "1. How will you test for a gas which is liberated when HCl reacts with an active metal? 2. Name the gas evolved when dilute HCl reacts with Sodium hydrogen carbonate."
+      ],
+      "bullets": [],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch02-n7",
+      "order": 7,
+      "heading": "Define olfactory indicators",
+      "paragraphs": [
+        "To study the conduction of electricity by aqueous solutions of acids and bases.",
+        "Beaker, solution of glucose, alcohol, hydrochloric acid, sulphuric acid, nails, cork, battery, bulb, switch.",
+        "(ii) Fix two nails on a cork and place the cork in a 100 mL beaker. (iii)Connect the nails to the two terminals of a 6-volt battery through a bulb and a switch. (iv)Now pour some dilute HCl in the beaker and switch on the current.",
+        "(vi)Repeat the experiment separately with glucose and alcohol solutions. Now answer",
+        "(ii) What do you observe in case of glucose and alcohol solution? (iii)Does the bulb glow in all cases? Observation and discussion The bulb is found to glow in case of acids but not in case of glucose and alcohol solutions.",
+        "As electric current is carried through the solution by ions, this shows that acids dissociate in the solution to produce H+ (aq) ions but substances like glucose and alcohol do not dissociate to give H+ ions and hence are not acidic. Thus, H+ ions are responsible for the acidic properties.",
+        "If we repeat the same activity using alkalis such as sodium hydroxide, calcium hydroxide etc, similar results will be observed. As bases also produce ions in water i.e. OH–(aq) ions, they are also electrically conducting in nature.",
+        "What happens to an acid or a base in a water solution? The acidic behaviour of acids is due to the presence of hydrogen ions [H+ (aq)], in them. The acids produce hydrogen ions only in the presence of water. So, in the absence of water, a substance will not form hydrogen ions and hence will not show its acidic behaviour."
+      ],
+      "bullets": [
+        "Take solution of glucose, alcohol, hydrochloric acid, sulphuric acid, etc.",
+        "Repeat with dilute sulphuric acid.",
+        "What do you observe on passing electric current?",
+        "Take about 1 g solid NaCl in a clean and dry test tube and set up the apparatus.",
+        "In which case does the litmus paper change colour?"
+      ],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch02-n8",
+      "order": 8,
+      "heading": "Carbon dioxide gas",
+      "paragraphs": [
+        "3. There are some substances whose odour changes in acidic and basic medium. These are called olfactory indicators. How can we say all alkalis are bases but all bases are not alkalis?",
+        "Explanation Only those bases which are soluble in water are called alkalis. All bases do not dissolve in water. So, we can say all alkalis are bases but all bases are not alkalis. E.g. KOH and NaOH are alkalis, while Mg(OH)2 is a base.",
+        "To test that dilution of a strong acid like H2SO4 and strong base like NaOH is exothermic.",
+        "Beaker, water, concentrated H2SO4, NaOH pellets.",
+        "(ii) Add a few drops of concentrated H2SO4 to it and swirl the beaker slowly. (iii)Touch the base of the beaker. (iv) Repeat the above activity with NaOH pellets. Caution Add sulphuric acid into water for dilution and not water into sulphuric acid as otherwise the solution may splash out and cause burns.",
+        "(ii) Is this an exothermic or endothermic process? Observation and discussion In both cases, the temperature is found to rise.",
+        "Dilution of concentrated H2SO4 with water as well as dissolution of NaOH in water is exothermic. Precaution needed for dilution During dilution small quantity of acid or base should be added in water with stirring. Heat evolved in this case will be quite slow.",
+        "If water will be added to the container containing acid or base, large amount of heat will be produced immediately, which may be harmful."
+      ],
+      "bullets": [
+        "Take 10 mL water in a beaker.",
+        "Is there a change in temperature in the two cases?"
+      ],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch02-n9",
+      "order": 9,
+      "heading": "How strong are acid or base solution?",
+      "paragraphs": [
+        "Acids and bases may be either strong or weak. We can compare their relative strengths on the basis of the Arrhenius theory. According to this theory, more the number of H+ ions released by acid in water, stronger is the acid. Similarly, more the number of OH– ions released by base in water, stronger is the base.",
+        "The concentration of H+(aq) or OH–(aq) ions in the acidic and basic solution respectively decreases on dilution with water. If we find quantitatively, the amount of H+(aq)/OH–(aq) ions present in a solution, we can judge how strong an acid or a base is?",
+        "We can do this with the help of a universal indicator, which is a mixture of several indicators. The universal indicator shows different colours at different concentration of hydrogen ions or pH values in solution.",
+        "pH Scale S.P.L. Sorenson, a Danish chemist in 1909 introduced the concept of measuring the concentration of hydrogen ions [H+(aq)] in a particular solution. The 'p' in pH stands for 'potenz' in German, meaning power.",
+        "On the pH scale we can measure pH from \"0\" (very acidic) to 14 (very alkaline).",
+        "with pH = 5–7 are weakly acidic. (ii) Solution with pH = 7–9 are weakly basic, with pH = 9–12 are moderately basic while with pH = 12–14 are strongly basic. (iii)If pH = 7, then the solution is neutral.",
+        "To test the pH values of some solutions.",
+        "pH paper, given solutions in table."
+      ],
+      "bullets": [
+        "Solutions with pH = 0-3 are strongly acidic, with pH = 3–5 are moderately acidic while",
+        "Test the pH value of solutions given in following",
+        "What is the nature of each substance on the basis of your observations?"
+      ],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch02-n10",
+      "order": 10,
+      "heading": "Importance of pH in everyday life",
+      "paragraphs": [
+        "The pH plays an important role in the survival of animals, including human beings. Our body works well within a narrow pH range of 7.0 to 7.8. The aquatic animals, like fish can survive in river water within a narrow range of pH change.",
+        "For example, when the pH of rain water is less than 5.6, it is called acid rain. Acid rain can lower the pH of river water to such an extent and make it so acidic that the survival of aquatic animals becomes difficult or may even kill the aquatic animals.",
+        "The growth of plants in a particular soil is related to its pH. Actually, different plants prefer different pH range for their growth. It is therefore, quite important to provide the soil with proper pH for their healthy growth. Plants require a specific pH for their growth. If the soil is too acidic or too basic the plants grow badly or do not grow at all.",
+        "To test the pH of the soil in the backyard of our home.",
+        "Test tube, water, soil, pH paper.",
+        "(ii) Shake the contents of the test tube. (iii)Filter the contents and collect the filtrate in the test tube. (iv)Check the pH of this filtrate with the help of universal indicator paper.",
+        "Now answer What can you conclude about the ideal soil pH for the growth of plants in your region? Observation and conclusion The ideal soil pH should be close to 7, i.e., neither very acidic nor very alkaline.",
+        "Treatment of acidic or basic Soil The pH of acidic soil can reach as low as 4 and that of the basic soil can go up to 8.3. Chemicals can be added to soil to adjust its pH and make it suitable for growing plants."
+      ],
+      "bullets": [
+        "Plants and animals are pH sensitive",
+        "Soil pH and plants",
+        "Put about 2 g soil in a test tube and add 5 mL water to it.",
+        "Importance of pH in our digestive system",
+        "pH changes as the cause of tooth decay",
+        "Self-defence by animals and plants through chemical warfare"
+      ],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch02-n11",
+      "order": 11,
+      "heading": "Rainwater conducts electricity but distilled water does not. Why?",
+      "paragraphs": [
+        "4. Why do acids not show acidic behaviour in the absence of water?"
+      ],
+      "bullets": [],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch02-n12",
+      "order": 12,
+      "heading": "Salts",
+      "paragraphs": [
+        "Salts are the ionic compounds consisting of two parts, one part carrying a positive charge called positive ion or cation and the other part carrying a negative charge called a negative ion or anion.",
+        "Families of salts Salts are generally formed by reaction between an acid and base. On the basis of kind of acid and base used, they contain specific cation or anion. So, we can divide salts in different families on the basis of cation or anion present.",
+        "The salts having the same positive radical (or cation) or negative radical (or anion) are said to belong to the same family. Or we can say, salts can be classified into different families based on the common ion present.",
+        "Write the formulae of the salts and to identify their acids and bases and their families.",
+        "Calcium sulphate (4) Magnesium sulphate (5) Copper sulphate (6) Sodium chloride (7) Sodium nitrate (8) Sodium carbonate (9) Ammonium chloride. (ii) Identify the acids and bases from which the above salts may be obtained.",
+        "(iii)Salts having the same positive or negative radicals belong to the same family. For example, NaCl and Na2SO4 belong to the family of sodium salts. Similarly, NaCl and KCI belong to the family of chloride salts.",
+        "Now answer How many families can you identify among the salts given in this activity? Observation and Conclusion S.No Salt Formul Acid Base 1 Potassium sulphate K2SO4 H2SO4 KOH 2 Sodium sulphate Na2SO4 H2SO4 NaOH 3 Calcium sulphate CaSO4 H2SO4 Ca(OH)2 4 Magnesium sulphate MgSO4 H2SO4 Mg(OH)2 5 Copper sulphate CuSO4 H2SO4 Cu(OH)2 6 Sodium chloride NaCl HCl NaOH 7 Sodium nitrate NaNO3 HNO3 NaOH 8 Sodium carbonate Na2CO3 H2CO3 NaOH 9 Ammonium chloride NH4Cl HCl NH4OH Families observed :- sulphate family, chloride family, sodium family.",
+        "What will happen when egg shell is placed in conc. HNO3? Explanation Egg shell contains calcium carbonate as its main constituent. When dipped in concentrated HNO3, calcium carbonate reacts to evolve CO2. As a result, eggshell slowly dissolves."
+      ],
+      "bullets": [
+        "Write down the formulae of the salts given below :",
+        "Potassium sulphate (2) Sodium sulphate (3)",
+        "Salts of strong acid and strong base. (Neutral salts)",
+        "Salt of strong acid and weak base. (Acidic salt)",
+        "Salt of weak acid and strong base (Basic salt)",
+        "Salt of weak acid and weak base (Neutral salts)"
+      ],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch02-n13",
+      "order": 13,
+      "heading": "Lemon juice < Blood < NaOH",
+      "paragraphs": [
+        "3. As electric current is carried through the solution by ions, distilled water does not contain ions but rain water contain ions that's why rain water conducts electricity. 4. In the absence of water, a substance does not produce hydrogen ions and hence does not show its acidic behaviour.",
+        "To find the pH of the given salt solutions.",
+        "(ii) Check their solubility in water (use distilled water only). (iii)Check the action of these solutions on litmus and find the pH using a pH paper. (iv)Report your observations in a tabular form.",
+        "(ii) Identify the acid or base used to form the salt. Salt Formula Solubility in water Action on litmus Acid used Base used Sodium chloride NaCl Soluble No action 7 HCl NaOH Potassium nitrate KNO3 Soluble No action 7 HNO3 KOH Aluminium chloride AlCl3 Soluble Turns red <7 HCl Al(OH)3 Zinc sulphate ZnSO4 Soluble Turns red <7 H2SO4 Zn(OH)2 or ZnO Copper sulphate CuSO4 Soluble Turns red <7 H2SO4 Cu(OH)2 or CuO Sodium acetate CH3COONa Soluble Turns blue >7 CH3COOH NaOH Sodium carbonate Na2CO3 Soluble Turns blue >7 H2CO3 NaOH Sodium hydrogen carbonate NaHCO3 Soluble Turns blue >7 H2CO3 NaOH"
+      ],
+      "bullets": [
+        "Collect the following salt samples:",
+        "Sodium chloride (b) Potassium nitrate",
+        "Aluminium chloride (d) Zinc sulphate",
+        "Copper sulphate (f) Sodium acetate",
+        "Sodium carbonate (h) Sodium hydrogen carbonate",
+        "Which of the salts are acidic, basic or neutral?"
+      ],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch02-n14",
+      "order": 14,
+      "heading": "Chemicals from common salt",
+      "paragraphs": [
+        "Sodium chloride (Common salt / table salt) We know that hydrochloric acid and sodium hydroxide combine with each other to form sodium chloride (NaCl) which in common language is also known as common salt.",
+        "This is the salt which you sprinkle on your salads and use in your kitchens. Common salt is an ionic compound of sodium and chlorine (Na+Cl–)n. The main source of common salt (sodium chloride) is the sea water. Sea water contains about 3.5% of soluble salts, the most common of which is sodium chloride (2.7 to 2.9%). Saline water of inland lakes, such as Sambhar lake in Rajasthan is also a good source of common salt. Sodium chloride is also found as rock salt.",
+        "Beds of rock salt were formed when lakes/seas dried up in past. Common salt act as raw material for making various materials of daily use. Let us discuss some of them.",
+        "Commercially, sodium hydroxide is also called caustic soda because of its corrosive action on animal and vegetable tissues. Chlor-alkali process for obtaining sodium hydroxide When we pass electricity through a solution of sodium chloride, commonly called brine, it decomposes to form sodium hydroxide according to the following equation:",
+        "2NaCl(aq) + 2H2O() 2NaOH(aq) + Cl2(g) + H2(g) On electrolysis, chlorine gas is formed at anode and hydrogen at cathode, sodium hydroxide solution is formed near the cathode. All these products are commercially important.",
+        "at cathode at anode H2 Cl2 Fuels, margarine, ammonia for fertilisers Water treatment, swimming Pools PVC, disinfectants, CFC’s pesticides De-greasing metals, soaps and detergents, paper making, artificial fibres HYDROCHLORIC ACID BLEACH (CaOCl2) For: Cleaning steel, ammonium chloride, Medicines, cosmetics For: Household bleaches, bleaching fabric Products of chlor-alkali process.",
+        "(ii) Bleaching powder Chemically, bleaching powder is generally represented by the formula, CaOCl2 (called, calcium oxychloride). We know that chlorine is produced during the electrolysis of aqueous sodium chloride (brine). This chlorine gas is used for the manufacture of bleaching powder. Bleaching powder is produced by the action of chlorine on dry slaked lime [Ca(OH)2]. Bleaching powder is represented as CaOCl2, though the actual composition is quite complex.",
+        "Ca(OH)2 + Cl2 → CaOCl2 + H2O Slaked lime Bleaching powder Uses of bleaching powder"
+      ],
+      "bullets": [
+        "Sodium hydroxide",
+        "For bleaching cotton and linen in the textile industry, for bleaching wood pulp in paper",
+        "As an oxidising agent in many chemical industries.",
+        "For disinfecting drinking water to make it free of germs.",
+        "For making baking powder (which is a mixture of baking soda (sodium hydrogen",
+        "As an ingredient in antacids. Being alkaline, it neutralises excess acid in the stomach",
+        "It is used in soda-acid fire extinguisher.",
+        "Washing soda (or sodium carbonate) is used for washing clothes (laundry purposes).",
+        "Washing soda is used for softening hard water.",
+        "Sodium carbonate (soda ash) is used for the manufacture of detergents."
+      ],
+      "doodleKey": "flask"
+    }
+  ],
+  "pdfExperiments": [
+    {
+      "id": "ch02-pdf-exp-1",
+      "chapterId": 2,
+      "refLabel": "Activity 2.1",
+      "source": "pdf",
+      "title": "Test acids and bases in the laboratory using acid-base indicators that changes colour",
+      "aim": "To test acids and bases in the laboratory using acid-base indicators that changes colour.",
+      "materials": [
+        "Watch glass",
+        "test tube",
+        "hydrochloric acid",
+        "sulphuric acid",
+        "nitric acid",
+        "acetic acid",
+        "sodium hydroxide",
+        "calcium hydroxide",
+        "potassium hydroxide",
+        "magnesium hydroxide"
+      ],
+      "steps": [
+        "Collect the following samples from the science laboratory-hydrochloric acid (HCl), sulphuric acid (H2SO4), nitric acid (HNO3), acetic acid (CH3COOH), sodium hydroxide (NaOH), calcium hydroxide [Ca(OH)2], potassium hydroxide (KOH), magnesium hydroxide [Mg(OH)2], and ammonium hydroxide (NH4OH)",
+        "Put a drop of each of the above solutions on a watch-glass and test with a drop of the following indicators. Red litmus solution, Blue litmus solution, Phenolphthalein solution, Methyl orange solution"
+      ],
+      "equationRaw": null,
+      "gasEvolved": null,
+      "precipitate": null,
+      "energyChange": "none",
+      "observation": "The changes observed are as follows: Sample solution Red litmus solution Blue litmus solution Phenolphthalei n solution Methyl orange solutio Hydrochloric acid (HCl) No effect Red Colourless Red Sulphuric acid (H2SO4) No effect Red Colourless Red Nitric acid (HNO3) No effect Red Colourless Red Acetic acid (CH3COOH) No effect Red Colourless Red Sodium hydroxide(NaOH) Blue No effect Pink Yellow Calcium hydroxide (Ca(OH",
+      "conclusion": "Acids turn blue litmus red but have no effect on red litmus. Bases turn red litmus blue but have no effect on blue litmus. Phenolphthalein is colourless in acidic medium and turns pink in basic medium. Methyl orange is yellow in basic medium and red in acidic medium. Colour of indicator in acidic/basic medium. Indicator Neutral medium (pH = 7) Acidic medium (pH < 7) Basic medium (pH > 7) Red litmus paper (Red) No cha"
+    },
+    {
+      "id": "ch02-pdf-exp-2",
+      "chapterId": 2,
+      "refLabel": "Activity 2.2",
+      "source": "pdf",
+      "title": "Test acids and bases using olfactory indicators",
+      "aim": "To test acids and bases using olfactory indicators.",
+      "materials": [
+        "Plastic bag",
+        "chopped onion",
+        "strips of clean cloth",
+        "dilute HCl solution",
+        "dilute NaOH solution",
+        "test tube",
+        "vanilla essence",
+        "clove oil"
+      ],
+      "steps": [
+        "Take some finely chopped onion in a plastic bag along with some strip of clean cloth. Tie up the bag tightly and leave overnight in the fridge. The cloth strips can now be used to test for acids and bases",
+        "Take two of these cloth strips and check their odour",
+        "Keep them on a clean surface and put a few drops of dilute HCl solution on one strip and a few drops of dilute NaOH solution on the other",
+        "Rinse both cloth strips with water and again check their odour",
+        "Note your observations",
+        "Now take some dilute vanilla essence and clove oil and check their odour. (vii) Take some dilute HCl solution in one test tube and dilute NaOH solution in another. Add a few drops of dilute vanilla essence to both test tubes and shake well. Check the odour once again and record change in odour, if any. (viii) Similarly, test the change in the odour of clove oil with dilute HCl and dilute NaOH solutions and record your observation"
+      ],
+      "equationRaw": "H2SO4 react with certain active metals to evolve\nhydrogen gas.\nMetal + Dilute acid → Metal salt + Hydrogen\nLets discuss the following activity to understand the reaction between acid and metal.",
+      "gasEvolved": "H2 gas (burns with a pop sound)",
+      "precipitate": null,
+      "energyChange": "none",
+      "observation": "Onion, vanilla essence and clove oil loses their smell in bases but does not change their smell in acids.",
+      "conclusion": "A substance whose smell varies when it is mixed with an acidic or basic solution, can be used as an acid base indicator (called olfactory indicator). (2) Reaction of metals with acids and bases (i) Dilute acids like dilute HCl and dilute H2SO4 react with certain active metals to evolve hydrogen gas. Metal + Dilute acid → Metal salt + Hydrogen Lets discuss the following activity to understand the reaction between acid"
+    },
+    {
+      "id": "ch02-pdf-exp-3",
+      "chapterId": 2,
+      "refLabel": "Activity 2.3",
+      "source": "pdf",
+      "title": "Study the reaction of acids with metals",
+      "aim": "To study the reaction of acids with metals.",
+      "materials": [
+        "Test tube",
+        "dilute H2SO4",
+        "zinc granules",
+        "soap solution",
+        "test tube stand",
+        "cork",
+        "delivery tube",
+        "candle"
+      ],
+      "steps": [
+        "Take about 5 mL of dil. H2SO4 in a test tube and add a few pieces of zinc granules to it",
+        "What do you observe on the surface of zinc granules?",
+        "Pass the gas being evolved through the soap solution. Reaction of zinc granules with dilute sulphuric acid and testing H2 gas by burning. Now answer",
+        "Why are bubbles formed in the soap solution?",
+        "Take a burning candle near a gas filled bubble. What do you observe when burning candle is brought near the gas bubbles?"
+      ],
+      "equationRaw": "Zn(s) + dil H2SO4 → ZnSO4(aq) + H2(g)\nConclusion\nThe active metal like zinc displaces hydrogen from dilute acids and the remainin",
+      "gasEvolved": "H2 gas (burns with a pop sound)",
+      "precipitate": null,
+      "energyChange": "none",
+      "observation": "and discussion (i) Bubbles are formed in the soap solution indicating that some gas is evolved during the reaction between the metal and the acid. (ii) The gas burns with a popping sound showing that the gas evolved is hydrogen. Reaction involved : Zn(s) + dil H2SO4 → ZnSO4(aq) + H2(g)",
+      "conclusion": "The active metal like zinc displaces hydrogen from dilute acids and the remaining part of the acid combines with the metal to form the corresponding salts. More examples, (i) 2Na(s) + 2HCl(dil) → 2NaCl(aq) + H2(g) (ii) Fe(s) + H2SO4(dil) → FeSO4(aq) + H2(g) (ii) Metals like zinc, tin and aluminium react with strong alkalies like NaOH (caustic soda) and KOH (caustic potash) to evolve hydrogen gas. Consider the followi"
+    },
+    {
+      "id": "ch02-pdf-exp-4",
+      "chapterId": 2,
+      "refLabel": "Activity 2.4",
+      "source": "pdf",
+      "title": "Study the reaction of a base with metal",
+      "aim": "To study the reaction of a base with metal.",
+      "materials": [
+        "Test tube",
+        "granulated zinc",
+        "NaOH solution",
+        "burner"
+      ],
+      "steps": [
+        "Place a few pieces of granulated zinc metal in a test tube",
+        "Add 2 mL of NaOH (sodium hydroxide) solution and warm the contents of the test tube",
+        "Repeat the rest of the steps as in previous activity and record your observation"
+      ],
+      "equationRaw": "For example,\nZn(s) + 2NaOH(aq) → Na2ZnO2(aq)+ H2(g)\nZinc Sodium hydroxide Sodium zincate Hydrogen\nConclusion\nSome metals react with bases to l",
+      "gasEvolved": "H2 gas (burns with a pop sound)",
+      "precipitate": null,
+      "energyChange": "none",
+      "observation": "It is observed that metals like zinc react with strong base like NaOH, KOH, etc. to liberate hydrogen gas and form the corresponding salt. For example, Zn(s) + 2NaOH(aq) → Na2ZnO2(aq)+ H2(g) Zinc Sodium hydroxide Sodium zincate Hydrogen",
+      "conclusion": "Some metals react with bases to liberate hydrogen gas. Some more examples, (i) 2Al(s) + 2NaOH(aq) + 2H2O() → 2NaAlO2(aq) + 3H2(g) Sodium meta aluminate (ii) Sn(s) + 2NaOH(aq) → Na2SnO2(aq) + H2(g) Sodium stannite"
+    },
+    {
+      "id": "ch02-pdf-exp-5",
+      "chapterId": 2,
+      "refLabel": "Activity 2.5",
+      "source": "pdf",
+      "title": "Study reaction of metal carbonates and metal hydrogen carbonates with acids",
+      "aim": "To study reaction of metal carbonates and metal hydrogen carbonates with acids.",
+      "materials": [
+        "Test tubes",
+        "sodium carbonate",
+        "sodium hydrogen carbonate",
+        "dilute HCl solution",
+        "lime water"
+      ],
+      "steps": [
+        "Take two test tubes. Label them as A and B",
+        "Take about",
+        "5 g of sodium carbonate (Na2CO3) in test tube A and about",
+        "5 g of sodium hydrogen carbonate (NaHCO3) in test tube B",
+        "Add about 2 mL dilute HCl to both the test tubes",
+        "Pass the gas produced in each case through lime water (calcium hydroxide solution)"
+      ],
+      "equationRaw": "Na2CO3(s) + 2HCl(aq) → 2NaCl(aq) + H2O(",
+      "gasEvolved": "H2 gas (burns with a pop sound)",
+      "precipitate": "White precipitate",
+      "energyChange": "none",
+      "observation": "It is observed that carbon dioxide gas is evolved in each case which turns lime water milky. Na2CO3(s) + 2HCl(aq) → 2NaCl(aq) + H2O() + CO2(g) NaHCO3(s) + HCl(aq) → NaCl(aq) + H2O() + CO2(g) Ca(OH)2 + CO2(g) → CaCO3(s) + H2O() Lime Carbon Calcium carbonate water dioxide (White ppt.) On passing excess CO2, the solution becomes clear due to conversion of insoluble CaCO3 into soluble calcium hydrogen carbonate. CaCO3",
+      "conclusion": "All metal carbonates and hydrogen carbonates react with acids to give a corresponding salt, carbon dioxide and water. One more example, CaCO3(s) + 2HCl(dil) → CaCl2(aq) + H2O() + CO2(g) (4) Reaction of acid and base with each other Whenever a solution of acid is treated with a solution of base, salt and water are formed as the products. This reaction is known as neutralisation reaction. In general, a neutralisation "
+    },
+    {
+      "id": "ch02-pdf-exp-6",
+      "chapterId": 2,
+      "refLabel": "Activity 2.6",
+      "source": "pdf",
+      "title": "Study the reaction between acids and bases, i.e. neutralisation reaction",
+      "aim": "To study the reaction between acids and bases, i.e. neutralisation reaction.",
+      "materials": [
+        "Test tube",
+        "dilute NaOH solution",
+        "phenolphthalein solution",
+        "dilute HCl solution"
+      ],
+      "steps": [
+        "Take about 2 mL of dilute NaOH solution in a test tube and add two drops of phenolphthalein solution",
+        "Note the colour of the solution",
+        "Add dilute HCl solution to the above solution drop by drop",
+        "Note the change in colour of the reaction mixture",
+        "Now add a few drops of NaOH solution to the above mixture. Now answer",
+        "What is the colour of the NaOH solution on adding phenolphthalein?",
+        "What change in colour takes place on adding dilute HCl?",
+        "Does the pink colour of phenolphthalein reappear on adding NaOH?"
+      ],
+      "equationRaw": "Conclusion\nAcid and base react together to form salt and water.\nAcid + Base → Salt + Water\nThe reaction is called neutralization reaction.\nSome more examples,\n(i) HNO3(aq) + KOH(aq)",
+      "gasEvolved": null,
+      "precipitate": null,
+      "energyChange": "none",
+      "observation": "and discussion On adding phenolphthalein to NaOH solution, the colour becomes pink. On adding dilute HCl solution dropwise, finally the pink colour disappears and the solution again become colourless. On adding NaOH, pink colour reappears because the medium becomes basic again.",
+      "conclusion": "Acid and base react together to form salt and water. Acid + Base → Salt + Water The reaction is called neutralization reaction. Some more examples, (i) HNO3(aq) + KOH(aq) → KNO3(aq) + H2O() (ii) HCl(aq) + NH4OH(aq) → NH4Cl(aq) + H2O() (5) Reaction of metallic oxides with acids A metal oxide reacts with dilute acids to form salt and water. Metal oxide + Acid → Salt + Water This can be explained with the help of foll"
+    },
+    {
+      "id": "ch02-pdf-exp-7",
+      "chapterId": 2,
+      "refLabel": "Activity 2.7",
+      "source": "pdf",
+      "title": "Study the reaction of metal oxides with acids",
+      "aim": "To study the reaction of metal oxides with acids.",
+      "materials": [
+        "Beaker",
+        "copper oxide",
+        "dilute hydrochloric acid"
+      ],
+      "steps": [
+        "Take a small amount of copper oxide in a beaker and add dilute hydrochloric acid slowly while stirring",
+        "Note the colour of the solution. Now answer What has happened to the copper oxide?"
+      ],
+      "equationRaw": "Conclusion\nMetal oxides react with the acids to form salt and water.\nMetal oxide + Acid → Salt + Water\nCuO + 2HCl",
+      "gasEvolved": null,
+      "precipitate": null,
+      "energyChange": "none",
+      "observation": "and discussion It is observed that the colour of the solution become blue-green and the copper oxide dissolves. The blue green colour of the solution is due to formation of copper (II) chloride in the solution.",
+      "conclusion": "Metal oxides react with the acids to form salt and water. Metal oxide + Acid → Salt + Water CuO + 2HCl → CuCl2 + H2O Copper (II) Hydrochloric Copper (II) chloride Water oxide acid (Blue-green) This shows that metal oxides are basic in nature. Some more examples: (i) CaO(s) + 2HCl(aq) → CaCl2(aq) + H2O() (ii) MgO(s) + H2SO4(aq) → MgSO4(aq) + H2O() (6) Reaction of a Non-Metallic oxide with a base Acids react with met"
+    },
+    {
+      "id": "ch02-pdf-exp-8",
+      "chapterId": 2,
+      "refLabel": "Activity 2.8",
+      "source": "pdf",
+      "title": "Study the conduction of electricity by aqueous solutions of acids and bases",
+      "aim": "To study the conduction of electricity by aqueous solutions of acids and bases.",
+      "materials": [
+        "Beaker",
+        "solution of glucose",
+        "alcohol",
+        "hydrochloric acid",
+        "sulphuric acid",
+        "nails",
+        "cork",
+        "battery",
+        "bulb",
+        "switch"
+      ],
+      "steps": [
+        "Take solution of glucose, alcohol, hydrochloric acid, sulphuric acid, etc",
+        "Fix two nails on a cork and place the cork in a 100 mL beaker",
+        "Connect the nails to the two terminals of a 6-volt battery through a bulb and a switch",
+        "Now pour some dilute HCl in the beaker and switch on the current",
+        "Repeat with dilute sulphuric acid",
+        "Repeat the experiment separately with glucose and alcohol solutions. Now answer",
+        "What do you observe on passing electric current?",
+        "What do you observe in case of glucose and alcohol solution?"
+      ],
+      "equationRaw": null,
+      "gasEvolved": null,
+      "precipitate": null,
+      "energyChange": "none",
+      "observation": "and discussion The bulb is found to glow in case of acids but not in case of glucose and alcohol solutions.",
+      "conclusion": "As electric current is carried through the solution by ions, this shows that acids dissociate in the solution to produce H+ (aq) ions but substances like glucose and alcohol do not dissociate to give H+ ions and hence are not acidic. Thus, H+ ions are responsible for the acidic properties. If we repeat the same activity using alkalis such as sodium hydroxide, calcium hydroxide etc, similar results will be observed. A"
+    },
+    {
+      "id": "ch02-pdf-exp-9",
+      "chapterId": 2,
+      "refLabel": "Activity 2.9",
+      "source": "pdf",
+      "title": "Test that dry HCl gas is not acidic but its aqueous solution is acidic",
+      "aim": "To test that dry HCl gas is not acidic but its aqueous solution is acidic.",
+      "materials": [
+        "Test tube",
+        "NaCl",
+        "concentrated sulphuric acid",
+        "moist blue litmus paper"
+      ],
+      "steps": [
+        "Take about 1 g solid NaCl in a clean and dry test tube and set up the apparatus",
+        "Add some concentrated sulphuric acid to the test tube",
+        "Test the gas evolved successively with dry and wet blue litmus paper. Moist litmus paper Delivery tube Test tube Conical flask containing concentrated H2SO4 Test tube Sodium chloride Preparation of HCl gas. Now answer",
+        "In which case does the litmus paper change colour?",
+        "On the basis of the above activity, what do you infer about the acidic character of (a) dry HCl gas (b) HCl solution?"
+      ],
+      "equationRaw": "Thus, hydrogen ions must always be shown as H+ (aq) or hydronium ion (H3O+).\nH+ + H2O → H3O+\nSimilarly, when a base is dissolved in water, it forms OH",
+      "gasEvolved": "H2 gas (burns with a pop sound)",
+      "precipitate": null,
+      "energyChange": "none",
+      "observation": "and discussion Dry blue litmus paper does not change colour but wet blue litmus paper changes its colour to red.",
+      "conclusion": "Dry HCl gas is not acidic but HCl solution is acidic. This is because in the presence of water, HCl dissociates to give H+ ions. HCl(g) + H2O() → H3O+ or H+(aq) + Cl–(aq) Hydronium ion Chloride ion Hydrogen ions cannot exist alone but they exist after combining with water molecules. Thus, hydrogen ions must always be shown as H+ (aq) or hydronium ion (H3O+). H+ + H2O → H3O+ Similarly, when a base is dissolved in wat"
+    },
+    {
+      "id": "ch02-pdf-exp-10",
+      "chapterId": 2,
+      "refLabel": "Activity 2.10",
+      "source": "pdf",
+      "title": "Test that dilution of a strong acid like H2SO4 and strong base like NaOH is exothermic",
+      "aim": "To test that dilution of a strong acid like H2SO4 and strong base like NaOH is exothermic.",
+      "materials": [
+        "Beaker",
+        "water",
+        "concentrated H2SO4",
+        "NaOH pellets"
+      ],
+      "steps": [
+        "Take 10 mL water in a beaker",
+        "Add a few drops of concentrated H2SO4 to it and swirl the beaker slowly",
+        "Touch the base of the beaker",
+        "Repeat the above activity with NaOH pellets. Caution Add sulphuric acid into water for dilution and not water into sulphuric acid as otherwise the solution may splash out and cause burns. Now answer",
+        "Is there a change in temperature in the two cases?",
+        "Is this an exothermic or endothermic process?"
+      ],
+      "equationRaw": null,
+      "gasEvolved": null,
+      "precipitate": null,
+      "energyChange": "exothermic",
+      "observation": "and discussion In both cases, the temperature is found to rise.",
+      "conclusion": "Dilution of concentrated H2SO4 with water as well as dissolution of NaOH in water is exothermic. Precaution needed for dilution During dilution small quantity of acid or base should be added in water with stirring. Heat evolved in this case will be quite slow. If water will be added to the container containing acid or base, large amount of heat will be produced immediately, which may be harmful."
+    },
+    {
+      "id": "ch02-pdf-exp-11",
+      "chapterId": 2,
+      "refLabel": "Activity 2.11",
+      "source": "pdf",
+      "title": "Test the pH values of some solutions",
+      "aim": "To test the pH values of some solutions.",
+      "materials": [
+        "pH paper",
+        "given solutions in table"
+      ],
+      "steps": [
+        "Test the pH value of solutions given in following table",
+        "Record your observations. Now answer",
+        "What is the nature of each substance on the basis of your observations?"
+      ],
+      "equationRaw": null,
+      "gasEvolved": null,
+      "precipitate": null,
+      "energyChange": "none",
+      "observation": "s S.No Solution Colour of pH paper Approximat pH value Nature of substanc 1 Saliva (before meal) Light green 7.4 Basic 2 Saliva (after meal) Yellow 5.8 Acidic 3 Lemon juice Red 2.3 Acidic 4 Colourless aerated drink Red-orange 3 Acidic 5 Carrot juice Yellow 6 Acidic 6 Coffee Yellowish orange 5 Acidic 7 Tomato juice Orange 4.1 Acidic 8 Tap water Light green 7.4 Basic 9 1M NaOH Dark violet 14 Basic 10 1M HCl Dark red 0 ",
+      "conclusion": "Solutions with pH < 7 but close to 7 are weakly acidic, solutions with pH << 7 are strongly acidic, solution with pH > 7 but close to 7 are weakly basic, solutions with pH>>7 are strongly basic. Some important pH of common substances. Important note The pH of human blood varies between 7.36 to 7.42. It is maintained by the soluble hydrogen carbonates and carbonic acid present in blood."
+    },
+    {
+      "id": "ch02-pdf-exp-12",
+      "chapterId": 2,
+      "refLabel": "Activity 2.12",
+      "source": "pdf",
+      "title": "Test the pH of the soil in the backyard of our home",
+      "aim": "To test the pH of the soil in the backyard of our home.",
+      "materials": [
+        "Test tube",
+        "water",
+        "soil",
+        "pH paper"
+      ],
+      "steps": [
+        "Put about 2 g soil in a test tube and add 5 mL water to it",
+        "Shake the contents of the test tube",
+        "Filter the contents and collect the filtrate in the test tube",
+        "Check the pH of this filtrate with the help of universal indicator paper. Now answer What can you conclude about the ideal soil pH for the growth of plants in your region?"
+      ],
+      "equationRaw": null,
+      "gasEvolved": null,
+      "precipitate": null,
+      "energyChange": "none",
+      "observation": "and conclusion The ideal soil pH should be close to 7, i.e., neither very acidic nor very alkaline. Treatment of acidic or basic Soil The pH of acidic soil can reach as low as 4 and that of the basic soil can go up to 8.3. Chemicals can be added to soil to adjust its pH and make it suitable for growing plants. If the soil is too acidic, then it is treated with materials like quicklime (calcium oxide) or slaked lime (",
+      "conclusion": "and conclusion The ideal soil pH should be close to 7, i.e., neither very acidic nor very alkaline. Treatment of acidic or basic Soil The pH of acidic soil can reach as low as 4 and that of the basic soil can go up to 8.3. Chemicals can be "
+    },
+    {
+      "id": "ch02-pdf-exp-13",
+      "chapterId": 2,
+      "refLabel": "Activity 2.13",
+      "source": "pdf",
+      "title": "Write the formulae of the salts and to identify their acids and bases and their families",
+      "aim": "Write the formulae of the salts and to identify their acids and bases and their families.",
+      "materials": [],
+      "steps": [
+        "Write down the formulae of the salts given below :",
+        "Potassium sulphate",
+        "Sodium sulphate",
+        "Calcium sulphate",
+        "Magnesium sulphate",
+        "Copper sulphate (6) Sodium chloride (7) Sodium nitrate (8) Sodium carbonate (9) Ammonium chloride",
+        "Identify the acids and bases from which the above salts may be obtained",
+        "Salts having the same positive or negative radicals belong to the same family. For example, NaCl and Na2SO4 belong to the family of sodium salts. Similarly, NaCl and KCI belong to the family of chloride salts. Now answer How many families can you identify among the salts given in this activity?"
+      ],
+      "equationRaw": "CO2. As a result, eggshell\nslowly dissolves.\nCaCO3 + 2HNO3 (conc.) → Ca(NO3)2 + H2O + CO2\npH of salts\nDepending upon the nature of acid and base which\nreact to form the salt.\nOR",
+      "gasEvolved": "CO2 gas (turns limewater milky)",
+      "precipitate": null,
+      "energyChange": "none",
+      "observation": "and Conclusion S.No Salt Formul Acid Base 1 Potassium sulphate K2SO4 H2SO4 KOH 2 Sodium sulphate Na2SO4 H2SO4 NaOH 3 Calcium sulphate CaSO4 H2SO4 Ca(OH)2 4 Magnesium sulphate MgSO4 H2SO4 Mg(OH)2 5 Copper sulphate CuSO4 H2SO4 Cu(OH)2 6 Sodium chloride NaCl HCl NaOH 7 Sodium nitrate NaNO3 HNO3 NaOH 8 Sodium carbonate Na2CO3 H2CO3 NaOH 9 Ammonium chloride NH4Cl HCl NH4OH Families observed :- sulphate family, chloride fa",
+      "conclusion": "and Conclusion S.No Salt Formul Acid Base 1 Potassium sulphate K2SO4 H2SO4 KOH 2 Sodium sulphate Na2SO4 H2SO4 NaOH 3 Calcium sulphate CaSO4 H2SO4 Ca(OH)2 4 Magnesium sulphate MgSO4 H2SO4 Mg(OH)2 5 Copper sulphate CuSO4 H2SO4 Cu(OH)2 6 Sodiu"
+    },
+    {
+      "id": "ch02-pdf-exp-15",
+      "chapterId": 2,
+      "refLabel": "Activity 2.15",
+      "source": "pdf",
+      "title": "Test the presence of water of crystallisation in copper sulphate crystals",
+      "aim": "To test the presence of water of crystallisation in copper sulphate crystals.",
+      "materials": [
+        "Boiling tube",
+        "copper sulphate crystals",
+        "burner",
+        "water",
+        "test tube holder"
+      ],
+      "steps": [
+        "Heat a few crystals of copper sulphate in a dry boiling tube",
+        "Note the colour of copper sulphate after heating",
+        "Observe the water droplets in the boiling tube",
+        "Add 2-3 drops of water on the sample of copper sulphate obtained after heating. Now answer",
+        "What do you observe on heating blue copper sulphate crystals?",
+        "Is the blue colour of copper sulphate restored on adding water?"
+      ],
+      "equationRaw": null,
+      "gasEvolved": null,
+      "precipitate": null,
+      "energyChange": "none",
+      "observation": "and discussion Water droplets Boiling tube Test tube holder Burner Removing water of crystallisation Copper sulphate Blue coloured copper sulphate crystals on heating leave behind white anhydrous copper sulphate and water droplets are seen in the upper cooler parts of the boiling tube. On adding 2-3 drops of water to the white residue, blue colour reappears.",
+      "conclusion": "Copper sulphate crystals on heating lose water to form white anhydrous copper sulphate which can combine again with water to form blue coloured copper sulphate crystals. Water of crystallisation It is the fixed number of water molecules present in one formula unit of a crystalline salt. For example, (i) Blue vitriol CuSO4.5H2O (ii) Green vitriol FeSO4.7H2O (iii) Gypsum CaSO4.2H2O Plaster of Paris (CaSO4.1/2H2O) Plast"
+    }
+  ]
+}

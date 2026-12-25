@@ -1,0 +1,280 @@
+{
+  "chapterId": 9,
+  "sourceFiles": [
+    "chapter 9 reflection .pdf",
+    "chapter 9 refraction.pdf"
+  ],
+  "notes": [
+    {
+      "id": "ch09-n1",
+      "order": 1,
+      "heading": "Light",
+      "paragraphs": [
+        "Light is a form of energy which excites our sense of sight. Sources of light During the day, the primary source of light is the Sun and the secondary source is the brightness of the sky. Other common sources are flames, electric bulbs, tube lights (fluorescent tubes), compact fluorescent lamps (CFLs) and light emitting diodes (LEDs).",
+        "Light travels in a straight line in vacuum or in a homogeneous transparent medium."
+      ],
+      "bullets": [],
+      "doodleKey": "prism"
+    },
+    {
+      "id": "ch09-n2",
+      "order": 2,
+      "heading": "Some basic terms",
+      "paragraphs": [
+        "Ray of light Ray of light : A ray of light is the direction in which light travels. Beam of light : A bundle of light rays is called beam of light (or light beam). Convergent beam : A beam of light in which all the rays move towards a single point is called convergent beam (see figure).",
+        "A convergent beam Divergent beam : A beam of light in which all the rays emerge out from a single point is called divergent beam (see figure). A divergent beam Parallel beam : A beam of light in which all the rays are parallel to each other is called parallel beam (see figure)."
+      ],
+      "bullets": [],
+      "doodleKey": "prism"
+    },
+    {
+      "id": "ch09-n3",
+      "order": 3,
+      "heading": "Reflection of light",
+      "paragraphs": [
+        "Reflection of light is the process in which light rays meeting the boundary between two media ‘bounce back’, to stay in the first medium. Reflection of light Plane of travel Incident ray Normal Reflected ray Surface The process of sending back of light rays which fall on the surface of an object is called reflection of light.",
+        "On reflection of light from a surface, the speed, wavelength and frequency of light do not change. This is because the light stays in the same medium. But, amplitude and intensity of reflected ray are slightly less than that of incident ray as some part of energy is absorbed at the surface."
+      ],
+      "bullets": [],
+      "doodleKey": "prism"
+    },
+    {
+      "id": "ch09-n4",
+      "order": 4,
+      "heading": "Laws of reflection",
+      "paragraphs": [
+        "First law The incident ray, the reflected ray and the normal at the point of incidence, all lie in the same plane. Second law The angle of incidence is equal to the angle of reflection.",
+        "Some basic terms related to reflection of light Incident ray : The ray of light which falls on the mirror surface is called incident ray. Reflected ray : The ray of light which is sent back by the mirror is called reflected ray.",
+        "Point of incidence : The point at which the incident ray falls on the mirror is called point of incidence. Normal : A line perpendicular to the surface of mirror passing through the point of incidence is called normal.",
+        "Angle of incidence : The angle made by incident ray with the normal at the point of incidence is called angle of incidence. Angle of reflection : The angle made by reflected ray with the normal at the point of incidence is called angle of reflection.",
+        "The plane which is discussed in first law of reflection is not the surface of mirror. It is the plane PQRS (see above figure). We are able to see the objects because the light gets reflected from the object and reach our eyes.",
+        "You may have observed the image of the sun in the windows of distant buildings near the time that the sun is rising or setting. However, the image of the sun is not seen in the windows of distant building during midday. Explain it, by drawing appropriate light rays on the given diagram.",
+        "Observer Sun 12.30 pm Sun 6.30 pm Windows House Explanation A ray of light (Ray 1), drawn from the sun's position at 6.30 pm to the distant window, reflects from the window and travels to the observer's eye (see figure). While a ray of light (Ray 2), drawn from the 12.30 pm sun position to the window, will reflect and travel to the ground, does not reach to the distant observer's eye.",
+        "Observer Ray 1 Sun 12.30 pm Sun 6.30 pm Windows House Ray 2 Building concepts 1 When a light ray falls perpendicular on the surface of a mirror, it reverses its path on reflection. That is, it exactly retraces its path because angle of incidence and angle of reflection both are equal to zero (see figure)."
+      ],
+      "bullets": [],
+      "doodleKey": "prism"
+    },
+    {
+      "id": "ch09-n5",
+      "order": 5,
+      "heading": "Reflection from plane mirrors",
+      "paragraphs": [
+        "A mirror is a highly polished surface used to reflect the light falling on it. Mirrors are usually made by depositing a thin layer of silver metal on one side of a plane glass sheet.",
+        "Some basic terms Object : Anything which gives out light rays either of its own or due to reflection is called an object. Point object : An object whose dimensions are negligibly small is called point object.",
+        "Extended object : An object whose dimensions are quite large is called extended object. Image : An image of an object is formed when light rays coming from the object meet or appear to meet at a point after reflection from a mirror or refraction from a lens.",
+        "Real image : A real image is formed when the light rays actually meet at a point and which can be obtained on a screen. It is always inverted. Virtual image : A virtual image is formed when the rays do not actually meet at a point but they appear to meet at a point. Such images cannot be obtained on the screen. It is always erect or upright.",
+        "Image formed by a plane mirror The properties of image formed by a plane mirrors are (see figure a and b):",
+        "Lateral inversion When an asymmetric object is placed in front of a plane mirror, then the right side of the object appears to be the left side of image and the left side of the object appears to be the right side of its image. This change of sides of an object seen in the image is called left - right inversion or lateral inversion. The image is inverted side ways, thus, also called ‘side ways inversion’ (see figure c) Image Object",
+        "of a point object Formation of image by a plane mirror Image Object A' B' i' r'",
+        "image of an extended object"
+      ],
+      "bullets": [
+        "The image is virtual and erect.",
+        "The distance of image from mirror is equal to distance of object from mirror.",
+        "The size of image is exactly equal to the size of object.",
+        "The image is laterally inverted.",
+        "Formation of image",
+        "Formation of",
+        "Lateral inversion of image in a plane mirror"
+      ],
+      "doodleKey": "prism"
+    },
+    {
+      "id": "ch09-n6",
+      "order": 6,
+      "heading": "Reflection from spherical mirrors",
+      "paragraphs": [
+        "A spherical mirror, as the name suggests, has the shape of a section of a hollow sphere. A spherical mirror is a mirror whose reflecting surface is made by the part of a hollow sphere. Suppose a hollow sphere has a polished mirror surface on the inside as well outside. By removing a section of the sphere, a double-sided spherical mirror is obtained with a concave reflecting surface on one side and a convex reflecting surface on the other side (see figure).",
+        "A hollow sphere Convex mirror Concave mirror A spherical mirror formed from a hollow sphere. Concave mirror A spherical mirror in which the reflection of light takes place at bent-in surface is called ‘concave mirror’.",
+        "Concave mirror is also called ‘converging mirror’. This is because the parallel beam of light after reflection, converge at a single point. A concave mirror Real focus Convex mirror A spherical mirror in which the reflection of light takes place at bulging-out surface is called ‘convex mirror’.",
+        "Convex mirror is also called ‘diverging mirror’. This is because the parallel beam of light after reflection appears to diverge from a single point. A convex mirror Virtual focus The concave reflecting surface is curved inwards. The convex reflecting surface is curved outwards."
+      ],
+      "bullets": [],
+      "doodleKey": "prism"
+    },
+    {
+      "id": "ch09-n7",
+      "order": 7,
+      "heading": "Distance of plane mirror from object = 5 m",
+      "paragraphs": [
+        "Step-1 : As we know distance of image from mirror is equal to the distance of object from mirror. Step-2 : Image is also 5 m away from plane mirror. Distance between object and image is 5m + 5 m = 10 m.",
+        "Step-3 : You have a camera, so distance of camera from image = distance of yourself from image = 10 m. 2. The colour of an image is identical to the colour of the object forming the image. The fact that the same colour is evidence that the frequency of light doesn't change upon reflection.",
+        "1. Take a large shining spoon and look at its inner curved surface. When your face is quite close to the spoon, you will see your erect and magnified image. Now, slowly move the spoon away from you. You will see your inverted and magnified image. As the spoon is moved further away, the inverted image gradually decreases [see figure (a)].",
+        "2. Now, look at the outer curved surface of the spoon. You will see your erect and diminished image. As the spoon is moved further away, the image remains erect and its size gradually decreases [see figure (b)].",
+        "Conclusion : The inner curved surface of the spoon acts as a concave mirror. The outer curved surface of the spoon acts as a convex mirror.",
+        "Some basic terms related to spherical mirrors Centre of curvature (C) : The point in space that represents the centre of the hollow sphere from which the spherical mirror was cut is called ‘centre of curvature’. The centre of the hollow sphere from which the spherical mirror is formed is called ‘centre of curvature’.",
+        "Pole or vertex (P) : The middle point on the surface of a spherical mirror is called ‘pole’. The geometric centre of the curved mirror surface is called ‘pole’. Radius of curvature (R) : The radius of hollow sphere from which the mirror is formed is called ‘radius of curvature’.",
+        "The distance between the centre of curvature and the pole of a spherical mirror is called ‘radius of curvature’. Principal axis : A line passing through the pole and the centre of curvature of the spherical mirror is called ‘principal axis’. An imaginary line drawn through the pole, perpendicular to the surface of the spherical mirror at the pole is called ‘principal axis’."
+      ],
+      "bullets": [
+        "Looking at the inner surface of a shining spoon",
+        "Looking at the outer surface of a shining spoon",
+        "A convex mirror",
+        "A concave mirror"
+      ],
+      "doodleKey": "prism"
+    },
+    {
+      "id": "ch09-n8",
+      "order": 8,
+      "heading": "Rules to obtain images in spherical mirrors",
+      "paragraphs": [
+        "F of a concave mirror [see figure (a)].",
+        "principal axis [see figure (b)].",
+        "along its own path [see figure (c)].",
+        "Rules for concave mirrors to obtain images Convex mirrors",
+        "principal focus of a convex mirror [see figure (a)].",
+        "parallel to the principal axis [see figure (b)].",
+        "Rules for convex mirrors to obtain images A ray passing through the centre of curvature behave like a normal of a spherical mirror. What happens when a ray is incident obliquely to the principal axis, towards the pole of the mirror, on a concave mirror or a convex mirror?",
+        "Explanation When a ray is incident obliquely to the principal axis, towards the pole of the mirror, on a concave mirror or a convex mirror, it is reflected obliquely such that the incident ray and the reflected ray make equal angles with the principal axis. This is because the principal axis acts as normal at the pole. The incident and reflected rays follow the laws of reflection at the point of incidence (Pole), making equal angles with the principal axis (see figure)."
+      ],
+      "bullets": [
+        "The ray parallel to the principal axis, after reflection, passes through the principal focus",
+        "A ray passing through the principal focus in a concave mirror, is reflected parallel to the",
+        "A ray passing through the centre of curvature in a concave mirror, is reflected back",
+        "The ray parallel to the principal axis, after reflection, appears to diverge from the",
+        "A ray which is directed towards the principal focus in a convex mirror, is reflected",
+        "A ray directed towards the centre of curvature in a convex mirror, is reflected back",
+        "Convex mirror",
+        "Concave mirror"
+      ],
+      "doodleKey": "prism"
+    },
+    {
+      "id": "ch09-n9",
+      "order": 9,
+      "heading": "Image formation by a concave mirror",
+      "paragraphs": [
+        "focus and centre of curvature",
+        "Images formed by a concave mirror Image formation by concave mirror Position of the object Position of the Image Size of the image Nature of the image Between P and F Behind the mirror Enlarged Virtual and erect At F At infinity Highly enlarged Real and inverted Between C and F Beyond C Enlarged Real and inverted At C At C Same size Real and inverted Beyond C Between F and C Diminished Real and inverted At infinity At the focus F Highly diminished, point-sized Real and inverted Variation of size of image for different position of object in front of a concave mirror.",
+        "Centre of curvature Focus A' B' C' D'= at infinity G' F' E' Concave mirror If the formed image is erect, of the same size and equidistant as of the object, then the mirror is a plane mirror. If the image is erect, virtual but smaller in size than the object, then it is a convex mirror.",
+        "If the formed image is erect, virtual and magnified when the mirror is close to the object, then it is a concave mirror. Uses of concave mirrors",
+        "Concave mirror as magnifier",
+        "table lamps, etc. to get powerful parallel beams of light. A bulb placed at the focus of a concave mirror produces a strong, almost parallel beam",
+        "Solar furnace A solar furnace placed at the focus of a concave mirror",
+        "eyes. Concave mirror used by doctor"
+      ],
+      "bullets": [
+        "Object placed between pole and focus",
+        "Object placed at focus",
+        "Object placed between",
+        "Object placed at C",
+        "Object Placed beyond C",
+        "Object at infinity",
+        "Concave mirrors are used as shaving mirrors to see a larger image of the face.",
+        "Concave mirrors are used as reflectors in car head lights, search lights, hand torches,",
+        "Concave mirrors are used in solar power plants to produce electricity.",
+        "Concave mirrors are used by doctors to concentrate light on body parts like ears and"
+      ],
+      "doodleKey": "prism"
+    },
+    {
+      "id": "ch09-n10",
+      "order": 10,
+      "heading": "Image formation by a convex mirror",
+      "paragraphs": [
+        "The image formed by a convex mirror is always behind the mirror that is, it is always virtual and erect. Also, the size of image is always diminished, that is, its size is always smaller than that of the object [see figure (a)].",
+        "The rays parallel to principal axis, after reflection, appears to diverge from the principal focus of the convex mirror [see figure (b)]. The image formed at the focus, behind the mirror is highly diminished. The image is virtual and erect.",
+        "B' A' Images formed by a convex mirror Image formation by convex mirror Variation of size of image for different position of object in front of a convex mirror. Convex mirror Focus (F) G' F' E' D' C' B' A' Suppose that lower half of concave mirror’s reflecting surface is covered with an opaque (non-reflecting) material. What effect will this have on the image of an object placed in front of the mirror ?",
+        "Explanation Position of the object Position of the image Size of the image Nature of the image Between infinity and the pole P Between P and F, behind the mirror Diminished Virtual and erect At infinity At the focus F, behind the mirror Highly diminished, point-sized Virtual and erect If lower half of concave mirror is obstructed, full image will be formed but with reduced brightness. This is because every part of mirror forms complete image. On obstructing the lower half, half of the light rays are obstructed, forming less bright image. In this case, the intensity (brightness) of image will be half of the initial value.",
+        "1. Take a plane mirror to observe the image of a distant tree. You may not see a full-length image of the tree. Try with plane mirrors of different sizes. You will observe that there is a certain minimum size of the plane mirror to see the full-length image of the tree. The size of the mirror depends on the distance between the mirror and the distant object. More the distance of the object from the mirror, smaller will be the size of the mirror required to see its full-length image.",
+        "2. Take a concave mirror to observe the image of a distant tree. You will not see the image of the tree in the mirror. This is because, to see an image in a concave mirror, the object should be quite close to the concave mirror (between pole and focus).",
+        "3. Now, take a convex mirror to observe the image of a distant tree. You will always see the full-length image of the distant tree. This is because, in a convex mirror, a virtual, erect and diminished image of the object is always formed for every location of the object.",
+        "Uses of convex mirrors Rear view mirrors : Convex mirrors are commonly used as rear-view (wing) mirrors in vehicles. These mirrors are fitted on the sides of the vehicle, enabling the driver to see traffic behind him/her to facilitate safe driving."
+      ],
+      "bullets": [
+        "Object at infinity",
+        "Object placed at some finite distance",
+        "Plane mirror",
+        "Convex mirror"
+      ],
+      "doodleKey": "prism"
+    },
+    {
+      "id": "ch09-n11",
+      "order": 11,
+      "heading": "Sign convention for reflection by spherical mirrors",
+      "paragraphs": [
+        "While dealing with the reflection of light by spherical mirrors, we follow a set of sign conventions called the new cartesian sign convention. In this convention, the pole (P) of the mirror is taken as the origin. The principal axis of the mirror is taken as the x-axis (X’X) of the coordinate system.",
+        "The conventions are as follows [see figure (a) and (b)] :",
+        "object falls on the mirror from the left-hand side.",
+        "All the distances along XX’ axis are measured from P.",
+        "positive while those measured to the left of the origin (along – x-axis) are taken as negative.",
+        "taken as positive. Distances measured perpendicular to and below the principal axis (along – y-axis) are taken as negative. Distances along the direction of incident light are considered ‘positive’. Distances measured opposite to the direction of incident light are considered ‘negative’.",
+        "+y –y – x + x If image is virtual and erect i.e., above principal axis, its height is taken ‘positive’. If image is real and inverted i.e., below principal axis, its height is taken ‘negative’.",
+        "1. (a) A virtual, erect and diminished image is formed in a convex mirror."
+      ],
+      "bullets": [
+        "The object is always placed to the left of the mirror. This implies that the light from the",
+        "All distances parallel to the principal axis are measured from the pole of the mirror.",
+        "All the distances measured to the right of the origin (along + x-axis) are taken as",
+        "Distances measured perpendicular to and above the principal axis (along + y-axis) are",
+        "A virtual, erect and same size image is formed in a plane mirror.",
+        "A virtual, erect and magnified image is formed in a concave mirror."
+      ],
+      "doodleKey": "prism"
+    },
+    {
+      "id": "ch09-n12",
+      "order": 12,
+      "heading": "The image meets the object at the centre of curvature (C)",
+      "paragraphs": [
+        "i.e., when the object is placed at C, the image is also formed at C. At this location, the image is real, inverted and of same size."
+      ],
+      "bullets": [],
+      "doodleKey": "prism"
+    },
+    {
+      "id": "ch09-n13",
+      "order": 13,
+      "heading": "Formulae related to spherical mirrors",
+      "paragraphs": [
+        "Relationship between radius of curvature and focus The focal length of a spherical mirror is equal to half of its radius of curvature. Mirror formula In a spherical mirror, the distance of the object from its pole is called the object distance",
+        "The relationship between object distance (u), the image distance (v) and the focal length (f) is given by mirror formula which is as given below, Magnification (m) The ratio of height of image (h2) to the height of object (h1) is called ‘magnification’ or ‘linear magnification’.",
+        "The magnification (m) is also related to the object distance (u) and image distance (v). It can be expressed as: Also, magnification can be further expressed as, Magnification Magnitude, |m| Sign (+ or –) Positive Negative Virtual, Erect Real, Inverted Represents nature of image has Represents size of image Diminished, image Same size image Magnified image |m|<1 |m|>1 |m|=1 A spherical mirror produces a magnification of +1.5. Explain the nature and size of the image formed by it. Which type of spherical mirror is this?",
+        "Explanation Since, the sign of magnification is positive, this means the image is virtual and erect. Now, |m| = 1.5, which is greater than one, this means the image is magnified. The spherical mirror in this case is a concave mirror (a converging mirror) as it produces a virtual, erect and magnified image.",
+        "B' A' B' Object moves away from the mirror Image moves away from the mirror Object moves towards the mirror Image moves away from the mirror Effect on the position of the image formed when an object is moving away from a convex mirror Effect on the position of the image formed when an object is moving towards a concave mirror A' Some important points related to spherical mirrors",
+        "image). v = negative, all other possible cases (real and inverted image).",
+        "equal to or greater than one.",
+        "because it always forms a virtual, erect and diminished image of the object. Mirror Object distance"
+      ],
+      "bullets": [
+        ". The distance of the image from the pole of the mirror is called the image distance (v).",
+        "Concave mirror",
+        "Object distance, u = always negative.",
+        "Image distance, v = positive, when object is placed between P & F (virtual and erect",
+        "f = negative, R = negative",
+        "For concave mirror, ‘m’ can be positive as well as negative. Also, |m| can be less than,",
+        "Convex mirror",
+        "Object distance, u = always negative.",
+        "Image distance, v = always positive (virtual and erect).",
+        "f = positive, R = positive."
+      ],
+      "doodleKey": "prism"
+    },
+    {
+      "id": "ch09-n14",
+      "order": 14,
+      "heading": "Introduction",
+      "paragraphs": [
+        "Light seems to travel along straight-line paths in a transparent medium. When light enters from one transparent medium to another, it changes its direction. This we can recall from our day-to-day experiences. You might have observed that the bottom of a tank or a pond containing water appears to be raised. Similarly, when a thick glass slab is placed over some printed matter, the letters appear raised when viewed through the glass slab (see figure).",
+        "You might have seen a pencil partly immersed in water in a glass tumbler. The printed letters appear raised when viewed through a glass slab It appears to be bent at the interface of air and water. You might have observed that a lemon kept in water in a glass tumbler appears to be bigger than its actual size, when viewed from the sides. All these day-to-day experiences are based on a phenomenon called ‘refraction’.",
+        "‘This beautiful photograph shows raindrops suspended from the branches of a flowering plant. The raindrops act as lenses. They refract light twice to produce a real, inverted image of the flower beyond.’ 2 Optics : Refraction of Light Principle of least time We all know that light ordinarily travels in straight lines. In going from one place to another, light will take the most efficient path and travel in a straight line.",
+        "This is true if there is nothing to obstruct the passage of light between the places under consideration. If light is reflected from a mirror, the bend in the straight-line path is described by a simple formula. If light is refracted, as when it goes from air into water, still another formula describes the deviation of light from the straight-line path. Before thinking of light with these formulas, we will first consider an idea that underlies all the formulas that describe light paths. This idea, which was formulated by the French scientist Pierre Fermat in about 1650, is called Fermat's principle of least time. Fermat's idea was this : 'Out of all possible paths that light might travel to get from one point to another, it travels the path that requires the shortest time.' Imagine that you are a lifeguard at a beach and you spot a person in distress in the water (see figure).",
+        "You are at point A, and the person is at point B. You can run faster than you can swim. Should you travel in a straight line to get to B in order to reach in least possible time? If not, then try to give an alternative path to reach the person at B in least possible time.",
+        "Also, try to apply this concept for light travelling from air to water. Speed of light is less in water than in air. Explanation If you travel in a straight line from A to B, you have to cover more distance in water where your speed is quite low [see figure(a)]. Thus, the time taken to reach the point B is quite large. A little thought will show that a straight-line path would not be the best choice because, if you instead spent a little bit more time travelling farther on land, you would save a lot more time in swimming a lesser distance in the water.",
+        "The path of shortest time is shown in figure(b), which clearly is not the path of the shortest distance. The amount of bending at the shoreline depends, of course, on how much faster you can run than swim.",
+        "Lifeguard Sand Water Help, help! Person in distress Building concepts 1 Water More distance, more time Water Less distance, Less time"
+      ],
+      "bullets": [
+        "Since your speed is less in",
+        "Since your speed is less in",
+        "A hypothetical path of light",
+        "Actual path of light"
+      ],
+      "doodleKey": "prism"
+    }
+  ],
+  "pdfExperiments": []
+}

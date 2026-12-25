@@ -6,7 +6,80 @@ export type PortalEngine = 'native' | 'playground';
 
 export type StudioTab = 'slides' | 'experiment' | 'game' | 'video' | 'scientists';
 
-export type StudioMode = 'learn' | 'lab' | 'pyqs' | 'games';
+export type StudioMode = 'learn' | 'mcq' | 'pyqs' | 'lab' | 'games';
+
+export type MarkWeight = 1 | 2 | 3 | 4 | 5;
+
+export type DoodleKey =
+  | 'atom'
+  | 'flask'
+  | 'leaf'
+  | 'dna'
+  | 'prism'
+  | 'bulb'
+  | 'magnet'
+  | 'globe'
+  | 'spark'
+  | 'note';
+
+export interface NoteBlock {
+  id: string;
+  order: number;
+  heading: string;
+  paragraphs: string[];
+  bullets: string[];
+  doodleKey?: DoodleKey;
+}
+
+export interface PdfExperimentItem {
+  id: string;
+  chapterId: number;
+  refLabel: string;
+  source: 'pdf' | 'ncert-companion';
+  title: string;
+  aim: string;
+  materials: string[];
+  steps: string[];
+  equationRaw?: string | null;
+  equationLatex?: string;
+  colourBefore?: { label: string; hex: string };
+  colourAfter?: { label: string; hex: string };
+  gasEvolved?: string | null;
+  precipitate?: string | null;
+  energyChange?: 'exothermic' | 'endothermic' | 'none';
+  observation: string;
+  conclusion: string;
+  sceneKey?: ActivitySceneKey;
+}
+
+export interface ExtractedChapterPayload {
+  chapterId: number;
+  sourceFiles: string[];
+  notes: NoteBlock[];
+  pdfExperiments: PdfExperimentItem[];
+}
+
+export interface CompetitiveMcqItem {
+  id: string;
+  chapterId: number;
+  paperCode: string;
+  questionType: 'standard' | 'assertion-reason' | 'case-mcq';
+  question: string;
+  options: string[];
+  correctIndex?: number;
+  explanation?: string;
+}
+
+export interface SamplePaperPyqItem {
+  id: string;
+  chapterId: number;
+  paperCode: string;
+  year: string;
+  marks: MarkWeight;
+  section?: string;
+  question: string;
+  hint?: string;
+}
 
 export type ModuleType = 'notes' | 'activity' | 'lab' | 'pyq' | 'game' | 'quiz';
 
@@ -120,7 +193,12 @@ export type ActivitySceneKey =
   | 'thermite'
   | 'esterification'
   | 'stomata'
+  | 'phototropism'
+  | 'reproduction'
   | 'optics'
+  | 'prismDispersion'
+  | 'ohmCircuit'
+  | 'kickingRod'
   | 'genetics'
   | 'ecosystem';
 
@@ -144,7 +222,7 @@ export interface ActivityWalkthrough {
 export interface BoardPyqItem {
   id: string;
   year: string;
-  marks: 1 | 2 | 3 | 5;
+  marks: MarkWeight;
   question: string;
   options?: string[];
   correctIndex?: number;

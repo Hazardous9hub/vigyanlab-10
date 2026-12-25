@@ -1,0 +1,219 @@
+{
+  "chapterId": 11,
+  "sourceFiles": [
+    "chapter 11 electricity.pdf"
+  ],
+  "notes": [
+    {
+      "id": "ch11-n1",
+      "order": 1,
+      "heading": "Introduction",
+      "paragraphs": [
+        "We study electricity into two parts:"
+      ],
+      "bullets": [
+        "Static electricity, deals with charges at rest and phenomenon associated with them.",
+        "Current electricity, deals with charges in motion and phenomenon associated with"
+      ],
+      "doodleKey": "bulb"
+    },
+    {
+      "id": "ch11-n2",
+      "order": 2,
+      "heading": "Static electricity (or frictional electricity)",
+      "paragraphs": [
+        "Most of the substances release static electricity when rubbed against another. This is most noticeable when the rubbed substance is a very good insulating material. The electricity developed on the surfaces of insulating bodies when rubbed against each other is called frictional electricity or static electricity.",
+        "Source of static electricity When two substances are rubbed together, some electrons are removed from the atoms on the surface of one and transferred to the other. The substance which gains electrons becomes negatively charged and the one which loses electrons becomes positively charged. Thus, the excess or deficiency of electrons makes a substance negative or positive respectively (see figure)."
+      ],
+      "bullets": [],
+      "doodleKey": "bulb"
+    },
+    {
+      "id": "ch11-n3",
+      "order": 3,
+      "heading": "Electric charge",
+      "paragraphs": [
+        "Electric charge is the property associated with matter due to which it produces and experiences electric and magnetic effects. List of objects acquiring two kinds of charges on rubbing S. No Positive charge Negative charge"
+      ],
+      "bullets": [],
+      "doodleKey": "bulb"
+    },
+    {
+      "id": "ch11-n4",
+      "order": 4,
+      "heading": "Properties of electric charge",
+      "paragraphs": [
+        "[see figure (a) and (b)]",
+        "individual contributions by various charges present on it, each being taken with its proper sign. This property of charge is called ‘additivity’.",
+        "destroyed. Examples :",
+        "and another negative. The total charge remains zero, as it was in the beginning. This means that frictional electricity is the transfer of electric charge from one body to the other, and not the creation of charge.",
+        "‘chemical’ or ‘nuclear’ reactions.",
+        "amount of charge that exists in nature. This property of charge is called ‘quantisation’. Q = ± ne Where, n = 1,2,3........... and e is called ‘elementary charge’, the smallest amount of charge that exists independently in nature.",
+        "e = 1.6 × 10–19 C, ‘e’ is the magnitude of charge of an electron (or proton). Reason : Since, electrons are indivisible, thus, only integral number of electrons can be transferred from one body to another, on rubbing. Hence, the charge bodies will have charges which are integral multiples of the charge on electron (e).",
+        "Electric charge of an electron, q = –e = –1.6 × 10–19 C Electric charge of a proton, q = + e = + 1.6 × 10–19 C If a neutral body is made positively charged, is there any change in its mass?"
+      ],
+      "bullets": [
+        "Electric charge is a scalar quantity. It can be of two types : positive and negative.",
+        "Like charges repel each other while unlike charges attract each other.",
+        "Additivity of charge : The total charge of the body is the algebraic sum of all the",
+        "Conservation of electric charge: Electric charge can neither be created nor be",
+        "Rubbing a glass rod on silk cloth results in both becoming charged, one positive",
+        "Conservation of electric charge holds good in all types of reactions either",
+        "Quantisation of charge : Every charge is an integral multiple of a certain smallest",
+        "Faraday (F) : 1 F = 96500 C",
+        "Ampere-hour(A-hr) : 1 A-hr = 3600 C"
+      ],
+      "doodleKey": "bulb"
+    },
+    {
+      "id": "ch11-n5",
+      "order": 5,
+      "heading": "Electric potential",
+      "paragraphs": [
+        "Electric potential at a point A in an electric field is the work done per unit positive charge in transporting it from infinitely far away to the point A. (see figure) Electric potential is a scalar quantity.",
+        "It can be positive or negative. Unit of electric potential SI unit : Volt (V) 1 Volt = 1 Joule/coulomb = 1 J C–1 Definition of 1 volt in terms of electric potential 1 volt is the electric potential at any point A when 1 joule of work is done in moving a charge of 1 coulomb from infinity to the point A.",
+        "Potential difference Potential difference between two points is defined as the work done in carrying a unit positive charge from one point to another point. (see figure) Definition of 1 volt in terms of potential difference 1 volt is the potential difference between two points when 1 joule work is done in moving a charge of 1 coulomb from one point to another.",
+        "If work done in moving a unit positive charge from point A to point B is zero, it means, potentials at point A and point B are same, i.e., VA = VB. Potential difference between two points is independent of actual path followed between the points."
+      ],
+      "bullets": [],
+      "doodleKey": "bulb"
+    },
+    {
+      "id": "ch11-n6",
+      "order": 6,
+      "heading": "Conductors and insulators",
+      "paragraphs": [
+        "Conductors are the substances in which electricity can flow quite freely. 👉 The substances which allow the electric current to flow through them are called ‘conductors’. Examples of conductors :",
+        "👉 The substances which do not allow the electric current to flow through them are called ‘insulators’. Examples of insulators : Rubber, glass, wood, plastic, porcelain, pure water, sugar, etc."
+      ],
+      "bullets": [
+        "Metals : Copper (Cu), aluminium (Al), silver (Ag), iron (Fe), etc.",
+        "Non metals : Graphite",
+        "Electrolytic solution : Aqueous solutions of NaCl, HCl, H2SO4, etc."
+      ],
+      "doodleKey": "bulb"
+    },
+    {
+      "id": "ch11-n7",
+      "order": 7,
+      "heading": "Current electricity",
+      "paragraphs": [
+        "The study of charges in motion and their effects is called ‘current electricity’. 👉 The rate of flow of electric charge through any cross-section is called ‘electric current’. Where, ‘Q’ is the charge that flows across the cross-section area of a conductor in time ‘t’.",
+        "Electric current is a scalar quantity. Though, a direction is associated with electric current, still it is not considered as vector quantity because it does not obey the vector laws but obeys scalar laws of addition.",
+        "Unit of electric current 👉 The electric current is expressed by a unit called ampere (A), named after the French scientist, Andre-Marie Ampere (1775–1836). Small quantities of current are expressed in milliampere or in microampere.",
+        "SI unit : Ampere 1 Ampere = 1 coulomb/sec = 1 Cs–1 1mA = 10–3 A 1 μA = 10–6 A 1 ms = 10–3 s Definition of 1 ampere 1 ampere is the electric current flowing through a conducting wire when 1 coulomb charge flows through it in 1 second.",
+        "Conventional direction of current The conventional direction of electric current is ‘the direction of flow of positive charge’. This means direction of electric current is ‘opposite to the flow of negative charge’.",
+        "Current carriers The charged particles which flow in a particular direction to produce electric current are called ‘current carriers’. Comparison between water current and electric current S. No. Water Current Electric Current 1.",
+        "The rate of flow of water depends on the pressure difference between the two regions or points. An electric current flows across a conductor if there is a potential difference between its two ends.",
+        "2. The water current naturally flows from region of high pressure to region of low pressure. An electric current naturally flows from the point of higher potential to the point of lower potential."
+      ],
+      "bullets": [],
+      "doodleKey": "bulb"
+    },
+    {
+      "id": "ch11-n8",
+      "order": 8,
+      "heading": "Flow of charge through a conductor",
+      "paragraphs": [
+        "free electrons present in it are randomly oriented such that there is no net drift of electrons in a particular direction. Hence, no electric current flows through it. [see figure (a)] Flow of charge through a conductor",
+        "of electrons in a particular direction. Thus, there is a net transfer of electrons across the conductor which results in electric current. [see figure (b)]"
+      ],
+      "bullets": [
+        "When there is no potential difference across a conductor, the directions of motion of",
+        "When a potential difference is applied across the conductor, there is an average drift"
+      ],
+      "doodleKey": "bulb"
+    },
+    {
+      "id": "ch11-n9",
+      "order": 9,
+      "heading": "Measuring potential difference",
+      "paragraphs": [
+        "The device used to measure the potential difference across a current-carrying device (or conductor) is called voltmeter. Voltmeter is connected in parallel to the device across which potential difference is to be measured. (see figure) Measuring potential difference across a resistor using a voltmeter."
+      ],
+      "bullets": [],
+      "doodleKey": "bulb"
+    },
+    {
+      "id": "ch11-n10",
+      "order": 10,
+      "heading": "Measuring current",
+      "paragraphs": [
+        "The device used to measure the electric current through device (or conductor) is called ammeter. Ammeter is connected in series with the device through which electric current is to be measured. (see figure) Measuring electric current through a resistor using an ammeter.",
+        "The voltmeter has a very large resistance, so that it draws very little current from the circuit and hence has very little effect on the voltage being measured. For an ideal voltmeter, resistance, r = ∞.",
+        "The ammeter has a very small resistance, so that it has very little effect on the current being measured. For an ideal ammeter, resistance, r = 0. Always take care that the positive terminal and the negative terminal of the voltmeter or an ammeter is always connected with the positive terminal and the negative terminal of the battery respectively."
+      ],
+      "bullets": [],
+      "doodleKey": "bulb"
+    },
+    {
+      "id": "ch11-n11",
+      "order": 11,
+      "heading": "Electric circuits",
+      "paragraphs": [
+        "A continuous path which consists of various electric devices like bulb, tube light, resistors, etc. connected with each other through conducting wires to the terminals of a source of emf like battery is called electric circuit.",
+        "Circuit elements The various devices like electric bulbs, resistors, etc. connected in an electric circuit are called circuit elements. (see figure) Symbols of some commonly used components in circuit diagrams Circuit diagram A diagram which indicates how different devices are connected in a circuit by using proper electric symbols for the devices is called a circuit diagram.",
+        "When a conductor is joined with a battery, an electric current is setup in it due to flow of electrons through it. Does the battery supply electrons? Explain. Explanation A battery does not supply electrons to the circuit. It establishes the electric field that exerts a force on electrons already in the wires and elements of the circuit that causes the flow of electrons.",
+        "Identify the directions of current in each of the following (a) An electron moving clockwise (b) an alpha particle moving in north direction. Give reasons. Explanation",
+        "opposite to them. Thus, in the given situation, electric current will be anticlockwise.",
+        "electric current will be same as that of alpha particles. In this situation, electric current will be in north direction. ● Some mathematical tools to be used in calculations. am × an = am+n 1 m = 100 cm; 1 cm = 10–2 m 1 m = 1000 mm; 1 mm = 10–3 m 1 km = 1000 m Dimensions of a wire.",
+        "● For a wire of cylindrical cross-section, Radius = Area of cross section of wire = πr2 1. If a glass rod is charged to +4.8 × 10–19 C, then n number of electrons get removed from it. Calculate value of n.",
+        "Solution Given Q = 4.8 × 10-19 C ; e = 1.6 × 10–19C ; n = ? Q = ne = 3 2. How much work is done in moving a charge of 3 C across two points having a potential difference 18 V? Solution Given, charge, Q = 3 C; potential difference = 18 V; work done, W = ?"
+      ],
+      "bullets": [
+        "Since electrons are negatively charged, the direction of electric current will be",
+        "Alpha particles are positively charged particles (He2+ ions), thus, the direction of"
+      ],
+      "doodleKey": "bulb"
+    },
+    {
+      "id": "ch11-n12",
+      "order": 12,
+      "heading": "Electric resistance",
+      "paragraphs": [
+        "The property of a material which offers opposition to the electric current and dissipates energy is called its ‘electric resistance’. 👉 The ratio of applied potential difference (voltage) to the resulting electric current in a closed circuit is called ‘electric resistance’.",
+        "Resistance is the property of a conductor to resist the flow of charge through it. Unit of resistance SI unit : Ohm 1 ohm = 1 volt/ampere or 1 Ω = 1 V A–1 Definition of 1 ohm When the potential difference of 1 volt is applied across the ends of a conductor and the current produced in it is 1 ampere, then the resistance of the conductor is 1 ohm.",
+        "13. Ohm’s law (given by German physicist George Simon Ohm in 1827) According to Ohm’s law, ‘the current through certain conductors is directly proportional to the potential difference between its ends at a constant temperature’. [see figure (a) and (b)] I V or V I∝ ∝ or V = IR or Where, R is constant called resistance of the conductor.",
+        "Ohm’s law is not a fundamental law, it is only an empirical law that holds approximately good for many substances particularly metals. (see figure) V-I graph for a conductor not obeying Ohm’s law.",
+        "👉 The resistors which obey Ohm’s law are called linear resistors. The resistors which do not obey Ohm’s law are called non-linear resistors. Slope of graph = tanθ = = = y1 y2 x1 x2 y-axis x-axis The vertical change between two points is called the rise, and the horizontal change is called the run. Slope of AB = = More the slope of the V-I graph, more is the resistance of the conductor shown in the graph and vice-versa.",
+        "Always study the graph between V and I properly. If V is on y axis and I is on x-axis then R = = tanθ. But if I is on y axis and V is on x axis then R = . Take care of the units of voltage and current while calculating resistance.",
+        "1mV = 1 × 10–3 V; 1μA = 10–6 A, 1mA = 10–3 A. 1. The graph shown below is V-I graph inclined to x-axis. What is the resistance of the graph? Numerical Ability 2 Solution RAB = Slope of line AB = = = 2 Ω"
+      ],
+      "bullets": [],
+      "doodleKey": "bulb"
+    },
+    {
+      "id": "ch11-n13",
+      "order": 13,
+      "heading": "Resistors",
+      "paragraphs": [
+        "A physical device which has the principal characteristic of offering electric resistance is called ‘resistor’. Materials used for resistors",
+        "wires/electrical transmission lines. 👉 Resistance ‘R’ is not a material property that is, its value changes from sample to sample for a given material. Resistance depends on the nature of substance, its shape and size (geometrical factors like length, cross-sectional area).",
+        "Resistance is directly proportional to the length (l) of a conductor and inversely proportional to its area of cross-section (A). , or or Where, ρ is a constant called resistivity of material.",
+        "Resistance ‘R’ depends on :"
+      ],
+      "bullets": [
+        "Alloys like manganin, constantan, nichrome, etc.; used in wire wound resistors.",
+        "Carbon resistors ; compact and low cost.",
+        "Aluminium or copper wires; low resistance conductors used to make connecting",
+        "length of conductor (2) cross-sectional area",
+        "type of material (4) temperature"
+      ],
+      "doodleKey": "bulb"
+    },
+    {
+      "id": "ch11-n14",
+      "order": 14,
+      "heading": "Resistivity (specific resistance)",
+      "paragraphs": [
+        "It is a characteristic property of a material rather than that of a particular specimen of a material. It depends on physical conditions such as temperature and pressure. If  is 1unit length and A is 1 square unit area, then, R = ρ Resistivity of a conductor is ‘the resistance offered by a uniform conducting wire having unit length and unit area of cross-section’.",
+        "Unit of resistivity SI unit : ohm-meter (Ωm) Resistance and resistivity of substances depend on temperature. For metals, they increase with the increase in temperature. For insulators or semiconductors, they decrease with the increase in temperature.",
+        "Resistivity does not depend on the physical dimensions or shape of the material. If we stretch or fold the wire, it’s resistivity does not change. 1. Let us setup a circuit consisting of a resistance R; an ammeter A connected in series with R; a voltmeter connected in parallel with R; a number of cells each having potential difference V that are connected in series. [see figure (a)] 2. First we use only one cell in the circuit and note down the value of current in the circuit and potential difference across resistance R. Repeat this experiment with two cells, three cells, four cells, etc. Note down the successive readings in the voltmeter and ammeter. You will find that for one cell in the circuit, if current in the circuit is I and potential difference is V, then for two, three, four cells, their values will be 2I, 3I, 4I and 2V, 3V, 4V respectively.",
+        "3. Now, plot a graph between current and voltage. You will get a straight line, which verifies the Ohm’s law. [see figure (b)]"
+      ],
+      "bullets": [],
+      "doodleKey": "bulb"
+    }
+  ],
+  "pdfExperiments": []
+}

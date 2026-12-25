@@ -1,0 +1,513 @@
+{
+  "chapterId": 1,
+  "sourceFiles": [
+    "chap 1 chemical equations and reactionbs.pdf"
+  ],
+  "notes": [
+    {
+      "id": "ch01-n1",
+      "order": 1,
+      "heading": "Introduction",
+      "paragraphs": [
+        "Change is the law of nature. There are so many situations of daily life, where we can observe various changes. Like,",
+        "tea. (ii) Corrosion of iron articles (rusting) if exposed to humid atmosphere. (iii) Cooking of food. (iv) Digestion of food in our body.",
+        "(vi) Combustion of fuel in our vehicle. Scientist classify these changes as",
+        "A change in which physical properties of a substance changes but the chemical composition do not change. For example, Freezing, melting, boiling, condensation, etc. Characteristic features of physical changes",
+        "A change in which one or more substances change into new substances with a different chemical composition. For example, burning of a candle, rusting of iron, combustion of fuel, etc. Characteristic features of chemical changes"
+      ],
+      "bullets": [
+        "Conversion of water into vapours from a cup of hot",
+        "Breaking of any article like glass.",
+        "Physical changes (2) Chemical changes",
+        "Physical changes",
+        "The identity of the substance is maintained.",
+        "The change is generally temporary.",
+        "Heat change may or may not take place.",
+        "Only the physical state or some of the physical properties of the substances are",
+        "Chemical changes",
+        "The identity of original substance is completely lost."
+      ],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch01-n2",
+      "order": 2,
+      "heading": "From the given examples, identify the chemical changes",
+      "paragraphs": [
+        "In earlier standards, we have seen how compounds are formed by chemical combination of element. We have also learnt that the driving force behind formation of a chemical bond is to attain an electronic configuration with a complete octet.",
+        "The atoms attain a complete octet by giving, taking or sharing of electrons with each other."
+      ],
+      "bullets": [
+        "Fermentation of grapes.",
+        "Burning of a candle.",
+        "Evaporation of alcohol.",
+        "Freezing of water.",
+        "Turning brown of a freshly cut apple in the air.",
+        "Growth of a plant.",
+        "Dissolution of sugar in water.",
+        "Fading of coloured clothes in the sun."
+      ],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch01-n3",
+      "order": 3,
+      "heading": "Chemical reaction and its characteristics",
+      "paragraphs": [
+        "The process in which a substance or substances undergo a chemical change to produce new substances, with entirely new properties are known as chemical reaction.",
+        "To study the reaction between magnesium and oxygen to form magnesium oxide. Caution Perform this activity in the presence of a teacher. It would be better to wear eye protection (as used by welders).",
+        "Burner, tong, magnesium ribbon, sand paper, watch glass.",
+        "(ii) Hold it with a pair of tongs. Burn it using a spirit lamp or burner and collect the ash so formed in a watch glass. Burn the magnesium ribbon keeping it as far as possible from your eyes.",
+        "Burning of a magnesium ribbon in air and collection of magnesium oxide in a watch glass. Now answer What do you observe?",
+        "It is observed that magnesium ribbon burns with a dazzling white light and changes into a white powder. This powder is magnesium oxide.",
+        "Magnesium burns in air to combine with oxygen to form magnesium oxide.",
+        "To study the reaction between lead nitrate solution and potassium iodide solution."
+      ],
+      "bullets": [
+        "Clean a magnesium ribbon about 2 cm long, by rubbing it with sand paper.",
+        "Take lead nitrate solution in a test tube.",
+        "Take a few zinc granules in a conical flask or a test tube.",
+        "Change in state: The physical state of the substances normally changes.",
+        "Formation of reddish-brown rust on grey iron nails.",
+        "Formation of yellow ppt. of lead iodide from colourless solution of Pb(NO3)2 and",
+        "In the reaction between Zn and H2SO4, flask was found to be warm. Thus, rise in",
+        "If a reaction between barium hydroxide (Ba(OH)2) and ammonium chloride, (NH4Cl) is"
+      ],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch01-n4",
+      "order": 4,
+      "heading": "Chemical changes are a, b, e, f and h",
+      "paragraphs": [
+        "Here is some important chemical formulae which you have learnt in your previous class that can help you in writing a chemical equation. Name of the Compound Formula"
+      ],
+      "bullets": [],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch01-n5",
+      "order": 5,
+      "heading": "Writing a chemical equation",
+      "paragraphs": [
+        "Whenever a chemical reaction takes place, a number of steps are involved. Thus, description of chemical reaction in sentence form becomes long. So, some short-hand representation of chemical reaction is followed.",
+        "It can be done in two ways:",
+        "Chemical equation which represents a chemical reaction briefly in words is called word equation. For example, the word equation can be written as: Magnesium + Oxygen → Magnesium oxide",
+        "A chemical equation is a short-hand method that describes a chemical reaction in terms of symbols and formulae of different reactants and products. For example, the chemical equation can be written as Mg + O2 → MgO Rules for writing a chemical equation",
+        "side) of arrow and a plus (+) sign is put between them. (ii) The symbols and formulae of the products are always written on the R.H.S. (right hand side) of arrow and a plus (+) sign is put between them.",
+        "(iii) An arrow ( → ) sign is put between the reactants and the products, pointing from reactants towards products. For example, Na + H2O → NaOH + H2 A chemical equation expressed in symbols and formulae, such that the number of atoms of different elements towards the side of the reactants is not equal to the number of atoms of different elements towards the side of the products, is called skeletal equation or unbalanced equation.",
+        "To make this equation meaningful, this equation is balanced according to law of conservation of mass, then it is called balanced chemical equation."
+      ],
+      "bullets": [
+        "Word equation",
+        "Chemical equation",
+        "The symbols and formulae of the reactants are always written on the L.H.S. (left hand"
+      ],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch01-n6",
+      "order": 6,
+      "heading": "Write chemical equations for the following word equations",
+      "paragraphs": [
+        "How to balance an unbalanced chemical equation According to the law of conservation of mass, the total mass of products must be equal to the total mass of the reactants (as mass can neither be created nor destroyed). This is possible only if the number of atoms of each element is equal on the two sides of the equation.",
+        "Balancing of a chemical equation means making the number of atoms of each element equal on both sides of the equation.",
+        "Zinc + Sulphuric acid → Zinc sulphate + Hydrogen Chemical equation for the above word equation will be, Zn + → 𝐻2𝑆𝑂4 𝑍𝑛𝑆𝑂4 + 𝐻2 Let us examine the number of atoms of different elements on both the sides of the arrow.",
+        "Elemen Number of atoms in L.H.S. Number of atoms in R.H.S. Zn 1 1 H 2 2 S 1 1 O 4 4 As the number of atoms of each element is same on both sides of the arrow, the equation can be said a balanced chemical equation.",
+        "(ii)Now consider another chemical equation. Fe + → 𝑂2 + 𝐻2𝑂 𝐹𝑒2𝑂3. 𝐻2𝑂 On counting number of different atoms on both the sides of the arrow, we will find that, this equation is not balanced.",
+        "Elemen Number of atoms in L.H.S. Number of atoms in R.H.S. Fe 1 2 O 3 4 H 2 2 Let us learn about balancing a chemical equation step by step. Step-I : Write the word equation for the given chemical reaction.",
+        "Step-II : Convert the formed word equation in the chemical equation (Skeletal chemical equation). Step-III : Formula of each reactant and product has to be enclosed in boxes, so that during balancing, formula of substances cannot be changed.",
+        "Step-IV : Listing of number of reactants and products is done. Step-V : Balancing should be started with compound which have biggest formula. Step-VI : Then, balancing of different elements is done one by one."
+      ],
+      "bullets": [
+        "Potassium chlorate → Potassium chloride + Oxygen",
+        "Methane + Oxygen → Carbon dioxide + Water",
+        "Nitrogen + Hydrogen → Ammonia",
+        "Calcium carbonate → Calcium oxide + Carbon dioxide",
+        "Graphite + Oxygen → Carbon dioxide",
+        "Quicklime + Water → Calcium hydroxide",
+        "To understand this, let us consider the following word equation for",
+        "To balance O-atoms, multiply in LHS by 4.𝐻2𝑂",
+        "𝐶𝐻4 + 2𝑂2 → 𝐶𝑂2 + 2𝐻2𝑂",
+        "𝑁2 + 3𝐻2 → 2𝑁𝐻3"
+      ],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch01-n7",
+      "order": 7,
+      "heading": "Types of chemical reactions",
+      "paragraphs": [
+        "Accordingly, the reactions are classified in different types.",
+        "The reactions in which two or more substances combine to form a single new substance are called combination reaction.",
+        "To study combination reaction between calcium oxide, i.e., quick lime and water.",
+        "Beaker, water, calcium oxide or quick lime",
+        "beaker. (ii) Slowly add water to this. (iii) Touch the beaker. Formation of slaked lime by the reaction of calcium oxide with water. Now answer Do you feel any change in temperature? Observation and discussion A vigorous reaction is found to occur and the beaker is found to become very hot.",
+        "Calcium oxide combines with water to form calcium hydroxide (slaked lime) and this reaction is highly exothermic. CaO(s) + () → Ca (aq) + Heat𝐻2𝑂 𝑂𝐻( )2 Calcium oxide Water Calcium hydroxide (Quick lime) (Slaked lime) Which solution is used for white washing of walls and which compound gives a shiny finish to the walls?",
+        "Explanation A solution of slaked lime produced by the reaction above is used for white washing of walls. Calcium hydroxide reacts slowly with the carbon dioxide in the air to form a thin layer of calcium carbonate on the walls. Calcium carbonate is formed after two to three days of white washing and gives a shiny finish to the walls.",
+        "Ca (g) → CaCO3(s) + (g)𝑂𝐻( )2(𝑎𝑞) + 𝐶𝑂2 𝐻2𝑂 Some more examples of combination reactions"
+      ],
+      "bullets": [
+        "Combination Reaction",
+        "Take a small amount of calcium oxide or quick lime in a",
+        "Burning of Coal",
+        "→ ()2𝐻2(𝑔) + 𝑂2 2𝐻2𝑂",
+        "Formation of Ammonium chloride",
+        "→ () + energy𝐶6𝐻12𝑂6(𝑎𝑞) + 6𝑂2 6𝐶𝑂2(𝑔) + 6𝐻2𝑂",
+        "Thermal decomposition: The reaction in which a single compound breaks up into two",
+        "Take about 2g ferrous sulphate crystals in a dry",
+        "Take about 2 g lead nitrate powder in a boiling tube.",
+        "Decomposition of limestone on heating"
+      ],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch01-n8",
+      "order": 8,
+      "heading": "Corrosion",
+      "paragraphs": [
+        "The chemical or electrochemical reaction between a material, usually a metal, and its environment that produces a deterioration of the material and its properties is called corrosion.",
+        "The corrosion causes damage to building, ships and many other articles especially made of iron. During corrosion, metal gets changed into its oxide, sulphide, carbonate etc. Most common example of corrosion is rusting of iron.",
+        "Rust Iron corrodes readily when exposed to moisture and gets covered with a brown flaky substance called rust. It is called as rusting of iron. Rust is hydrated Iron (III) oxide [Fe2O3.2H2O] Some more examples of corrosion",
+        "surface and acquires a green coating of basic copper carbonate. (ii) Silver articles become black after sometime when exposed to air. Rancidity The oxidation of oils or fats in food, resulting into a bad taste and bad smell is called rancidity. It is caused due to prolonged exposure of food in air. Oxygen present in air oxidise fats / oils present in food and form volatile substances, which have bad odour.",
+        "Prevention of rancidity",
+        "Antioxidants are reducing agents which when added to food, the food do not get oxidised easily and hence do not turn rancid easily. Common antioxidants are:",
+        "Vitamin-E (tocopherol) and vitamin-C (ascorbic acid) are the two naturally occuring antioxidants. (ii) Rancidity can be prevented by packaging fat and oil containing foods in the presence of nitrogen gas.",
+        "(iii) It can be retarded by keeping food in refrigerator. (iv) It can also be retarded by storing food in airtight containers."
+      ],
+      "bullets": [
+        "Copper reacts with moist carbon dioxide in the air and slowly loses its shiny brown",
+        "Rancidity can be prevented by adding antioxidants to foods containing fats and oils.",
+        "BHA (Butylated Hydroxy Anisole)",
+        "BHT (Butylated Hydroxy Toluene)",
+        "It can be retarded by storing foods away from light.",
+        "P4 + 5O2 → 2P2O5",
+        "CaCO3 + 2HCl → CaCl2 + H2O + CO2",
+        "2C2H2 + 5O2 → 4CO2 + 2H2O + heat",
+        "2H2O2 → 2H2O + O2"
+      ],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch01-n9",
+      "order": 9,
+      "heading": "Antioxidant - Prevents oxidation",
+      "paragraphs": [
+        "5. Precipitate - An insoluble substance which settles at the bottom of test tube in solid form."
+      ],
+      "bullets": [],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch01-n10",
+      "order": 10,
+      "heading": "Evolution - The giving off of a gaseous product",
+      "paragraphs": [
+        "8. Coefficients - Constant quantity placed before and multiplying the variable in a reaction"
+      ],
+      "bullets": [],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch01-n11",
+      "order": 11,
+      "heading": "Vigorous - Strong and full of energy",
+      "paragraphs": [
+        "10. Liberated - Release (gas, energy, etc.) as a result of chemical reaction"
+      ],
+      "bullets": [],
+      "doodleKey": "flask"
+    },
+    {
+      "id": "ch01-n12",
+      "order": 12,
+      "heading": "Pungent - Having a sharply strong taste or smell",
+      "paragraphs": [
+        "14. Fumes - An amount of gas or vapour that smells strongly or is dangerous to inhale 15. Electrodes - A conductor through which electricity enters or leaves an object"
+      ],
+      "bullets": [],
+      "doodleKey": "flask"
+    }
+  ],
+  "pdfExperiments": [
+    {
+      "id": "ch01-pdf-exp-1",
+      "chapterId": 1,
+      "refLabel": "Activity 1.1",
+      "source": "pdf",
+      "title": "Study the reaction between magnesium and oxygen to form magnesium oxide",
+      "aim": "To study the reaction between magnesium and oxygen to form magnesium oxide. Caution Perform this activity in the presence of a teacher. It would be better to wear eye protection (as used by welders).",
+      "materials": [
+        "Burner",
+        "tong",
+        "magnesium ribbon",
+        "sand paper",
+        "watch glass"
+      ],
+      "steps": [
+        "Clean a magnesium ribbon about 2 cm long, by rubbing it with sand paper",
+        "Hold it with a pair of tongs. Burn it using a spirit lamp or burner and collect the ash so formed in a watch glass. Burn the magnesium ribbon keeping it as far as possible from your eyes. Burning of a magnesium ribbon in air and collection of magnesium oxide in a watch glass. Now answer What do you observe?"
+      ],
+      "equationRaw": null,
+      "gasEvolved": null,
+      "precipitate": null,
+      "energyChange": "none",
+      "observation": "It is observed that magnesium ribbon burns with a dazzling white light and changes into a white powder. This powder is magnesium oxide.",
+      "conclusion": "Magnesium burns in air to combine with oxygen to form magnesium oxide."
+    },
+    {
+      "id": "ch01-pdf-exp-2",
+      "chapterId": 1,
+      "refLabel": "Activity 1.2",
+      "source": "pdf",
+      "title": "Study the reaction between lead nitrate solution and potassium iodide solution",
+      "aim": "To study the reaction between lead nitrate solution and potassium iodide solution.",
+      "materials": [
+        "Test tube",
+        "lead nitrate solution",
+        "potassium iodide solution"
+      ],
+      "steps": [
+        "Take lead nitrate solution in a test tube",
+        "Add potassium iodide solution to this"
+      ],
+      "equationRaw": "Pb(NO3)2(aq) + 2KI(aq) → PbI2(s)(↓) + 2KNO3(aq)\nLead nitrate Potassium iodide Lead (II) iodide Potassium nitrate\n(Colourless) (Colourl",
+      "gasEvolved": null,
+      "precipitate": "Yellow precipitate",
+      "energyChange": "none",
+      "observation": "It is observed that a yellow solid (precipitate) is formed.",
+      "conclusion": "Lead nitrate solution reacts with potassium iodide solution to form a yellow precipitate of lead iodide. Pb(NO3)2(aq) + 2KI(aq) → PbI2(s)(↓) + 2KNO3(aq) Lead nitrate Potassium iodide Lead (II) iodide Potassium nitrate (Colourless) (Colourless) (Yellow ppt.) (Colourless)"
+    },
+    {
+      "id": "ch01-pdf-exp-3",
+      "chapterId": 1,
+      "refLabel": "Activity 1.3",
+      "source": "pdf",
+      "title": "Study the reaction between zinc and sulphuric acid or hydrochloric acid",
+      "aim": "To study the reaction between zinc and sulphuric acid or hydrochloric acid.",
+      "materials": [
+        "Conical flask or test tube",
+        "zinc granules",
+        "dilute hydrochloric acid or sulphuric acid"
+      ],
+      "steps": [
+        "Take a few zinc granules in a conical flask or a test tube",
+        "Add dilute hydrochloric acid or sulphuric acid to this. Handle the acid with care because acid is corrosive in nature. Now answer Touch the conical flask or test tube. Is there any change in the temperature?"
+      ],
+      "equationRaw": "Zn + 2HCl → ZnCl2 + H2(g)↑\n(iv) Change in temperature",
+      "gasEvolved": "H2 gas (burns with a pop sound)",
+      "precipitate": null,
+      "energyChange": "exothermic",
+      "observation": "and discussion Bubbles of hydrogen gas are found to rise briskly from the surface of zinc pieces. The gas evolved can be tested by bringing a lighted candle. It is found to burn with a popping sound. Further, the flask is found to be hot.",
+      "conclusion": "Zinc reacts with dilute sulphuric acid or hydrochloric acid with the evolution of hydrogen gas and heat (i.e., reaction is exothermic). Formation of hydrogen gas by the action of dilute sulphuric acid on zinc. Zn(s) + ) + Heat𝑑𝑖𝑙. 𝐻2𝑆𝑂4(𝑎𝑞) → 𝑍𝑛𝑆𝑂4(𝑎𝑞) + 𝐻2(𝑔)(↑ Zinc Sulphuric acid Zinc sulphate Hydrogen (gas) With the help of above activities, we have seen that whenever a chemical reaction has taken place, some chan"
+    },
+    {
+      "id": "ch01-pdf-exp-4",
+      "chapterId": 1,
+      "refLabel": "Activity 1.4",
+      "source": "pdf",
+      "title": "Study combination reaction between calcium oxide, i.e., quick lime and water",
+      "aim": "To study combination reaction between calcium oxide, i.e., quick lime and water.",
+      "materials": [
+        "Beaker",
+        "water",
+        "calcium oxide or quick lime"
+      ],
+      "steps": [
+        "Take a small amount of calcium oxide or quick lime in a beaker",
+        "Slowly add water to this",
+        "Touch the beaker. Formation of slaked lime by the reaction of calcium oxide with water. Now answer Do you feel any change in temperature?"
+      ],
+      "equationRaw": "Ca (g) → CaCO3(s) + (g)",
+      "gasEvolved": null,
+      "precipitate": null,
+      "energyChange": "exothermic",
+      "observation": "and discussion A vigorous reaction is found to occur and the beaker is found to become very hot.",
+      "conclusion": "Calcium oxide combines with water to form calcium hydroxide (slaked lime) and this reaction is highly exothermic. CaO(s) + () → Ca (aq) + Heat𝐻2𝑂 𝑂𝐻( )2 Calcium oxide Water Calcium hydroxide (Quick lime) (Slaked lime) Which solution is used for white washing of walls and which compound gives a shiny finish to the walls? Explanation A solution of slaked lime produced by the reaction above is used for white washing of"
+    },
+    {
+      "id": "ch01-pdf-exp-5",
+      "chapterId": 1,
+      "refLabel": "Activity 1.5",
+      "source": "pdf",
+      "title": "Study the decomposition of ferrous sulphate on heating",
+      "aim": "To study the decomposition of ferrous sulphate on heating.",
+      "materials": [
+        "Burner",
+        "boiling tube",
+        "tong",
+        "ferrous sulphate crystals"
+      ],
+      "steps": [
+        "Take about 2g ferrous sulphate crystals in a dry boiling tube",
+        "Note the colour of ferrous sulphate crystals",
+        "Heat the boiling tube over the flame of a burner or spirit lamp",
+        "Observe the colour of the crystals after heating. Always remember not to point the mouth of boiling tube at your neighbours or yourself. Correct way of holding the boiling tube is given below. Correct way of heating the boiling tube containing crystals of ferrous sulphate and of smelling the odour"
+      ],
+      "equationRaw": null,
+      "gasEvolved": "SO2 / SO3 gas (smell of burning sulphur)",
+      "precipitate": null,
+      "energyChange": "none",
+      "observation": "It is observed that green coloured ferrous sulphate crystals (FeSO4.7H2O) on heating first change colour by losing water to form FeSO4 which on further heating decomposes to leave behind a reddish-brown residue along with evolution of sulphur dioxide and sulphur trioxide gases.",
+      "conclusion": "The reddish-brown residue is of ferric oxide. Hence, the following decomposition reaction takes place: 𝐹𝑒𝑆𝑂4. 7𝐻2𝑂 𝑠( ) 𝐻𝑒𝑎𝑡 → 𝐹𝑒𝑆𝑂4(𝑠) + 7𝐻2𝑂(𝑙) Ferrous sulphate Anhydrous crystals ferrous sulphate (Green) (White) 2𝐹𝑒𝑆𝑂4(𝑠) 𝐻𝑒𝑎𝑡 → 𝐹𝑒2𝑂3 𝑠( ) + 𝑆𝑂2 𝑔( ) + 𝑆𝑂3(𝑔) Anhydrous ferrous Ferric oxide Sulphur Sulphur Sulphate (White) (Reddish Brown) dioxide trioxide SO2 is a colourless gas which smells like burnt matches and "
+    },
+    {
+      "id": "ch01-pdf-exp-6",
+      "chapterId": 1,
+      "refLabel": "Activity 1.6",
+      "source": "pdf",
+      "title": "Study the thermal decomposition of lead nitrate",
+      "aim": "To study the thermal decomposition of lead nitrate.",
+      "materials": [
+        "Burner",
+        "test tube holder/tong",
+        "boiling tube",
+        "lead nitrate powder"
+      ],
+      "steps": [
+        "Take about 2 g lead nitrate powder in a boiling tube",
+        "Hold the boiling tube with a pair of tongs and heat it over the flame"
+      ],
+      "equationRaw": null,
+      "gasEvolved": "NO2 gas (brown fumes)",
+      "precipitate": null,
+      "energyChange": "none",
+      "observation": "Brown fumes of nitrogen dioxide (NO2) are found to evolve and a yellow residue is left in the test tube.",
+      "conclusion": "Solid lead nitrate decomposes on heating to give out brown fumes of NO2 and a yellow residue of lead (II) oxide. 2Pb(NO3)2(s) 2PbO(s) + 4NO2(g) + O2(g) Lead nitrate Lead (II) oxide Nitrogen dioxide Oxygen (white) (Yellow) (Brown fumes) In the above two activities, it is seen that chemical reaction has taken place on absorption of heat. These type of decomposition reactions are called thermal decomposition reactions. "
+    },
+    {
+      "id": "ch01-pdf-exp-7",
+      "chapterId": 1,
+      "refLabel": "Activity 1.7",
+      "source": "pdf",
+      "title": "Study electrolytic decomposition, i.e., electrolysis of water",
+      "aim": "To study electrolytic decomposition, i.e., electrolysis of water.",
+      "materials": [
+        "Plastic mug",
+        "rubber stoppers",
+        "carbon electrodes",
+        "battery",
+        "water",
+        "dilute sulphuric acid",
+        "test tubes",
+        "candle"
+      ],
+      "steps": [
+        "Take a plastic mug. Drill two holes at its base and fit rubber stoppers in these holes. Insert carbon electrodes in these rubber stoppers",
+        "Connect these electrodes to a 6-volt battery",
+        "Fill the mug with water such that the electrodes are immersed. Add a few drops of dilute sulphuric acid to the water",
+        "Take two test tubes filled with water and invert them over the two carbon electrodes",
+        "Switch on the current and leave the apparatus undisturbed for some time",
+        "It will be observed that formation of bubbles takes place at both the electrodes. These bubbles displace water in the test tubes. (vii) Once the test tubes are partially filled with the respective gases, remove them carefully. (viii) Test these gases one by one by bringing burning candle close to the mouth of the test tubes. Electrolysis of water Now answer",
+        "Is the volume of the gas collected the same in both the test tubes?",
+        "What happens in each test tube on bringing close to the burning candle?"
+      ],
+      "equationRaw": null,
+      "gasEvolved": "H2 gas (burns with a pop sound)",
+      "precipitate": null,
+      "energyChange": "none",
+      "observation": "and discussion It is observed that the volume of gas collected over the cathode is double than that collected over the anode. The gas with double volume burns with a popping sound whereas the other gas supports burning (combustion). Thus, the gas with double the volume is hydrogen whereas the gas in the other tube is oxygen.",
+      "conclusion": "Acidified water undergoes electrolysis producing H2 and O2 gases in the ratio of 2 : 1 by volume + O2(g)2𝐻2𝑂 𝑙( ) 𝐸𝑙𝑒𝑐𝑡𝑟𝑜𝑙𝑦𝑠𝑖𝑠 → 2𝐻2(𝑔) Water Hydrogen Oxygen (Burns with a popping sound) (Supporter of combustion) These kind of reactions in which electric current is passed through the compound in liquid (or molten) or aqueous solution are called electrolytic decomposition reactions or simply electrolysis. Some more ex"
+    },
+    {
+      "id": "ch01-pdf-exp-8",
+      "chapterId": 1,
+      "refLabel": "Activity 1.8",
+      "source": "pdf",
+      "title": "Study photo-decomposition of silver chloride",
+      "aim": "To study photo-decomposition of silver chloride.",
+      "materials": [
+        "China dish",
+        "silver chloride"
+      ],
+      "steps": [
+        "Take about 2 g of silver chloride in a china dish. Note its colour",
+        "Place this china dish in sunlight for some time",
+        "Observe the colour of the silver chloride after some time"
+      ],
+      "equationRaw": null,
+      "gasEvolved": null,
+      "precipitate": null,
+      "energyChange": "none",
+      "observation": "It is observed that white crystals of silver chloride turn grey in the sunlight.",
+      "conclusion": "Silver chloride decomposes into grey silver and chlorine in the presence of light. 2AgCl(s) 𝑆𝑢𝑛𝑙𝑖𝑔ℎ𝑡 → 2𝐴𝑔(𝑠) + 𝐶𝑙2(𝑔) Silver chloride Silver Chlorine (white) (grey) (Greenish yellow) These types of decomposition reactions which take place on absorption of light are called photo decomposition reactions or simply photolysis. Some more examples of photolysis (i) Photolysis of silver bromide 2AgBr(s) 2Ag(s) + Br2(g) (Ye"
+    },
+    {
+      "id": "ch01-pdf-exp-9",
+      "chapterId": 1,
+      "refLabel": "Activity 1.9",
+      "source": "pdf",
+      "title": "Study displacement of copper from copper sulphate solution by iron",
+      "aim": "To study displacement of copper from copper sulphate solution by iron.",
+      "materials": [
+        "Test tubes",
+        "iron nails",
+        "sand paper",
+        "copper sulphate solution",
+        "test tube stand"
+      ],
+      "steps": [
+        "Take three iron nails and clean them by rubbing with sandpaper",
+        "Take two test tube marked as (A) and (B). In each test tube, take about 10 mL copper sulphate solution",
+        "Tie two iron nails with a thread and immerse them carefully in the copper sulphate solution in test tube B for about 20 minutes. Keep one iron nail aside for comparison",
+        "After 20 minutes, take out the iron nails from copper sulphate solution",
+        "Compare the intensity of the blue colour of copper sulphate solutions in test tubes (A) and (B)",
+        "Also compare the colour of the iron nails dipped in copper sulphate solution with the one kept aside. Iron nails and copper sulphate solutions compared before and after the experiment"
+      ],
+      "equationRaw": "The displaced copper is deposited on the iron nail, giving it a brownish colour.\nFe(s) + → + Cu(s)",
+      "gasEvolved": null,
+      "precipitate": null,
+      "energyChange": "none",
+      "observation": "It is observed that iron nail becomes brownish in colour and the blue colour of copper sulphate solution fades and changes to light green colour.",
+      "conclusion": "Iron displaces copper from copper sulphate solution forming Iron (II) Sulphate in the solution, which has a light green colour. Hence, blue colour of copper sulphate solution fades. The displaced copper is deposited on the iron nail, giving it a brownish colour. Fe(s) + → + Cu(s)𝐶𝑢𝑆𝑂4(𝑎𝑞) 𝐹𝑒𝑆𝑂4 𝑎𝑞( ) Iron Copper sulphate Ferrous sulphate Copper (Blue solution) (Light green solution) (Brown) Relative reactivity of som"
+    },
+    {
+      "id": "ch01-pdf-exp-10",
+      "chapterId": 1,
+      "refLabel": "Activity 1.10",
+      "source": "pdf",
+      "title": "Study double decomposition reaction between barium chloride solution and sodium sulphate…",
+      "aim": "To study double decomposition reaction between barium chloride solution and sodium sulphate solution.",
+      "materials": [
+        "Test tube",
+        "sodium sulphate solution",
+        "barium chloride solution"
+      ],
+      "steps": [
+        "Take about 3 mL of sodium sulphate solution in a test tube",
+        "In another test tube, take about 3 mL of Barium Chloride solution",
+        "Mix the two solutions"
+      ],
+      "equationRaw": null,
+      "gasEvolved": null,
+      "precipitate": "White precipitate",
+      "energyChange": "none",
+      "observation": "It is observed that a white solid insoluble in water is formed. This white insoluble solid is called precipitate. Formation of barium sulphate and sodium chloride.",
+      "conclusion": "Barium chloride solution reacts with sodium sulphate solution to form a white precipitate of barium sulphate along with sodium chloride in the solution. + 2NaCl(aq)𝐵𝑎𝐶𝑙2 𝑎𝑞( ) + 𝑁𝑎2𝑆𝑂4 𝑎𝑞( ) → 𝐵𝑎𝑆𝑂4 𝑆( ) Barium chloride Sodium Barium sulphate Sodium chloride solution sulphate solution (White ppt.) solution The above reaction is a double displacement reaction as well as precipitation reaction. In the above reaction, a"
+    },
+    {
+      "id": "ch01-pdf-exp-11",
+      "chapterId": 1,
+      "refLabel": "Activity 1.11",
+      "source": "pdf",
+      "title": "Study oxidation of copper to copper (II) oxide",
+      "aim": "To study oxidation of copper to copper (II) oxide.",
+      "materials": [
+        "China dish",
+        "copper powder",
+        "burner",
+        "tripod stand",
+        "wire gauze"
+      ],
+      "steps": [
+        "Heat a China dish containing about 1g copper powder"
+      ],
+      "equationRaw": "II) oxide.\n2Cu(s) + → 2CuO(s)",
+      "gasEvolved": "H2 gas (burns with a pop sound)",
+      "precipitate": null,
+      "energyChange": "none",
+      "observation": "It is observed that the brown copper powder gets coated with black copper (II) oxide.",
+      "conclusion": "Copper (brown in colour) on heating combines with oxygen to form black copper (II) oxide. 2Cu(s) + → 2CuO(s)𝑂2(𝑔) Copper Oxygen Copper (II) oxide (Brown) (Black) Here, we can say that copper is being oxidised, as it is gaining oxygen. In the above activity, if hydrogen gas is passed over the product (CuO) then black coating on the surface becomes brown because reverse reaction takes place. CuO(s) + ()𝐻2(𝑔) ∆ → 𝐶𝑢(𝑠)"
+    }
+  ]
+}

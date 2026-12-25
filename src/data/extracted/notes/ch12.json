@@ -1,0 +1,265 @@
+{
+  "chapterId": 12,
+  "sourceFiles": [
+    "chapter 12 magentic effect.pdf"
+  ],
+  "notes": [
+    {
+      "id": "ch12-n1",
+      "order": 1,
+      "heading": "Magnetism",
+      "paragraphs": [
+        "It was known to the Greeks, more than 2000 years ago, that certain stones called ‘lodestones’ from Magnesia attract pieces of iron. Lodestone is now called ‘magnetite ore’. The word ‘magnetic’ comes from ‘Magnesia’, the island where lodestone (magnetite ore) was found. The island of Magnesia is situated in west of the present day Turkey.",
+        "Chinese used magnetic needles for navigation on ships as early in 400 B.C. In 1820, Hans Christian Oersted accidentally discovered that a compass needle got deflected when an electric current passed through a metallic wire placed nearby.",
+        "Through this observation, Oersted showed that electricity and magnetism were related phenomena. Now, it is established that there are two sources of magnetism namely, electric currents and permanent magnets."
+      ],
+      "bullets": [],
+      "doodleKey": "magnet"
+    },
+    {
+      "id": "ch12-n2",
+      "order": 2,
+      "heading": "Permanent magnets",
+      "paragraphs": [
+        "A solid of any shape or size which can attract pieces of materials like iron, cobalt, nickel is called magnet. A magnet in the shape of a rod or a bar is called a bar magnet (see figure).",
+        "Neutral Region South pole North pole A bar magnet Magnetic poles The places where the attracting power of a bar magnet is maximum are called ‘poles’. Poles are regions or small areas not the points. Poles are situated near the ends of bar magnet, not exactly at the ends.",
+        "Properties of a bar magnet",
+        "iron filings towards it. The attracting power is maximum near the ends (poles) and minimum at the centre (neutral region).",
+        "direction (see figure). Directive Property Directive property of a bar magnet. The pole of the bar magnet pointing towards north direction when suspended freely is called ‘north pole (or north seeking pole)’. The pole of the bar magnet pointing towards south direction when suspended freely is called ‘south pole (or south seeking pole)’.",
+        "strength and opposite in nature. This means that ‘magnetic mono poles do not exist’ (see figure). If a magnet is broken into number of pieces, each piece becomes a magnetic dipole.",
+        "repel while south-north attract (see figure). Like poles repel, unlike poles attract. Unlike poles attract Like poles repel",
+        "soft iron, steel, cobalt, nickel are placed near a bar magnet, they acquire magnetisation called ‘induced magnetisation’. The phenomenon is called ‘magnetic induction’. It involves inducing opposite pole in a magnetic material like iron on the side facing the magnetic pole."
+      ],
+      "bullets": [
+        "Attractive nature : When iron filings are put near a bar magnet, the magnet attracts",
+        "Directive property : When a magnet is suspended freely, it aligns itself to north-south",
+        "Poles exist in pairs : In a bar magnet there are always two poles which are equal in",
+        "Like poles repel and unlike poles attract. This means, south-south or north-north",
+        "Inductive nature : When certain substances like"
+      ],
+      "doodleKey": "magnet"
+    },
+    {
+      "id": "ch12-n3",
+      "order": 3,
+      "heading": "Magnetic field",
+      "paragraphs": [
+        "A three-dimensional region of influence surrounding a magnet, in which other magnets or materials like iron are affected by magnetic forces is called ‘magnetic field’. The space surrounding a magnetic dipole (or magnet) in which magnetic effects can be experienced is called ‘magnetic field’.",
+        "1. Fix a sheet of white paper on a drawing board using some adhesive material. Place a bar magnet in the centre of it. Sprinkle some iron filings uniformly around the bar magnet. You can use salt-sprinkler for this purpose.",
+        "2. Now tap the board gently. You will observe that iron filings align themselves in a specific curved manner around the magnet. Now try to trace a particular curve around the magnet.",
+        "This particular curve represents a magnetic field line.",
+        "Magnetic field lines (or magnetic lines of force) A Magnetic field line is an imaginary curve such that the tangent to the curve at any point on it gives the direction of magnetic field at that point.",
+        "Direction of magnetic field at A (a tangent at A) A magnetic field line. Properties of magnetic lines of force",
+        "enter the south pole. Magnetic field lines are directed south to north within the magnet. Magnetic field lines of a bar magnet",
+        "magnetic field at that point will have two directions which is not possible. (If we put a magnetic needle at such a point, it will point in two directions, that is impossible !!) Field line 1 Field line 2 Tangent 2 Tangent 1 Magnetic field lines never intersect each other."
+      ],
+      "bullets": [
+        "Bar magnet (b) Horseshoe magnet",
+        "In a magnet, magnetic field lines arise from north pole in the surrounding space and",
+        "Magnetic field lines can never intersect each other because if they intersect at a point,",
+        "The relative strength of the magnetic field is shown by the degree of closeness of the",
+        "The magnetic field lines are continuous or closed curves, they are directed south to",
+        "No, the iron bar may or may not be a magnet. This is because an unmagnetised iron bar",
+        "Yes, the iron bar is a magnet. This is because only like poles of two magnets repel ; a"
+      ],
+      "doodleKey": "magnet"
+    },
+    {
+      "id": "ch12-n4",
+      "order": 4,
+      "heading": "Does every bar magnet necessarily have a north and south pole?",
+      "paragraphs": [
+        "2. How can a magnet attract a piece of iron that is not magnetised? 3. If we break a magnet into two pieces, can we get isolated poles (monopoles)? Give reasons for this and try to explain this on the basis of magnetic fields lines.",
+        "1. Fix a sheet of white paper on a drawing board using some adhesive material. Take a small magnetic compass needle and a bar magnet. Place the bar magnet at the centre of paper. 2. Move the compass near the north pole of the bar magnet. The needle will deflect in such a way that south pole points towards the north pole of the bar magnet. Mark the positions of its two ends using a sharp pencil. Now, move the needle to a new position such that its south pole occupies the position previously occupied by its north pole. Repeat this process till you reach the south pole of the magnet.",
+        "3. Join the points marked on the paper by a smooth curve. This curve represents a magnetic field line. If you repeat the above procedure to draw as many lines as you can, you will get a complete pattern of magnetic field lines of a bar magnet. Also, try to observe the deflection in the compass needle as you move it along a magnetic field line. You will find that the deflection increases as the needle is moved towards the poles.",
+        "How to make a permanent magnet?",
+        "repeatedly hammering it. Once it becomes magnet, it retains this property unless it is heated to a high temperature.",
+        "magnet a large number of times, always with same pole.",
+        "current. The magnetic field produced by the solenoid magnetises the rod. When the electric current is stopped, the rod retains the magnetism. Permanent magnets are usually made of hard steel, carbon steel, chromium steel, cobalt steel, tungsten steel, alnico (an alloy of Fe, Ni, Al, Co), etc. Such materials require strong magnetic field for their magnetisation. But, once they get magnetised, they have a residual magnetism for a long period of time.",
+        "The materials like iron, nickel, cobalt when placed in a magnetic field get strongly magnetised in the direction of field i.e., the field inside them is greatly enhanced. Such materials are called ‘ferromagnetic materials’."
+      ],
+      "bullets": [
+        "A magnet can be made from steel rod holding it in north-south direction and",
+        "A magnet can be made from steel rod if we strike the steel rod with one end of a bar",
+        "A magnet can be made of steel rod if we place it inside a solenoid and run an electric",
+        "They are used in radio and stereo speakers.",
+        "They are used in almirah and refrigerator doors to keep them in closed position.",
+        "They are used on video and audio cassette tapes.",
+        "They are used on the hard discs and floppies for computers.",
+        "They are used in different children’s toys.",
+        "In medicine, they are used in magnetic resonance imaging (MRI) scanners to examine",
+        "Electromagnets are frequently used nowadays for various purposes. e.g. lifting heavy"
+      ],
+      "doodleKey": "magnet"
+    },
+    {
+      "id": "ch12-n5",
+      "order": 5,
+      "heading": "Electric current as a source of magnetism",
+      "paragraphs": [
+        "Apart from permanent magnets, electric current is also a source of magnetism. Oersted, by performing experiments, concluded that ‘moving charges or electric currents produce a magnetic field in the surrounding space’.",
+        "East, West, North and South are in Horizontal Plane Up Down 1. Take a magnetic needle (NS) which can rotate freely about a vertical axis in a horizontal plane. Place this needle below a straight conducting wire such that needle and the wire are parallel to each other.",
+        "2. When the current flows in the circuit A to B [see figure(a)], north pole of needle gets deflected towards the west (Keyword : ‘SNOW’ i.e., South to North, deflection to West). If the direction of current is now reversed i.e., from B to A [see figure(b)], the north pole gets deflected towards east. Since the magnetic needle can be deflected by an another magnet, thus, the current in the wire must be producing a magnetic field.",
+        "1. Yes, just as every coin has two sides, a ‘head’ and a ‘tail’, a bar magnet always has a pair of poles because poles always exist in pairs. 2. The magnet causes the piece of iron to become temporarily magnetised (magnetic induction). It involves inducing opposite pole in the piece of iron on the side facing the magnetic pole. Since, opposite poles attract, an unmagnetised piece of iron is always attracted towards a magnet.",
+        "3. No, we will not get isolated poles as a magnet is always a dipole. The magnetic field lines are closed curves i.e., not only they surround the magnet but they also pass within the material of the magnet. Thus, when a magnet is broken into two pieces, the ends of the broken pieces from where the magnetic field lines emerge out behave like north poles.",
+        "Similarly, the ends of the broken pieces from where the magnetic field lines enter into them behave like south poles (see figure). This is how, we get two magnets or two magnetic dipoles.",
+        "Magnetic field due to a current-carrying straight conductor The magnetic field lines around a straight current-carrying conductor are concentric circles with the conductor located at their centre. The plane of these concentric field lines is perpendicular to the conductor. A simple experiment carried out by Oersted in 1820, clearly demonstrates that a current-carrying conductor produces a magnetic field. In this experiment, several compass needles are placed in a horizontal plane on a circle with a long vertical wire at its centre. When there is no current in the wire [see figure(a)], all needles point in the same direction i.e., north - south direction. However, when the wire carries a steady current, the needles all deflect in directions tangent to the circle [see figure(b)].",
+        "Field due to a straight current-carrying conductor The direction of magnetic field due to a straight current-carrying wire can be found by right hand thumb rule. Right hand rule to find the field due to a straight current-carrying conductor Right hand thumb rule ‘Imagine that you are holding a current-carrying straight conductor in your right hand and the thumb is stretched along the direction of current, then, your fingers will wrap around the conductor in the direction of the field lines of the magnetic field’ (figure)."
+      ],
+      "bullets": [
+        "Magnetic Compass",
+        "Magnetic Compass",
+        "A current through a horizontal power line flows in west to east direction. What is",
+        "A vertical wire carries an electric current in upward direction. What is the",
+        "The current is in the west-east direction [see figure(a)]. Applying the right-hand thumb",
+        "The current is in the vertically upward direction [see figure(b)]. Applying the",
+        "Take a rectangular cardboard having two holes. Insert a",
+        "Now, pass a steady electric current through the wire"
+      ],
+      "doodleKey": "magnet"
+    },
+    {
+      "id": "ch12-n6",
+      "order": 6,
+      "heading": "Magnetic field of a solenoid",
+      "paragraphs": [
+        "If a long, straight conducting wire is bent into a coil of several closely spaced loops, the resulting device is a solenoid. This device acts as a magnet only when it carries a current.",
+        "A solenoid is a long insulated wire wound in the form of a circular helix where neighbouring turns are closely spaced. Magnetic field due to a solenoid. In a solenoid, each turn is regarded as a circular loop and the net magnetic field is the resultant of all the individual fields due to all the turns. Magnetic field is quite strong and almost uniform inside the solenoid. The direction of magnetic field inside the solenoid is parallel to the length of the solenoid. At the ends of solenoid, the strength of the magnetic field is almost the half that in the mid of the solenoid.",
+        "The magnetic field inside a solenoid increases with the current and is directly proportional to the number of coils per unit length. Also, its field is greatly enhanced when a material like soft iron is placed inside it. The more tightly the turns are wound stronger will be the magnetic field inside the solenoid. In other words, smaller the air gaps between the neighbouring turns of the solenoid, stronger will be its magnetic field.",
+        "Imagine grasping the solenoid in your right hand with your fingers curled in the direction of the current flow (from positive to negative). Your thumb will then point in the direction of the magnetic north pole of the solenoid.",
+        "Electromagnets A strong magnetic field produced inside a solenoid can be used to magnetise a piece of magnetic material like soft iron, when placed inside the current-carrying solenoid. The magnet so formed is called an electromagnet.",
+        "A magnet consisting of a soft iron core with a coil of insulated wire wound around it is called electromagnet. When a current flows through the wire, the core becomes magnetised and when the current ceases to flow the core loses its magnetisation.",
+        "Electromagnets are used in switches, electric bells, metal-lifting cranes, and many other applications. Usually, soft iron is used to make electromagnets because it easily gets magnetised and easily gets demagnetised. Mumetal an alloy of nickel, iron and copper is also used to make electromagnets.",
+        "Strength of an electromagnet increases with the current and is directly proportional to the number of coils per unit length. The more tightly the turns are wound, stronger will be the magnetic field produced by an electromagnet."
+      ],
+      "bullets": [],
+      "doodleKey": "magnet"
+    },
+    {
+      "id": "ch12-n7",
+      "order": 7,
+      "heading": "Force on a current-carrying conductor in a magnetic field",
+      "paragraphs": [
+        "An electric current flowing through a conductor produces a magnetic field in the surrounding space and exerts a force on a magnet placed near it. French scientist Andre Marie Ampere suggested that the magnet must also exert an equal and opposite force on the current-carrying conductor.",
+        "(see figure). Place a horseshoe magnet in such a way that rod lies in between the poles of magnet and magnetic field is directed upwards.",
+        "magnetic field (towards left). This is in agreement with the Fleming’s left hand rule.",
+        "get reversed. This means, the direction of force on rod is reversed. Force on a moving charge in a magnetic field We know that current consists of moving charges. This means moving charges must also experience a force when they are placed in a magnetic field. Force is zero if the charge is moving in the direction of magnetic field or opposite to the direction of magnetic field. The magnitude of force is maximum when velocity is perpendicular to magnetic field. The direction of force is always perpendicular to the plane of velocity and magnetic field. Also, the direction of force depends on the sign of charge i.e., it is directed opposite for negative and positive charges.",
+        "Force on a current-carrying straight rod (or wire) is largest when the direction of current is at right angles to the direction of the magnetic field and it is zero when the rod and field are parallel to each other.",
+        "The direction of force on a current-carrying conductor placed in a magnetic field is always perpendicular to the plane containing current and magnetic field. Force on a charge at rest placed in a magnetic field is zero. Thus, just as moving charges produce a magnetic field, so too only moving charges are affected by a magnetic field.",
+        "to it, as shown in figure. What will be the direction of force acting on the electron?",
+        "field. Explanation"
+      ],
+      "bullets": [
+        "Take a small aluminium rod PQ and suspend it horizontally using two wires and a stand",
+        "When a current is passed through the rod (Q to P), a force is exerted on the rod due to",
+        "On reversing the current or interchanging the poles of the magnet, the deflection of rod will",
+        "An electron enters a magnetic field at right angles",
+        "Predict the motion of electron in the magnetic",
+        "We know that the direction of force is perpendicular to the direction of magnetic field",
+        "Since force is always perpendicular to motion (velocity), such a motion will be a"
+      ],
+      "doodleKey": "magnet"
+    },
+    {
+      "id": "ch12-n8",
+      "order": 8,
+      "heading": "A wire is suspended vertically between the poles of a",
+      "paragraphs": [
+        "magnet as shown in the figure. The magnetic field is directed into the page. When there is no current in the wire, it remains vertical [see figure (a)]. When the current is upward [see figure (b)], in which direction will the wire move?",
+        "Current upward Magnetic field into the page I=0 Solution Applying Fleming’s left-hand rule, the direction of magnetic force is towards left."
+      ],
+      "bullets": [],
+      "doodleKey": "magnet"
+    },
+    {
+      "id": "ch12-n9",
+      "order": 9,
+      "heading": "Alternating current (AC) and direct current (DC)",
+      "paragraphs": [
+        "The electric current, whose magnitude varies with time and direction reverses periodically, provided its amplitude is constant, is called ‘alternating current’ (see figure). In India, the frequency of AC is 50 Hz i.e., 50 cycles per second. In one cycle, the direction of AC changes twice, thus, in one second, the direction of AC changes 50 × 2 = 100 times. In other words, AC changes direction after every 1/100 second.",
+        "The electric current, whose magnitude and direction do not vary with time is called ‘direct current’. Usually, DC is produced by a cell or a battery (see figure). Advantages of AC over DC",
+        "heat losses. This is done easily by using AC voltage because an AC voltage can easily be increased by using a transformer.",
+        "Disadvantages of AC over DC",
+        "Thus, instead of a single thick wire, for AC, we have to use several thin wires twisted to form a main wire, which increases its cost of manufacturing."
+      ],
+      "bullets": [
+        "AC voltages can be easily increased (step up) or decreased (step down) with the help",
+        "Long distance transmission takes place at high voltage (i.e., less current) to minimise",
+        "The cost of generation of AC is less than that of DC.",
+        "AC devices are simple, robust and require less care as compared to DC devices.",
+        "AC is more dangerous than DC.",
+        "A device operating at 220 V AC has to sustain a peak value of approximately 310 V.",
+        "For processes like electrolysis or electroplating, AC cannot be used, only DC can be",
+        "An alternating current flows mainly on the surface of conductor (called skin effect)."
+      ],
+      "doodleKey": "magnet"
+    },
+    {
+      "id": "ch12-n10",
+      "order": 10,
+      "heading": "Domestic electric circuits",
+      "paragraphs": [
+        "aluminium wires or through underground cables. One wire of power supply is called live wire (or positive) which has usually a red insulation cover. Another wire, with black insulation cover is called neutral wire (or negative). In our country, the potential difference between these two wires is 220 V.",
+        "the house. The main fuse is joined in series with the live wire. Through the main switch, they are connected to the line wires in the house. The line wires supply electricity to separate circuits within the house. Mostly, two separate circuits are used, one of 15 A current rating for appliances with higher power ratings such as geysers, air conditioners, air coolers, refrigerators, etc. The other circuit is of 5 A current rating for bulbs, tubelights, CFLs, fans, etc.",
+        "metal plate deep in the earth near the house. This is used as a safety measure, particularly for the devices with a metallic body like electric press, toaster, table fan, refrigerator, etc. The metallic body is connected to the earth wire, which provides a low-resistance conducting path for the current. Thus, any leakage of current to the metallic body of the device will go into the earth through the earth wire. Thus, the user will not get a severe electric shock.",
+        "wires. Each device has a separate switch to ‘on’ or ‘off’ the flow of current through it. All the devices in domestic electric circuits are joined in parallel in order that each device has equal potential difference.",
+        "A domestic electric circuit. Earthing (or grounding) is the process of transferring charge to the Earth. This is done by using a conducting wire or a conducting rod. Overloading We know that electric fuse in a circuit prevents damage to the appliances and the circuit due to overloading.",
+        "Overloading is a condition in which excessively high current flows through a circuit. Overloading can occur in many ways :",
+        "circuit becomes very low and the current in the circuit abruptly increases. This is called short-circuiting. This usually occurs when the insulation of wires is damaged or there is a fault in the appliance.",
+        "An electric fuse prevents the electric circuit and the appliance from a possible damage by stopping the flow of unduly high electric current. The Joule's heating that takes place in the fuse melts it to break the electric circuit."
+      ],
+      "bullets": [
+        "The power supply to houses are given through overhead electric poles having",
+        "These wires pass into an electricity meter through a main fuse at the meter-board in",
+        "There is an earth wire, which has insulation of green colour, is usually connected to a",
+        "In each separate circuit, different devices can be connected across the live and neutral",
+        "When the live wire and the neutral wire come into direct contact, the resistance in the",
+        "Overloading can also occur due to an accidental hike in the supply voltage.",
+        "Sometimes, overloading is caused by connecting too many devices to a single socket."
+      ],
+      "doodleKey": "magnet"
+    },
+    {
+      "id": "ch12-n11",
+      "order": 11,
+      "heading": "Phenomena :– Something that exists and can be seen, felt, etc",
+      "paragraphs": [
+        "3. Magnetic Dipole :– A magnet is called a \"magnetic dipole\" because it has two poles (north and south)."
+      ],
+      "bullets": [],
+      "doodleKey": "magnet"
+    },
+    {
+      "id": "ch12-n12",
+      "order": 12,
+      "heading": "Induced :– To cause or produce",
+      "paragraphs": [
+        "6. Tangent :– A straight line that touches a curve but does not cross it"
+      ],
+      "bullets": [],
+      "doodleKey": "magnet"
+    },
+    {
+      "id": "ch12-n13",
+      "order": 13,
+      "heading": "Isolated :– Not connected with others",
+      "paragraphs": [
+        "9. Adhesive :– That can stick, or can cause two things to stick together."
+      ],
+      "bullets": [],
+      "doodleKey": "magnet"
+    },
+    {
+      "id": "ch12-n14",
+      "order": 14,
+      "heading": "Magnetic Resonance Imaging (MRI) :– Magnetic Resonance Imaging (MRI) is a",
+      "paragraphs": [
+        "non-invasive imaging technology that produces three dimensional detailed anatomical images. 12. Concentric Circles :– A concentric circles is defined as two or more circles with a common center.",
+        "13. Mu-metal :– An alloy containing nickel, iron, and copper, characterized by high magnetic permeability and low hysteresis losses. 14. Perpendicular :– A straight line that makes the right angle (90 degrees) with the other line."
+      ],
+      "bullets": [],
+      "doodleKey": "magnet"
+    }
+  ],
+  "pdfExperiments": []
+}
